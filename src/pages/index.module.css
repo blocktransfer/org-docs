@@ -39,22 +39,9 @@
   margin-top: 32px;
 }
 
-.featuredDocuments {
-  margin: 40px 0 72px;
-}
-
-.featuredHeader {
-  width: min(1080px, calc(100% - 48px));
-  margin: 0 auto 24px;
-}
-
-.featuredHeader p {
-  margin: 0;
-}
-
 .sectionGrid {
   width: min(1080px, calc(100% - 48px));
-  margin: 0 auto;
+  margin: 40px auto 72px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
@@ -77,7 +64,7 @@
   transform: translateY(-2px);
 }
 
-.sectionLink h3 {
+.sectionLink h2 {
   font-size: 1.15rem;
 }
 
