@@ -20,14 +20,14 @@ The checklist identifies forms tracked during preparation. The forms required in
 
 ### 2024
 
-- [Tax return](/ref/taxes/2024/return.pdf)
-- [Tax transcript](/ref/taxes/2024/transcript.pdf)
+- [Tax return](pathname:///pdf/taxes/2024/return)
+- [Tax transcript](pathname:///pdf/taxes/2024/transcript)
 
 ### 2025
 
-- [Tax return](/ref/taxes/2025/return.pdf)
-- [Tax transcript](/ref/taxes/2025/transcript.pdf)
-- [Tax notice](/ref/taxes/2025/notice.pdf)
+- [Tax return](pathname:///pdf/taxes/2025/return)
+- [Tax transcript](pathname:///pdf/taxes/2025/transcript)
+- [Tax notice](pathname:///pdf/taxes/2025/notice)
 
 ## Supporting material
 

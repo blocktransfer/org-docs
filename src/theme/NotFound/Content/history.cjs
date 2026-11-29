@@ -26,7 +26,10 @@ function historyUrlForMissingPath(pathname) {
       sourcePath = "docs/" + parts.slice(1).join("/");
     }
     if (!/\.(?:md|mdx)$/i.test(sourcePath)) sourcePath += ".md";
-  } else if (["files", "ref", "img"].includes(parts[0]) ||
+  } else if (parts[0] === "pdf" && parts.length > 1) {
+    sourcePath = "static/" + parts.join("/");
+    if (!/\.pdf$/i.test(sourcePath)) sourcePath += ".pdf";
+  } else if (["files", "ref", "img", "xlsx", "csv", "md"].includes(parts[0]) ||
              (parts.length === 1 && /\.[A-Za-z0-9]+$/.test(parts[0]))) {
     sourcePath = "static/" + parts.join("/");
   } else {

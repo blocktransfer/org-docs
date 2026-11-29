@@ -25,3 +25,5 @@ jobs:
         run: node --test .github/scripts/remark-archived-assets.test.cjs
       - name: Test 404 history links
         run: node --test .github/scripts/not-found-history.test.cjs
+      - name: Test reference file routing
+        run: node --test .github/scripts/reference-routes.test.cjs

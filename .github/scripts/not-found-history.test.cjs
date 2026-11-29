@@ -31,3 +31,10 @@ test("unknown, generated, or unsafe URLs fall back to repository history", () =>
     assert.equal(historyUrlForMissingPath(pathname), repositoryHistoryUrl);
   }
 });
+
+test("format-specific reference history links resolve to their source paths", () => {
+  const root = "https://github.com/blocktransfer/org-docs/commits/main?path=";
+  assert.equal(historyUrlForMissingPath("/pdf/exams/1"), root + encodeURIComponent("static/pdf/exams/1.pdf"));
+  assert.equal(historyUrlForMissingPath("/pdf/exams/1.pdf"), root + encodeURIComponent("static/pdf/exams/1.pdf"));
+  assert.equal(historyUrlForMissingPath("/xlsx/financials/2025/Balance%20Sheet.xlsx"), root + encodeURIComponent("static/xlsx/financials/2025/Balance Sheet.xlsx"));
+});
