@@ -23,11 +23,11 @@ These files are copied into the Docusaurus static output so they remain availabl
 
 For explanations and summarized figures, see [Taxes & Financials](./finance/index.md).
 
-- [2024 balance sheet](/xlsx/financials/2024/Balance%20Sheet.xlsx)
-- [2024 income statement](/xlsx/financials/2024/Income%20Statement.xlsx)
-- [2025 balance sheet](/xlsx/financials/2025/Balance%20Sheet.xlsx)
-- [2025 income statement](/xlsx/financials/2025/Income%20Statement.xlsx)
-- [2025 XLM deposits CSV](/csv/financials/2025/xlm-deposits.csv)
+- [2024 balance sheet](/ref/financials/2024/Balance%20Sheet.xlsx)
+- [2024 income statement](/ref/financials/2024/Income%20Statement.xlsx)
+- [2025 balance sheet](/ref/financials/2025/Balance%20Sheet.xlsx)
+- [2025 income statement](/ref/financials/2025/Income%20Statement.xlsx)
+- [2025 XLM deposits CSV](/ref/financials/2025/xlm-deposits.csv)
 
 ## Onboarding
 

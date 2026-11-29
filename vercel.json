@@ -6,16 +6,6 @@
       "permanent": true
     },
     {
-      "source": "/ref/:path(.*)\\.xlsx",
-      "destination": "/xlsx/:path.xlsx",
-      "permanent": true
-    },
-    {
-      "source": "/ref/:path(.*)\\.csv",
-      "destination": "/csv/:path.csv",
-      "permanent": true
-    },
-    {
       "source": "/ref/:path(.*)\\.md",
       "destination": "/md/:path.md",
       "permanent": true
