@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
       - name: Test version archive generation
         run: node --test scripts/archive-versions.test.cjs
+      - name: Test section sidebars
+        run: node --test .github/scripts/section-sidebars.test.cjs
       - name: Test archive approval policy
         run: node --test .github/scripts/version-archive-review.test.cjs
       - name: Test historical asset link handling
