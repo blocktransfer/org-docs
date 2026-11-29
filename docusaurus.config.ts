@@ -22,6 +22,7 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
+  plugins: [require.resolve('./scripts/reference-routes.cjs')],
   presets: [
     [
       'classic',
