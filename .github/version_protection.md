@@ -11,8 +11,6 @@ The root manifest is ignored by Git. Do **not** create `versions/history.json`.
 Protected changes include:
 
 - All paths under `versions/`, including archived snapshots and sidebars.
-- `docs/bylaws.md`, including additions, amendments, deletions, and renames
-  to or from this path.
 - The version generation, staging and cleanup scripts under `scripts/`.
 - `package.json`, `.gitignore`, the version-protection policy, and the
   privileged verifier workflow and helper files to prevent unreviewed bypasses.
@@ -27,18 +25,9 @@ qualify for the exemption.
 
 Any other PR targeting main that modifies a protected path (including removals
 and old names of renamed files) requires an explicit APPROVED review of
-the PR's **current head commit** from another human with admin
-permission on this repository. A stale, self, bot, dismissed, or non-admin
+the PR's **current head commit** from another human with write/admin
+permission on this repository. A stale, self, bot, dismissed, or read-only
 review does not qualify.
-
-Temporary exception: until December 31, 2026, at 00:00 UTC, the verifier
-may pass a PR authored by GitHub account `JFWooten4` (ID `60260750`) without
-an independent review if the author still has admin permission and the only
-changed file is an amendment to `docs/bylaws.md`. This does not exempt
-additions, deletions, renames, archives, verifier changes, or mixed PRs.
-The cutoff applies when the check runs; recheck any outstanding exempt PRs
-at expiry to invalidate previously recorded successful statuses. Remove this
-transition exception when it is no longer needed.
 
 Other PRs automatically receive a passing `version-archives` status
 without any approval requirement. GitHub API failures fail closed.
@@ -63,10 +52,8 @@ create an active branch ruleset called **Version archive protection**:
    for this SEC-publications-style implementation.
 4. Prohibit force pushes and deletions; do not configure bypass permissions.
 5. Verify a test PR changing `versions/archive-0.1.0/` is blocked until
-   another admin collaborator approves the current head SHA.
-   Confirm that ordinary `docs/` changes and an exact new archive pass without
-   this approval, while bylaws changes require approval unless the temporary
-   exception applies.
+   another write/admin collaborator approves the current head SHA.
+   Confirm that a `docs/`-only PR and an exact new archive pass without this approval.
 
 After merging the workflow, open or update a PR to produce the first
 `version-archives` check if the ruleset UI does not yet list it.

@@ -35,7 +35,7 @@ test('only most recent independent human approval on exact head counts', () => {
   ], 'new', 'author'), ['real']);
 });
 
-function fake({ files = [], reviews = [], permission = 'admin', author = { login: 'author', type: 'User' }, throwFiles = false, throwPermissions = false } = {}) {
+function fake({ files = [], reviews = [], permission = 'write', throwFiles = false, throwPermissions = false } = {}) {
   const statuses = [];
   const gh = {
     statuses,
@@ -45,7 +45,7 @@ function fake({ files = [], reviews = [], permission = 'admin', author = { login
           state: 'open',
           base: { ref: 'main' },
           head: { sha: 'head' },
-          user: author
+          user: { login: 'author' }
         }}),
         listFiles() {}, listReviews() {}
       },
@@ -85,8 +85,7 @@ test('unrelated docs changes pass automatically without fetching reviews', async
 for (const filename of [
   'versions/archive-0.1.0/intro.md', 'versions/sidebars/version-0.1.0.json',
   '.github/scripts/version-archive-review.cjs',
-  '.github/version_protection.md',
-  'docs/bylaws.md'
+  '.github/version_protection.md'
 ]) {
   test('unapproved protected change fails: ' + filename, async () => {
     const gh = fake({ files: [{ filename }] });
@@ -105,7 +104,7 @@ test('renaming a file out of versions still requires approval', async () => {
   assert.equal(errors.length, 1);
 });
 
-test('fresh independent admin approval passes', async () => {
+test('fresh independent contributor approval passes', async () => {
   const gh = fake({
     files: [{ filename: 'versions/sidebars/version-0.1.0.json' }],
     reviews: [{ id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' }]
@@ -114,13 +113,12 @@ test('fresh independent admin approval passes', async () => {
   assert.deepEqual(gh.statuses.map(x => x.state), ['pending', 'success']);
 });
 
-test('stale review, bot review, self approval, or non-admin reviewer fail', async () => {
+test('stale review, bot review, self approval, or read-only reviewer fail', async () => {
   for (const [reviewer, permission] of [
-    [{ id: 1, user: { login: 'author', type: 'User' }, state: 'APPROVED', commit_id: 'head' }, 'admin'],
-    [{ id: 1, user: { login: 'other', type: 'User' }, state: 'APPROVED', commit_id: 'old' }, 'admin'],
+    [{ id: 1, user: { login: 'author', type: 'User' }, state: 'APPROVED', commit_id: 'head' }, 'write'],
+    [{ id: 1, user: { login: 'other', type: 'User' }, state: 'APPROVED', commit_id: 'old' }, 'write'],
     [{ id: 1, user: { login: 'foo[bot]', type: 'Bot' }, state: 'APPROVED', commit_id: 'head' }, 'admin'],
-    [{ id: 1, user: { login: 'other', type: 'User' }, state: 'APPROVED', commit_id: 'head' }, 'read'],
-    [{ id: 1, user: { login: 'other', type: 'User' }, state: 'APPROVED', commit_id: 'head' }, 'write']
+    [{ id: 1, user: { login: 'other', type: 'User' }, state: 'APPROVED', commit_id: 'head' }, 'read']
   ]) {
     const gh = fake({ files: [{ filename: 'versions/sidebars/version-0.1.0.json' }], reviews: [reviewer], permission });
     const failures = [];
@@ -250,60 +248,3 @@ test('new snapshot Git API failure fails closed', async () => {
   await assert.rejects(run({ github: f.github, context, core: { setFailed() {} } }), /Incomplete Git tree/);
   assert.equal(f.github.statuses.at(-1).state, 'failure');
 });
-
-test('bylaws protection includes additions, amendments, deletions, and both rename directions', () => {
-  for (const file of [
-    { filename: 'docs/bylaws.md', status: 'added' },
-    { filename: 'docs/bylaws.md', status: 'modified' },
-    { filename: 'docs/bylaws.md', status: 'removed' },
-    { filename: 'docs/relocated.md', previous_filename: 'docs/bylaws.md', status: 'renamed' },
-    { filename: 'docs/bylaws.md', previous_filename: 'docs/old.md', status: 'renamed' }
-  ]) {
-    assert.deepEqual(protectedFiles([file]), ['docs/bylaws.md']);
-  }
-  assert.deepEqual(protectedFiles([{ filename: 'docs/bylaws-notes.md' }]), []);
-});
-
-test('fresh independent admin approval qualifies for a bylaws amendment', async () => {
-  const gh = fake({
-    files: [{ filename: 'docs/bylaws.md', status: 'modified' }],
-    reviews: [{ id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' }]
-  });
-  await run({ github: gh, context, core: { setFailed: () => { throw new Error('unexpected'); } } });
-  assert.deepEqual(gh.statuses.map(x => x.state), ['pending', 'success']);
-});
-
-const exceptionAuthor = { id: 60260750, login: 'JFWooten4', type: 'User' };
-const beforeExpiry = Date.parse('2026-12-30T23:59:59Z');
-const atExpiry = Date.parse('2026-12-31T00:00:00Z');
-const amendment = { filename: 'docs/bylaws.md', status: 'modified' };
-
-test('temporary exception permits only the designated admin author to amend the bylaws', async () => {
-  const gh = fake({ author: exceptionAuthor, files: [amendment] });
-  await run({ github: gh, context, now: beforeExpiry, core: { setFailed: () => { throw new Error('unexpected'); } } });
-  assert.deepEqual(gh.statuses.map(x => x.state), ['pending', 'success']);
-  assert.match(gh.statuses.at(-1).description, /Temporary JFWooten4/);
-});
-
-for (const [label, options, now = beforeExpiry] of [
-  ['different author', { author: { id: 123, login: 'other', type: 'User' } }],
-  ['same login but different account', { author: { ...exceptionAuthor, id: 123 } }],
-  ['non-admin author', { permission: 'write' }],
-  ['bot author', { author: { ...exceptionAuthor, type: 'Bot' } }],
-  ['expired exception', {}, atExpiry],
-  ['bylaws deletion', { files: [{ ...amendment, status: 'removed' }] }],
-  ['bylaws addition', { files: [{ ...amendment, status: 'added' }] }],
-  ['bylaws rename', { files: [{ ...amendment, status: 'renamed', previous_filename: 'docs/old.md' }] }],
-  ['archive changes', { files: [{ filename: 'versions/archive-0.2.0/intro.md', status: 'modified' }] }],
-  ['policy changes', { files: [{ filename: '.github/scripts/version-archive-review.cjs', status: 'modified' }] }],
-  ['mixed protected changes', { files: [amendment, { filename: '.github/version_protection.md', status: 'modified' }] }],
-  ['mixed ordinary changes', { files: [amendment, { filename: 'docs/intro.md', status: 'modified' }] }]
-]) {
-  test('temporary exception rejects ' + label, async () => {
-    const gh = fake({ author: exceptionAuthor, files: [amendment], ...options });
-    const failures = [];
-    await run({ github: gh, context, now, core: { setFailed: x => failures.push(x) } });
-    assert.deepEqual(gh.statuses.map(x => x.state), ['pending', 'failure']);
-    assert.equal(failures.length, 1);
-  });
-}

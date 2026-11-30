@@ -1,12 +1,8 @@
 'use strict';
 
 const STATUS_CONTEXT = 'version-archives';
-const BYLAWS_PATH = 'docs/bylaws.md';
-// Temporary transition exception; remove after bylaws governance is established.
-const BYLAWS_EXCEPTION_UNTIL = Date.parse('2026-12-31T00:00:00Z');
 const POLICY_PATHS = new Set([
   '.github/version_protection.md',
-  BYLAWS_PATH,
   '.github/workflows/version-archive-review.yml',
   '.github/workflows/version-archive-review-signal.yml',
   '.github/scripts/version-archive-review.cjs',
@@ -158,18 +154,7 @@ function approvedReviewers(reviews, headSha, author) {
   ).map(review => review.user.login);
 }
 
-function temporaryBylawsException(pr, files, now) {
-  return now < BYLAWS_EXCEPTION_UNTIL &&
-    pr.user?.id === 60260750 &&
-    pr.user?.login?.toLowerCase() === 'jfwooten4' &&
-    pr.user?.type === 'User' &&
-    files.length === 1 &&
-    files[0].filename === BYLAWS_PATH &&
-    files[0].status === 'modified' &&
-    !files[0].previous_filename;
-}
-
-async function run({ github, context, core, pull_number, now = Date.now() }) {
+async function run({ github, context, core, pull_number }) {
   const { owner, repo } = context.repo;
   const prNumber = pull_number || context.payload.pull_request?.number;
   if (!prNumber) throw new Error('No PR associated with event');
@@ -190,22 +175,13 @@ async function run({ github, context, core, pull_number, now = Date.now() }) {
     if (files.length >= 3000) throw new Error('PR has 3000+ files; cannot verify complete changes');
     const paths = protectedFiles(files);
     if (!paths.length) {
-      await status('success', 'No protected-file approval required');
+      await status('success', 'No archive approval required');
       return;
     }
-    await status('pending', 'Checking archive integrity and protected-file approvals');
+    await status('pending', 'Checking archive integrity and approvals');
     if (await exactNewArchive({ github, owner, repo, pr, files })) {
       await status('success', 'New archive exactly matches current documentation and sidebar');
       return;
-    }
-    if (temporaryBylawsException(pr, files, now)) {
-      const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
-        owner, repo, username: pr.user.login
-      });
-      if (data.permission === 'admin') {
-        await status('success', 'Temporary JFWooten4 bylaws amendment exception');
-        return;
-      }
     }
     const reviews = await github.paginate(github.rest.pulls.listReviews, {
       owner, repo, pull_number: prNumber, per_page: 100
@@ -215,17 +191,17 @@ async function run({ github, context, core, pull_number, now = Date.now() }) {
       const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
         owner, repo, username: reviewer
       });
-      if (data.permission === 'admin') eligible.push(reviewer);
+      if (['admin', 'write'].includes(data.permission)) eligible.push(reviewer);
     }
     if (eligible.length) {
-      await status('success', 'Protected changes approved by ' + eligible[0]);
+      await status('success', 'Archive changes approved by ' + eligible[0]);
     } else {
-      await status('failure', 'Protected documentation changes require admin approval');
+      await status('failure', 'Archived documentation changes require approval');
       core.setFailed('Changes to ' + paths.join(', ') +
-        ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha);
+        ' require a fresh APPROVED review from a different human with write/admin access on SHA ' + sha);
     }
   } catch (error) {
-    await status('failure', 'Unable to verify protected-file approvals');
+    await status('failure', 'Unable to verify version archive approvals');
     throw error;
   }
 }
