@@ -58,6 +58,27 @@ test('bylaws path and both rename directions are protected', () => {
     { filename: 'docs/bylaws.md', previous_filename: 'docs/old.md' }
   ]) assert.deepEqual(bylawsProtectedFiles([file]), ['docs/bylaws.md']);
 });
+test('stock ledger path and both rename directions are protected', () => {
+  for (const file of [
+    { filename: 'docs/ledger.md', status: 'added' },
+    { filename: 'docs/ledger.md', status: 'modified' },
+    { filename: 'docs/ledger.md', status: 'removed' },
+    { filename: 'docs/relocated.md', previous_filename: 'docs/ledger.md', status: 'renamed' },
+    { filename: 'docs/ledger.md', previous_filename: 'docs/old.md', status: 'renamed' }
+  ]) assert.deepEqual(bylawsProtectedFiles([file]), ['docs/ledger.md']);
+});
+test('stock ledger requires independent current-head admin approval', async () => {
+  const files = [{ filename: 'docs/ledger.md', status: 'modified' }];
+  await check({ files }, 'failure');
+  await check({ files, reviews: [approval] }, 'success');
+  await check({ files, reviews: [approval], permission: 'write' }, 'failure');
+  await check({ files, reviews: [{ ...approval, commit_id: 'old' }] }, 'failure');
+});
+test('temporary bylaws exception does not cover the stock ledger', async () => {
+  const ledger = { filename: 'docs/ledger.md', status: 'modified' };
+  await check({ prAuthor: exceptionAuthor, files: [ledger] }, 'failure');
+  await check({ prAuthor: exceptionAuthor, files: [amendment, ledger] }, 'failure');
+});
 test('the bylaws verifier and policy protect themselves', async () => {
   for (const filename of [
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
