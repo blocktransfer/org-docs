@@ -85,6 +85,7 @@ const config: Config = {
         {
           type: 'dropdown',
           label: 'Organization',
+          to: '/docs/intro',
           position: 'left',
           items: [
             {type: 'doc', docId: 'intro', label: 'Introduction'},
@@ -97,6 +98,7 @@ const config: Config = {
         {
           type: 'dropdown',
           label: 'Operations',
+          to: '/docs/operations/hot-operations',
           position: 'left',
           items: [
             {type: 'doc', docId: 'operations/hot-operations', label: 'Hot Operations'},
@@ -108,6 +110,7 @@ const config: Config = {
         {
           type: 'dropdown',
           label: 'Compliance',
+          to: '/docs/examinations',
           position: 'left',
           items: [
             {type: 'doc', docId: 'examinations/index', label: 'Examinations'},
@@ -119,6 +122,7 @@ const config: Config = {
         {
           type: 'dropdown',
           label: 'Financials',
+          to: '/docs/taxes-and-financials',
           position: 'left',
           items: [
             {type: 'doc', docId: 'finance/index', label: 'Taxes & Financials'},

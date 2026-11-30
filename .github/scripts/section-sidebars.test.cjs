@@ -44,6 +44,25 @@ test('navbar dropdown targets belong to their corresponding section sidebar', ()
   }
 });
 
+test('navbar headings link directly to their section landing documents', () => {
+  const config = fs.readFileSync(path.join(root, 'docusaurus.config.ts'), 'utf8');
+  const sections = [
+    ['Organization', 'intro'],
+    ['Operations', 'operations/hot-operations'],
+    ['Compliance', 'examinations/index'],
+    ['Financials', 'finance/index'],
+  ];
+  for (const [label, id] of sections) {
+    const block = config.split("label: '" + label + "'")[1]?.split('],')[0];
+    assert.ok(block, label);
+    assert.equal(block.match(/docId:\s*'([^']+)'/)?.[1], id, label);
+    const source = fs.readFileSync(path.join(root, 'docs', id + '.md'), 'utf8');
+    const frontMatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    const slug = frontMatter.match(/^slug:\s*(\/[^\r\n]+)$/m)?.[1].trim() ?? '/' + id;
+    assert.equal(block.match(/\bto:\s*'([^']+)'/)?.[1], '/docs' + slug, label);
+  }
+});
+
 test('existing category hierarchy stays within the correct section', () => {
   assert.deepEqual(sidebars.organizationSidebar.filter(x => typeof x === 'object').map(x => x.label), ['Governance']);
   assert.deepEqual(sidebars.operationsSidebar.map(x => x.label), ['Operations', 'Platform', 'Investors']);
