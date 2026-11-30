@@ -82,7 +82,7 @@ The Corporation shall operate through a flat organizational structure of working
 
 **c.) Publication.** Governance proposals shall be published electronically in accordance with the Corporation's operating policies.
 
-**d.) Special Matters.** Any Steward may submit matters for consideration in accordance with the Corporation's operating policies. Notices and proposals shall be transmitted electronically, subject to applicable law.
+**d.) Special Matters.** Any Steward may submit matters for consideration in accordance with the Corporation's operating policies. Notice may be given by email, directed notifications or mentions on online collaboration or social platforms (such as GitHub), or both. Either method shall suffice for internal governance notices, subject to applicable law.
 
 **e.) Remote Communication.** Stewards may communicate, deliberate, and participate in governance remotely in accordance with the Corporation's operating policies.
 
