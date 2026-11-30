@@ -23,6 +23,8 @@ jobs:
         run: node --test .github/scripts/section-sidebars.test.cjs
       - name: Test archive approval policy
         run: node --test .github/scripts/version-archive-review.test.cjs
+      - name: Test bylaws approval policy
+        run: node --test .github/scripts/bylaws-review.test.cjs
       - name: Test historical asset link handling
         run: node --test .github/scripts/remark-archived-assets.test.cjs
       - name: Test 404 history links
