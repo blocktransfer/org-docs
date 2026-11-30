@@ -112,7 +112,7 @@ Each Steward shall promptly disclose any actual or potential conflict of interes
 
 The Corporation shall operate through a flat organizational structure. All persons serving as officers of the Corporation shall bear the title of Steward, without distinction in rank or seniority by virtue of their assigned responsibilities.
 
-Stewards shall exercise such powers and perform such duties as may be assigned to them in accordance with the Corporation's operating policies and applicable law. Such assignments shall not establish a hierarchy among Stewards or confer authority over other Stewards except to the extent expressly necessary to discharge an assigned responsibility.
+Stewards shall be engaged and their responsibilities determined through the Corporation's decentralized governance procedures and operating policies, subject to applicable law. Stewards shall exercise their assigned powers and perform their duties without establishing a hierarchy among themselves or conferring authority over one another except to the extent expressly necessary to discharge an assigned responsibility.
 
 The Corporation shall maintain an electronic record of the responsibilities and authorities assigned to each Steward.
 
