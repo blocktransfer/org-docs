@@ -24,21 +24,3 @@ PRs daily at 00:07 UTC and can be dispatched manually from main. GitHub
 may delay scheduled execution; an already successful status is not
 automatically revoked at the exact cutoff. Recheck outstanding exempt PRs
 at expiration and remove the transition exception when no longer needed.
-
-## Separate required check
-
-After this workflow is merged to main, run Bylaws review against open PRs
-to establish the new commit status. In repository settings, create an active
-branch ruleset targeting the default branch that requires the exact status
-context `bylaws-approval` with no bypass actors. Keep the existing
-`version-archives` required status and archive policy unchanged.
-Do not make this new status required before the trusted workflow is deployed.
-
-The workflows check out trusted main only. Review events trigger a separate
-unprivileged signal that passes only a validated decimal PR number.
-The privileged verifier fetches changed paths, reviews, and permissions
-through the GitHub API. Never execute PR-controlled code with status-write
-permissions. The archive verifier remains independent; a mixed PR must
-satisfy both checks when applicable.
-
-Run `node --test .github/scripts/bylaws-review.test.cjs` for regression tests.
