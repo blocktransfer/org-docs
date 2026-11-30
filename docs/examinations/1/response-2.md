@@ -17,4 +17,4 @@ This June 13, 2025 letter supplies the first portion of BlockTransfer's response
 - Private onboarding records and the relationship between issuer and investor verification
 - Identity verification, sanctions screening, periodic monitoring, record retention, and account restrictions
 
-<Pdf src="/ref/exams/2.pdf" title="Examination Response #2 PDF" />
+<PDF src="/ref/exams/2.pdf" title="Examination Response #2 PDF" />

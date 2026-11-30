@@ -18,4 +18,4 @@ This June 20, 2025 letter responds to staff questions about asset-holder and tok
 - Treatment of an original restricted issuance through a claimable balance
 - Time limitations, restrictive legends, and transaction memo evidence
 
-<Pdf src="/ref/exams/5.pdf" title="Examination Response #5 PDF" />
+<PDF src="/ref/exams/5.pdf" title="Examination Response #5 PDF" />

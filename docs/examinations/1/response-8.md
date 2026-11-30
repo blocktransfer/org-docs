@@ -19,4 +19,4 @@ This September 15, 2025 letter responds to the findings of BlockTransfer's first
 - Principal-office requirements, mail-processing arrangements, and distributed operational models
 - Proposed community participation and governance structures for future remediation
 
-<Pdf src="/ref/exams/8.pdf" title="Examination Response #8 PDF" />
+<PDF src="/ref/exams/8.pdf" title="Examination Response #8 PDF" />

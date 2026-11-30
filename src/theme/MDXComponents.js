@@ -1,7 +1,7 @@
 import MDXComponents from '@theme-original/MDXComponents';
-import Pdf from '@site/src/components/Pdf';
+import PDF from '@site/src/components/PDF';
 
 export default {
   ...MDXComponents,
-  Pdf,
+  PDF,
 };

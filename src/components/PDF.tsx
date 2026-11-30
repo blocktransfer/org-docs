@@ -1,9 +1,9 @@
-type PdfProps = {
+type PDFProps = {
   src: string;
   title: string;
 };
 
-export default function Pdf({src, title}: PdfProps) {
+export default function PDF({src, title}: PDFProps) {
   return (
     <>
       <div className="pdf-actions">

@@ -1,2 +1,2 @@
 // Compatibility for immutable archived documentation.
-export {default} from './Pdf';
+export {default} from './PDF';
