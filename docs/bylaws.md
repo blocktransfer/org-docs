@@ -52,11 +52,7 @@ To the extent permitted by the Statutes and the certificate of incorporation, ac
 
 ## XI. Corporate Seal
 
-The Corporation shall: (check one)
-
-- [ ] HAVE a Corporate Seal. The corporate seal shall be in such form that the Board of Directors shall approve.
-
-- [x] NOT HAVE a Corporate Seal.
+The Corporation shall not have a corporate seal.
 
 ## XII. Execution of Documents
 
