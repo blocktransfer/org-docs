@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, protectedFiles } = require('./bylaws-review.cjs');
+const { run, bylawsProtectedFiles } = require('./bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
 const exceptionAuthor = { id: 60260750, login: 'JFWooten4', type: 'User' };
@@ -56,7 +56,7 @@ test('bylaws path and both rename directions are protected', () => {
     { filename: 'docs/bylaws.md', status: 'removed' },
     { filename: 'docs/relocated.md', previous_filename: 'docs/bylaws.md' },
     { filename: 'docs/bylaws.md', previous_filename: 'docs/old.md' }
-  ]) assert.deepEqual(protectedFiles([file]), ['docs/bylaws.md']);
+  ]) assert.deepEqual(bylawsProtectedFiles([file]), ['docs/bylaws.md']);
 });
 test('the bylaws verifier and policy protect themselves', async () => {
   for (const filename of [

@@ -12,7 +12,7 @@ const POLICY_PATHS = new Set([
   '.github/scripts/bylaws-review.test.cjs'
 ]);
 
-function protectedFiles(files) {
+function bylawsProtectedFiles(files) {
   const matches = new Set();
   for (const file of files) {
     for (const path of [file.filename, file.previous_filename]) {
@@ -71,7 +71,7 @@ async function run({ github, context, core, pull_number, now = Date.now() }) {
       owner, repo, pull_number: prNumber, per_page: 100
     });
     if (files.length >= 3000) throw new Error('PR has 3000+ files; cannot verify complete changes');
-    const paths = protectedFiles(files);
+    const paths = bylawsProtectedFiles(files);
     if (!paths.length) {
       await status('success', 'No bylaws approval required');
       return;
@@ -99,4 +99,4 @@ async function run({ github, context, core, pull_number, now = Date.now() }) {
   }
 }
 
-module.exports = { run, protectedFiles, approvedReviewers };
+module.exports = { run, bylawsProtectedFiles, approvedReviewers };
