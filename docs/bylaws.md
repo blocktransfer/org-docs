@@ -22,13 +22,13 @@ The Corporation shall comply with the annual meeting and election requirements o
 
 ## V. Special Meetings
 
-Special meetings of Shareholders may be called by a Steward authorized under the Corporation's operating policies or by any other person authorized under the Statutes or the certificate of incorporation. The time and means of participation shall be determined within fourteen (14) days after a special meeting has been called.
+Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the certificate of incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
 
 ## VI. Means of Meetings
 
-Annual and special meetings shall be conducted by remote communication, subject to any authorization required by the Statutes. Shareholders of all classes and series may attend any meeting of the Corporation.
+Annual and special meetings shall be conducted exclusively online by Stewards in accordance with the Corporation's operating policies, subject to any authorization required by the Statutes. Shareholders of all classes and series may attend any meeting of the Corporation.
 
-The Corporation shall provide reasonable means of verifying eligible participants, enabling participation in and voting on matters submitted to the meeting, and maintaining a record of such votes and actions, in accordance with the Statutes.
+Stewards shall provide reasonable means of verifying eligible participants, enabling online participation and voting on matters submitted to the meeting, and maintaining an electronic record of such votes and actions, in accordance with the Statutes.
 
 ## VII. Dissolution
 
