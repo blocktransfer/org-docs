@@ -196,8 +196,6 @@ The officer of the Corporation who has charge of the stock ledger of the Corpora
 
 The original, or a copy of these bylaws, as amended or otherwise altered to date, certified by the Secretary, shall be kept at the Corporation's principal executive office and shall be open to inspection by the stockholders of the Corporation, at all reasonable times during office hours.
 
-By the signature below, these bylaws are hereby certified to be a complete and correct copy of the above-named Corporation, duly adopted by the initial Board of Directors on June 20, 2023.
+By the signature below, these bylaws are hereby certified to be a complete and correct copy of the above-named Corporation, duly adopted by the initial Board of Directors on 30 Nov 2026.
 
-By: John Wooten [handwritten signature] Date: 6/20/23 [handwritten]
-
-Print Name: John Wooten Title: Chief Executive Officer
+John Wooten, Steward
