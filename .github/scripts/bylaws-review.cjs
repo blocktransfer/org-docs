@@ -1,11 +1,10 @@
 'use strict';
 
 const STATUS_CONTEXT = 'bylaws-approval';
-const BYLAWS_PATH = 'docs/bylaws.md';
 // Temporary transition exception; remove after bylaws governance is established.
 const BYLAWS_EXCEPTION_UNTIL = Date.parse('2026-12-31T00:00:00Z');
 const POLICY_PATHS = new Set([
-  BYLAWS_PATH,
+  'docs/bylaws.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',
@@ -44,7 +43,7 @@ function temporaryBylawsException(pr, files, now) {
     pr.user?.login?.toLowerCase() === 'jfwooten4' &&
     pr.user?.type === 'User' &&
     files.length === 1 &&
-    files[0].filename === BYLAWS_PATH &&
+    files[0].filename === 'docs/bylaws.md' &&
     files[0].status === 'modified' &&
     !files[0].previous_filename;
 }
