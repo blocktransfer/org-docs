@@ -5,6 +5,7 @@ const STATUS_CONTEXT = 'bylaws-approval';
 const BYLAWS_EXCEPTION_UNTIL = Date.parse('2026-12-31T00:00:00Z');
 const POLICY_PATHS = new Set([
   'docs/bylaws.md',
+  'docs/ledger.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',
