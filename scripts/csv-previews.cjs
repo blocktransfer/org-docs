@@ -58,7 +58,7 @@ function splitRows(rows) {
 }
 
 function previewPath(rawUrl) {
-  return rawUrl.replace(/\.csv$/i, "/view");
+  return rawUrl.replace(/\.csv$/i, "");
 }
 
 // Discover only already-public reference assets. Do not follow symlinks.

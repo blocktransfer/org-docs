@@ -6,7 +6,12 @@ const os = require("node:os");
 const path = require("node:path");
 const {test} = require("node:test");
 const plugin = require("./csv-previews.cjs");
-const {parseCsv, splitRows, remarkCsvPreviews} = plugin;
+const {parseCsv, splitRows, previewPath, remarkCsvPreviews} = plugin;
+
+test("preview URLs omit only the final CSV extension", () => {
+  assert.equal(previewPath("/ref/financials/2025/xlm-deposits.csv"), "/ref/financials/2025/xlm-deposits");
+  assert.equal(previewPath("/ref/report.v2.CSV"), "/ref/report.v2");
+});
 
 test("CSV supports BOM, quoted commas, escaped quotes, multiline cells and empty fields", () => {
   assert.deepEqual(
@@ -64,7 +69,7 @@ test("routes are generated from public CSV assets and current doc links open pre
     addRoute: route => routes.push(route),
   }});
   assert.equal(routes.length, 1);
-  assert.equal(routes[0].path, "/ref/nested/report%20data/view");
+  assert.equal(routes[0].path, "/ref/nested/report%20data");
 
   const original = [
     "/ref/nested/report%20data.csv",
@@ -78,7 +83,7 @@ test("routes are generated from public CSV assets and current doc links open pre
   const current = nodes();
   transform(current, {path: path.join(siteDir, "docs", "records.md")});
   assert.deepEqual(current.children.map(node => node.url), [
-    "/ref/nested/report%20data/view", ...original.slice(1),
+    "/ref/nested/report%20data", ...original.slice(1),
   ]);
   const archive = nodes();
   transform(archive, {path: path.join(siteDir, "versioned_docs", "version-0.3.0", "records.md")});
