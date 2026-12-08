@@ -12,4 +12,22 @@ Weighted acquisition price: $0.09325015 per XLM. The 2024 purchases total 61,662
 
 Source: Stellar Expert trade exports dated December 8, 2026, grouped by offer. Estimated USD basis assumes USDC at par and excludes fees. Append verified acquisitions chronologically and update running totals.
 
-The [Soroban Domains deposits](2025/xlm-deposits.csv) total 70,325.28 XLM, leaving 8,663.1469322 XLM to reconcile against opening holdings, transfers, fees, and other activity. This difference has unknown basis, not zero basis. The schedule tracks documented gross acquisitions, not remaining tax lots or filed tax basis.
+## Incoming transfers pending basis documentation
+
+| Received (UTC) | Source | XLM received | Acquisition cost |
+| --- | --- | ---: | --- |
+| 2023-02-02 09:23:41 | [Coinbase withdrawal](https://stellar.expert/explorer/public/tx/c1989c385d5fabff1a5a2ea3b9ae01d109fcef6ee009e03454f6a8b4c5d3f907) | 8,016.7085687 | Unknown |
+
+The withdrawal amount and timestamp are from the supplied transaction details; the Coinbase purchase records are still needed to establish original acquisition dates and costs. The withdrawal is not counted as a new purchase.
+
+## Reconciliation
+
+| Item | XLM |
+| --- | ---: |
+| Documented DEX acquisitions | 61,662.1330678 |
+| Coinbase withdrawal | 8,016.7085687 |
+| Total documented inflows | 69,678.8416365 |
+| [Soroban Domains deposits](2025/xlm-deposits.csv) | 70,325.2800000 |
+| Remaining difference | 646.4383635 |
+
+Reconcile the remaining difference against opening holdings, transfers, fees, and other activity. The difference is not necessarily a missing purchase, and unknown basis is not zero basis. The schedule tracks documented gross inflows, not remaining tax lots or filed tax basis.
