@@ -1,4 +1,0 @@
-date_utc,offer_id,executions,xlm_acquired,usdc_paid,usd_basis_estimate,usd_per_xlm,running_xlm_acquired,running_usd_basis_estimate,source_url
-2022-09-16,1064283282,1,0.0333664,0.0034283,0.0034283,0.10274707,0.0333664,0.0034283,https://stellar.expert/explorer/public/offer/1064283282
-2024-06-14,1562586121,5,28342.6000006,2750.0000000,2750.0000000,0.09702709,28342.6333670,2750.0034283,https://stellar.expert/explorer/public/offer/1562586121
-2024-07-04,1576079701,13,33319.4997008,3000.0000000,3000.0000000,0.09003737,61662.1330678,5750.0034283,https://stellar.expert/explorer/public/offer/1576079701

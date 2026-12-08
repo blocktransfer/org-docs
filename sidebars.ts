@@ -128,7 +128,6 @@ const sidebars: SidebarsConfig = {
           label: 'Taxes',
           items: [
             'taxes/index',
-            'taxes/xlm-acquisition-basis',
             'taxes/cash/index',
             'taxes/cash/2025'
           ]
