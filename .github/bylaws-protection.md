@@ -20,7 +20,16 @@ PRs are excluded. This is a repository review exception, not a substitute
 for any legally required governance action.
 
 The cutoff applies at verification time. The trusted workflow rechecks open
-PRs daily at 00:07 UTC and can be dispatched manually from main. GitHub
+PRs daily at 00:07 UTC, on pushes to main, and when manually dispatched from main. GitHub
 may delay scheduled execution; an already successful status is not
 automatically revoked at the exact cutoff. Recheck outstanding exempt PRs
 at expiration and remove the transition exception when no longer needed.
+
+## Trusted status-check execution
+
+The read-only signal workflow handles PR updates and review events. Its artifact
+contains only a PR number, which the privileged `workflow_run` verifier treats
+as untrusted input. The verifier checks out main only and independently reads
+the current PR and its reviews through the GitHub API. This avoids the default
+GitHub Actions block on `pull_request_target` in affected public repositories.
+If a signal is missing or cannot run, use the trusted workflow's manual recheck.
