@@ -1,10 +1,18 @@
 'use strict';
 
 const STATUS_CONTEXT = 'bylaws-approval';
-// Temporary transition exception; remove after bylaws governance is established.
-const BYLAWS_EXCEPTION_UNTIL = Date.parse('2026-12-31T00:00:00Z');
+const {isMajorRelease} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'docs/bylaws.md',
+  'versions/archive-0.3.0/bylaws.md',
+  'scripts/bylaws-release.cjs',
+  'scripts/remark-bylaws.cjs',
+  'scripts/bylaws-release.test.cjs',
+  'scripts/sync-versioned-docs.cjs',
+  'scripts/create-docs-version.cjs',
+  'docusaurus.config.ts',
+  'sidebars.ts',
+  'docs/organization.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',
@@ -16,7 +24,12 @@ function bylawsProtectedFiles(files) {
   const matches = new Set();
   for (const file of files) {
     for (const path of [file.filename, file.previous_filename]) {
-      if (POLICY_PATHS.has(path)) matches.add(path);
+      if (typeof path !== 'string') continue;
+      const version = path.match(/^versions\/archive-([^/]+)(?:\/|$)/)?.[1];
+      if (POLICY_PATHS.has(path) || (version && isMajorRelease(version))) matches.add(path);
+      // Draft edits are free, but changing its location or removing it is not.
+      if (path === 'docs/bylaws-proposed.md' &&
+          (file.status !== 'modified' || file.previous_filename)) matches.add(path);
     }
   }
   return [...matches].sort();
@@ -37,18 +50,7 @@ function approvedReviewers(reviews, headSha, author) {
   ).map(review => review.user.login);
 }
 
-function temporaryBylawsException(pr, files, now) {
-  return now < BYLAWS_EXCEPTION_UNTIL &&
-    pr.user?.id === 60260750 &&
-    pr.user?.login?.toLowerCase() === 'jfwooten4' &&
-    pr.user?.type === 'User' &&
-    files.length === 1 &&
-    files[0].filename === 'docs/bylaws.md' &&
-    files[0].status === 'modified' &&
-    !files[0].previous_filename;
-}
-
-async function run({ github, context, core, pull_number, now = Date.now() }) {
+async function run({ github, context, core, pull_number }) {
   const { owner, repo } = context.repo;
   const prNumber = pull_number || context.payload.pull_request?.number;
   if (!prNumber) throw new Error('No PR associated with event');
@@ -77,10 +79,6 @@ async function run({ github, context, core, pull_number, now = Date.now() }) {
       return;
     }
     await status('pending', 'Checking bylaws approval');
-    if (temporaryBylawsException(pr, files, now) && await isAdmin(pr.user.login)) {
-      await status('success', 'Temporary JFWooten4 bylaws amendment exception');
-      return;
-    }
     const reviews = await github.paginate(github.rest.pulls.listReviews, {
       owner, repo, pull_number: prNumber, per_page: 100
     });

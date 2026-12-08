@@ -5,10 +5,7 @@ const assert = require('node:assert/strict');
 const { run, bylawsProtectedFiles } = require('./bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
-const exceptionAuthor = { id: 60260750, login: 'JFWooten4', type: 'User' };
 const amendment = { filename: 'docs/bylaws.md', status: 'modified' };
-const beforeExpiry = Date.parse('2026-12-30T23:59:59Z');
-const atExpiry = Date.parse('2026-12-31T00:00:00Z');
 const context = { repo: { owner: 'blocktransfer', repo: 'org-docs' },
   payload: { pull_request: { number: 1 } }, serverUrl: 'https://github.com', runId: 10 };
 const approval = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
@@ -38,9 +35,9 @@ function fake({ files = [amendment], reviews = [], permission = 'admin',
   };
   return { github, statuses, failures, core: { setFailed: error => failures.push(error) } };
 }
-async function check(options, expected, now = beforeExpiry) {
+async function check(options, expected) {
   const f = fake(options);
-  await run({ github: f.github, core: f.core, context, now });
+  await run({ github: f.github, core: f.core, context });
   assert.equal(f.statuses.at(-1).state, expected);
   assert.ok(f.statuses.every(s => s.context === 'bylaws-approval' && s.sha === 'head'));
   assert.equal(f.failures.length, expected === 'failure' ? 1 : 0);
@@ -79,23 +76,25 @@ for (const [label, options] of [
   ['changes requested', { reviews: [approval, { ...approval, id: 2, state: 'CHANGES_REQUESTED' }] }]
 ]) test('rejects ' + label, async () => { await check(options, 'failure'); });
 
-test('temporary exception permits the designated admin to amend only the bylaws', async () => {
-  const f = await check({ prAuthor: exceptionAuthor }, 'success');
-  assert.match(f.statuses.at(-1).description, /Temporary JFWooten4/);
+test('draft edits and minor snapshots do not require admin review', async () => {
+  await check({ files: [{ filename: 'docs/bylaws-proposed.md', status: 'modified' }] }, 'success');
+  await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws-proposed.md', status: 'added' }] }, 'success');
 });
-for (const [label, options, now = beforeExpiry] of [
-  ['different account', { prAuthor: { ...exceptionAuthor, id: 101 } }],
-  ['non-admin author', { permission: 'write' }],
-  ['bot author', { prAuthor: { ...exceptionAuthor, type: 'Bot' } }],
-  ['expiration', {}, atExpiry],
-  ['deletion', { files: [{ ...amendment, status: 'removed' }] }],
-  ['addition', { files: [{ ...amendment, status: 'added' }] }],
-  ['rename', { files: [{ ...amendment, status: 'renamed', previous_filename: 'docs/old.md' }] }],
-  ['mixed archive changes', { files: [amendment, { filename: 'versions/archive-0.1.0/bylaws.md' }] }],
-  ['policy changes', { files: [{ filename: '.github/bylaws-protection.md' }] }],
-  ['mixed ordinary changes', { files: [amendment, { filename: 'docs/intro.md' }] }]
-]) test('temporary exception rejects ' + label, async () => {
-  await check({ prAuthor: exceptionAuthor, ...options }, 'failure', now);
+
+test('major release, baseline, selection logic, and draft relocation require admin review', async () => {
+  for (const file of [
+    { filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'added' },
+    { filename: 'versions/archive-2.0.0/intro.md', status: 'added' },
+    { filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'removed' },
+    { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'renamed' },
+    { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },
+    { filename: 'scripts/bylaws-release.cjs', status: 'modified' },
+    { filename: 'docusaurus.config.ts', status: 'modified' },
+    { filename: 'docs/bylaws-proposed.md', status: 'removed' }
+  ]) {
+    await check({ files: [file] }, 'failure');
+    await check({ files: [file], reviews: [approval] }, 'success');
+  }
 });
 
 test('API errors and incomplete changed-file listings fail closed', async () => {

@@ -1,26 +1,24 @@
 # Bylaws approval policy
 
-The independent `bylaws-approval` commit status protects `docs/bylaws.md`
-(including additions, amendments, removals, and both rename directions)
-and this policy, its verifier, its review signal, and its regression tests.
+The published bylaws at `/docs/bylaws` are rendered from the latest
+adopted major documentation archive. Version 0.3.0 is the migration
+baseline; its archived bylaws match the previously published document.
 
-A protected change on a PR targeting main requires an explicit APPROVED
-review of the current head SHA by a different human with repository admin
-permission. Write access alone, stale reviews, self approvals, bots, and
-dismissed or superseded approvals do not qualify. Unrelated changes
-automatically receive a successful bylaws status. API failures fail closed.
+Edit `docs/bylaws-proposed.md` to propose amendments. Ordinary amendments
+and minor or patch documentation snapshots do not activate the proposals.
+The Governance sidebar distinguishes the published text from proposals.
+Historical documentation renders the bylaws effective at that version;
+pre-migration archives remain unchanged.
 
-## Temporary exception
+Publish a canonical major version (such as `1.0.0`) with the existing
+documentation archive command to incorporate the proposed text. The
+`bylaws-approval` status requires an independent human administrator's
+APPROVED review on the current head SHA for all changes to major archives,
+the baseline bylaws, the effective page, and the protected policy and
+selection machinery. It also protects against removal or relocation of the
+draft page. Stale, self, bot, dismissed, and non-admin reviews do not qualify.
+The separate `version-archives` approval policy continues to apply.
 
-Until December 31, 2026, at 00:00 UTC, a PR authored by the human GitHub
-account `JFWooten4` (ID `60260750`) can pass without independent approval
-if the author retains admin permission and the PR only modifies
-`docs/bylaws.md`. Additions, deletions, renames, verifier changes, and mixed
-PRs are excluded. This is a repository review exception, not a substitute
-for any legally required governance action.
-
-The cutoff applies at verification time. The trusted workflow rechecks open
-PRs daily at 00:07 UTC and can be dispatched manually from main. GitHub
-may delay scheduled execution; an already successful status is not
-automatically revoked at the exact cutoff. Recheck outstanding exempt PRs
-at expiration and remove the transition exception when no longer needed.
+A repository approval records the publication decision; any legally
+required corporate adoption must precede publication. A draft or GitHub
+approval alone does not amend the corporation's governing documents.

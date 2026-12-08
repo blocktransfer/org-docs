@@ -11,6 +11,7 @@ Explore the organization's governance, team, values, and terminology.
 
 - [Introduction](./intro.md)
 - [Bylaws](./bylaws.md)
+- [Proposed amendments](./bylaws-proposed.md)
 - [Team](./team.md)
 - [Values](./values.md)
 - [Glossary](./glossary.md)

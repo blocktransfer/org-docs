@@ -2,6 +2,7 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const remarkArchivedAssets = require('./scripts/remark-archived-assets.cjs');
+const remarkBylaws = require('./scripts/remark-bylaws.cjs');
 
 const config: Config = {
   title: 'BlockTransfer Org Docs',
@@ -27,7 +28,7 @@ const config: Config = {
       'classic',
       {
         docs: {
-          beforeDefaultRemarkPlugins: [remarkArchivedAssets],
+          beforeDefaultRemarkPlugins: [remarkBylaws, remarkArchivedAssets],
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/blocktransfer/org-docs/tree/main/',
           lastVersion: 'current',

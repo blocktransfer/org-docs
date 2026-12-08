@@ -15,6 +15,11 @@ const sidebars: SidebarsConfig = {
           type: 'doc',
           id: 'bylaws',
           label: 'Bylaws'
+        },
+        {
+          type: 'doc',
+          id: 'bylaws-proposed',
+          label: 'Proposed amendments'
         }
       ]
     },
