@@ -66,3 +66,22 @@ h6 {
   border-radius: var(--ifm-global-radius);
   background: var(--ifm-background-surface-color);
 }
+
+.csv-preview {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.csv-preview table {
+  display: table;
+  margin-bottom: 0;
+  min-width: 100%;
+}
+
+.csv-preview th,
+.csv-preview td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 6rem;
+  vertical-align: top;
+}
