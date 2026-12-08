@@ -16,18 +16,20 @@ Source: Stellar Expert trade exports dated December 8, 2026, grouped by offer. E
 
 | Received (UTC) | Source | XLM received | Acquisition cost |
 | --- | --- | ---: | --- |
+| 2022-09-12 09:51:22 | [GARR…3ILW transfer (memo CB)](https://stellar.expert/explorer/public/tx/a36fff096ed83816dc8ec36dfffe069bf98446da3d397ddf5bb12f41bd3e3466) | 863.5765021 | Unknown |
 | 2023-02-02 09:23:41 | [Coinbase withdrawal](https://stellar.expert/explorer/public/tx/c1989c385d5fabff1a5a2ea3b9ae01d109fcef6ee009e03454f6a8b4c5d3f907) | 8,016.7085687 | Unknown |
 
-The withdrawal amount and timestamp are from the supplied transaction details; the Coinbase purchase records are still needed to establish original acquisition dates and costs. The withdrawal is not counted as a new purchase.
+The transfer amounts and timestamps are from the supplied transaction details. The September 2022 transfer has memo CB, suggesting a Coinbase withdrawal, but the sender's identity is not independently established. Original purchase records are needed to establish acquisition dates and costs. Neither transfer is counted as a new purchase.
 
 ## Reconciliation
 
 | Item | XLM |
 | --- | ---: |
 | Documented DEX acquisitions | 61,662.1330678 |
-| Coinbase withdrawal | 8,016.7085687 |
-| Total documented inflows | 69,678.8416365 |
+| September 2022 transfer | 863.5765021 |
+| February 2023 Coinbase withdrawal | 8,016.7085687 |
+| Total documented inflows | 70,542.4181386 |
 | [Soroban Domains deposits](2025/xlm-deposits.csv) | 70,325.2800000 |
-| Remaining difference | 646.4383635 |
+| Excess documented inflows over domain deposits | 217.1381386 |
 
-Reconcile the remaining difference against opening holdings, transfers, fees, and other activity. The difference is not necessarily a missing purchase, and unknown basis is not zero basis. The schedule tracks documented gross inflows, not remaining tax lots or filed tax basis.
+Documented inflows exceed domain deposits; reconcile the excess against wallet balances, fees, transfers, and other activity. The excess is not necessarily a remaining wallet balance. Unknown basis is not zero basis. The schedule tracks documented gross inflows, not remaining tax lots or filed tax basis.
