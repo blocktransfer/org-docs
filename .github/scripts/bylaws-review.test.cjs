@@ -109,3 +109,26 @@ test('API errors and incomplete changed-file listings fail closed', async () => 
     assert.equal(f.statuses.at(-1).state, 'failure');
   }
 });
+
+test('PR and review signals keep privileged verification on trusted main', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const workflow = name => readFileSync(join(__dirname, '../workflows', name), 'utf8');
+  const signal = workflow('bylaws-review-signal.yml');
+  const verifier = workflow('bylaws-review.yml');
+
+  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited\]/);
+  assert.match(signal, /\n  pull_request_review:\n    types: \[submitted, dismissed, edited\]/);
+  assert.match(signal, /\npermissions:\n  contents: read\n\njobs:/);
+  assert.doesNotMatch(signal, /actions\/checkout|statuses: write/);
+  assert.doesNotMatch(verifier, /pull_request_target/);
+  assert.match(verifier, /\n  workflow_run:\n    workflows: \[Bylaws review signal\]\n    types: \[completed\]/);
+  assert.match(verifier, /event == 'pull_request' \|\| github.event.workflow_run.event == 'pull_request_review'/);
+  assert.match(verifier, /github.event.workflow_run.conclusion == 'success'/);
+  assert.match(verifier, /\n  statuses: write\n/);
+  assert.match(verifier, /\n          ref: main\n          persist-credentials: false/);
+  assert.match(verifier, /\n  push:\n    branches: \[main\]/);
+  assert.match(verifier, /\n  schedule:\n/);
+  assert.match(verifier, /\n  workflow_dispatch:\n/);
+  assert.match(verifier, /state: 'open', base: 'main'/);
+});
