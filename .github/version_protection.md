@@ -87,5 +87,5 @@ affected public repositories. The trusted workflow independently
 fetches the changed paths, pinned Git trees, sidebar blobs, and reviews through
 the GitHub API. It parses static sidebar data without evaluating PR code.
 
-Run `node --test .github/scripts/version-archive-review.test.cjs`
+Run `node --test .github/tests/version-archive-review.test.cjs`
 to verify approval logic.

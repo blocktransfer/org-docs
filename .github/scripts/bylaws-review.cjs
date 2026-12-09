@@ -19,7 +19,7 @@ const POLICY_PATHS = new Set([
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',
   '.github/scripts/bylaws-review.cjs',
-  '.github/scripts/bylaws-review.test.cjs'
+  '.github/tests/bylaws-review.test.cjs'
 ]);
 
 function touchesBylaws(file) {
