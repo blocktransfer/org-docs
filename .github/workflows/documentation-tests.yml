@@ -31,3 +31,5 @@ jobs:
         run: node --test .github/scripts/remark-archived-assets.test.cjs
       - name: Test 404 history links
         run: node --test .github/scripts/not-found-history.test.cjs
+      - name: Test CSV reference previews
+        run: node --test scripts/csv-previews.test.cjs

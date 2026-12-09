@@ -4,6 +4,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 const remarkArchivedAssets = require('./scripts/remark-archived-assets.cjs');
 const remarkBylaws = require('./scripts/remark-bylaws.cjs');
 
+const {remarkCsvPreviews} = require('./scripts/csv-previews.cjs');
+
 const config: Config = {
   title: 'BlockTransfer Org Docs',
   tagline: 'Operational documents and records.',
@@ -23,12 +25,13 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
+  plugins: [require.resolve('./scripts/csv-previews.cjs')],
   presets: [
     [
       'classic',
       {
         docs: {
-          beforeDefaultRemarkPlugins: [remarkBylaws, remarkArchivedAssets],
+          beforeDefaultRemarkPlugins: [remarkBylaws, remarkCsvPreviews, remarkArchivedAssets],
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/blocktransfer/org-docs/tree/main/',
           lastVersion: 'current',
