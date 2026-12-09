@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, bylawsProtectedFiles } = require('./bylaws-review.cjs');
+const { run, bylawsProtectedFiles } = require('../scripts/bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
 const exceptionAuthor = { id: 60260750, login: 'JFWooten4', type: 'User' };
@@ -62,7 +62,7 @@ test('the bylaws verifier and policy protect themselves', async () => {
   for (const filename of [
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
-    '.github/scripts/bylaws-review.test.cjs'
+    '.github/tests/bylaws-review.test.cjs'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
 test('independent current-head admin approval passes', async () => {

@@ -6,7 +6,7 @@ const POLICY_PATHS = new Set([
   '.github/workflows/version-archive-review.yml',
   '.github/workflows/version-archive-review-signal.yml',
   '.github/scripts/version-archive-review.cjs',
-  '.github/scripts/version-archive-review.test.cjs',
+  '.github/tests/version-archive-review.test.cjs',
   '.gitignore',
   'package.json',
   'scripts/archive-versions.cjs',
