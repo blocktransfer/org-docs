@@ -7,7 +7,8 @@ import type {Props} from "@theme/EditThisPage";
 
 export default function EditThisPage(props: Props) {
   const {pathname} = useLocation();
-  if (pathname.replace(/\/+$/, "") !== "/docs/bylaws") {
+  const page = pathname.replace(/\/+$/, "");
+  if (page !== "/docs/bylaws" && page !== "/docs/bylaws-proposed") {
     return <OriginalEditThisPage {...props}/>;
   }
 

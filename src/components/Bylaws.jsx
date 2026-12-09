@@ -56,7 +56,6 @@ export function BylawsPullRequests({date}) {
   return (
     <>
       <p>These pull requests propose changes to the <Link to="/docs/bylaws">bylaws</Link>. They do not become effective simply by being opened or merged.</p>
-      <p><a href={repo + "/edit/main/docs/bylaws.md"}>Propose an amendment</a></p>
       <div aria-live="polite">
         {state.status === "loading" && <p>Loading bylaws pull requests…</p>}
         {state.status === "error" && (
