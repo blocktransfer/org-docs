@@ -8,7 +8,8 @@ const sidebars: SidebarsConfig = {
       label: 'Governance',
       link: {
         type: 'generated-index',
-        title: 'Governance'
+        title: 'Governance',
+        description: 'The current documentation is a working record, with numbered archives preserving earlier snapshots. Major releases (X.0.0) publish material governance changes following ratification by a simple DUNA vote and any other required corporate approvals. Minor and patch releases may record operational changes and proposed amendments without changing the effective bylaws. The Bylaws page displays the latest adopted major release, starting from the 0.3.0 migration baseline; historical pages display the bylaws effective at the time of their archive. Proposed amendments lists changes under consideration. Independent administrator review is required to publish a major release, but GitHub approval does not replace governance ratification.'
       },
       items: [
         {
