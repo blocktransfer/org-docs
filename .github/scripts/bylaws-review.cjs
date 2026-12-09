@@ -6,15 +6,11 @@ const BYLAWS_PATHS = new Set(['docs/bylaws.md']);
 const {isMajorArchivePath} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'scripts/bylaws-proposals.cjs',
-  'src/components/BylawsProposalsPage.jsx',
-  'src/components/Bylaws.jsx',
-  'src/components/bylaws-pull-requests.cjs',
   'src/theme/MDXComponents.js',
   'src/theme/EditThisPage/index.tsx',
   'versions/archive-0.3.0/bylaws.md',
   'scripts/bylaws-release.cjs',
   'scripts/remark-bylaws.cjs',
-  'scripts/bylaws-release.test.cjs',
   'scripts/sync-versioned-docs.cjs',
   'scripts/create-docs-version.cjs',
   'docusaurus.config.ts',

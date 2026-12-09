@@ -65,10 +65,24 @@ test('the bylaws verifier and policy protect themselves', async () => {
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
     '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
-    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js',
+    'src/theme/MDXComponents.js',
     'src/theme/EditThisPage/index.tsx'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
+test('amendment presentation, metadata, and release regression tests do not require admin review', async () => {
+  const files = [
+    'src/components/Bylaws.jsx',
+    'src/components/BylawsProposalsPage.jsx',
+    'src/components/bylaws-pull-requests.cjs',
+    'scripts/bylaws-release.test.cjs',
+    'src/css/custom.css'
+  ].map(filename => ({ filename, status: 'modified' }));
+  assert.deepEqual(bylawsProtectedFiles(files), []);
+  await check({ files }, 'success');
+  await check({ files: [...files, amendment] }, 'failure');
+  await check({ files: [...files, { filename: 'versions/sidebars/version-1.0.0.json', status: 'added' }] }, 'failure');
+});
+
 test('independent current-head admin approval passes', async () => {
   await check({ reviews: [approval] }, 'success');
 });

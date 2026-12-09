@@ -22,6 +22,11 @@ and their archived sidebars, the baseline bylaws, and the protected policy, rend
 machinery. It also protects against removal or relocation of the working file. Stale, self, bot, dismissed, and non-admin reviews do not qualify.
 API failures fail closed. The separate `version-archives` approval policy continues to apply.
 
+Presentation and PR metadata changes in the amendment components and finder,
+stylesheet changes, and release regression tests do not independently require
+bylaws approval. Changes to the effective source, release selection, route
+registration, or trusted approval machinery remain protected.
+
 A repository approval records the publication decision; any legally
 required corporate adoption must precede publication. A draft or GitHub
 approval alone does not amend the corporation's governing documents.
