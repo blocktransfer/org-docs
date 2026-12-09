@@ -132,14 +132,14 @@ h6 {
 .bylaws-pr-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
   overflow-wrap: anywhere;
   color: var(--ifm-color-emphasis-700);
   font-size: 0.85rem;
   line-height: 1.4;
-  max-height: 2.8em;
+  max-height: 4.2em;
   margin-top: 0.2rem;
 }
 
