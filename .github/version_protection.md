@@ -11,17 +11,24 @@ The root manifest is ignored by Git. Do **not** create `versions/history.json`.
 Protected changes include:
 
 - All paths under `versions/`, including archived snapshots and sidebars.
-- The version generation, staging and cleanup scripts under `scripts/`.
+- The version generation, staging, cleanup, and bylaws release-selection scripts under `scripts/`.
 - `package.json`, `.gitignore`, the version-protection policy, and the
   privileged verifier workflow and helper files to prevent unreviewed bypasses.
 
-A PR adding one entirely new archive and its sidebar may pass without an
+A PR adding one entirely new non-major archive and its sidebar may pass without an
 independent review when the archive is an exact Git-tree copy of `docs/`
 from the PR's pinned main base commit, the sidebar is structurally equal to
 that commit's static `sidebars.ts`, and neither live source changes in the PR.
 All existing archive and sidebar entries must be unchanged. Mixed protected
 changes, renames, partial snapshots, and unverifiable sidebar syntax do not
 qualify for the exemption.
+
+Canonical major releases (`X.0.0`, where X is positive) never qualify for the
+exemption, even when the snapshot is exact. Additions, modifications, removals,
+and renames of major archive documents or their archived sidebars require a
+fresh independent human administrator's approval on the current head SHA.
+This also applies when only the archived sidebar changes. The separate
+`bylaws-approval` status enforces administrator review as well.
 
 Any other PR targeting main that modifies a protected path (including removals
 and old names of renamed files) requires an explicit APPROVED review of
@@ -53,7 +60,9 @@ create an active branch ruleset called **Version archive protection**:
 4. Prohibit force pushes and deletions; do not configure bypass permissions.
 5. Verify a test PR changing `versions/archive-0.1.0/` is blocked until
    another write/admin collaborator approves the current head SHA.
-   Confirm that a `docs/`-only PR and an exact new archive pass without this approval.
+   Confirm that a `docs/`-only PR and an exact new non-major archive pass without this approval.
+   Confirm that an exact new major archive or a major archived sidebar change
+   requires an independent administrator, not just a write collaborator.
 
 After merging the workflow, its main-push recheck publishes statuses for open
 PRs. It can also be dispatched manually from main if a signal is missing.

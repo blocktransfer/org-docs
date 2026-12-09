@@ -176,7 +176,7 @@ test('generated root manifest does not require archive reviewer approval', () =>
   assert.deepEqual(protectedFiles([{filename: 'versions.json'}]), []);
 });
 
-function snapshotFixture() {
+function snapshotFixture(version = '0.3.0', options = {}) {
   const entry = (path, sha, type = 'tree') => ({ path, sha, type, mode: type === 'tree' ? '040000' : '100644' });
   const source = "const sidebars: SidebarsConfig = { docsSidebar: ['intro', { type: 'doc', id: 'bylaws', },], }; export default sidebars;";
   const blobs = new Map([['source', source], ['snapshot', JSON.stringify({docsSidebar: ['intro', {id: 'bylaws', type: 'doc'}]})]]);
@@ -184,18 +184,18 @@ function snapshotFixture() {
     ['base', [entry('docs', 'docs'), entry('sidebars.ts', 'source', 'blob'), entry('versions', 'oldVersions')]],
     ['head', [entry('docs', 'docs'), entry('sidebars.ts', 'source', 'blob'), entry('versions', 'newVersions')]],
     ['oldVersions', [entry('archive-0.2.0', 'oldDocs'), entry('sidebars', 'oldSidebars')]],
-    ['newVersions', [entry('archive-0.2.0', 'oldDocs'), entry('archive-0.3.0', 'docs'), entry('sidebars', 'newSidebars')]],
+    ['newVersions', [entry('archive-0.2.0', 'oldDocs'), entry('archive-' + version, 'docs'), entry('sidebars', 'newSidebars')]],
     ['oldSidebars', [entry('version-0.2.0.json', 'oldSidebar', 'blob')]],
-    ['newSidebars', [entry('version-0.2.0.json', 'oldSidebar', 'blob'), entry('version-0.3.0.json', 'snapshot', 'blob')]]
+    ['newSidebars', [entry('version-0.2.0.json', 'oldSidebar', 'blob'), entry('version-' + version + '.json', 'snapshot', 'blob')]]
   ]);
   const files = [
-    { filename: 'versions/archive-0.3.0/intro.md', status: 'added' },
-    { filename: 'versions/archive-0.3.0/bylaws.md', status: 'added' },
-    { filename: 'versions/sidebars/version-0.3.0.json', status: 'added' },
+    { filename: 'versions/archive-' + version + '/intro.md', status: 'added' },
+    { filename: 'versions/archive-' + version + '/bylaws.md', status: 'added' },
+    { filename: 'versions/sidebars/version-' + version + '.json', status: 'added' },
     { filename: 'docusaurus.config.ts', status: 'modified' }
   ];
   const pr = { state: 'open', base: { ref: 'main', sha: 'base' }, head: { sha: 'head' }, user: { login: 'author' } };
-  const github = fake({ files });
+  const github = fake({ ...options, files });
   github.rest.pulls.get = async () => ({ data: pr });
   github.rest.git = {
     getCommit: async ({ commit_sha }) => ({ data: { tree: { sha: commit_sha } } }),
@@ -217,6 +217,53 @@ test('exact new snapshot passes without an independent reviewer', async () => {
   await run({ github: f.github, context, core: { setFailed: () => { throw new Error('unexpected'); } } });
   assert.deepEqual(f.github.statuses.map(x => x.state), ['pending', 'success']);
   assert.match(f.github.statuses.at(-1).description, /exactly matches/);
+});
+
+test('even an exact major snapshot requires fresh independent admin approval', async () => {
+  const review = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
+  for (const [options, expected] of [
+    [{}, 'failure'],
+    [{ reviews: [review], permission: 'write' }, 'failure'],
+    [{ reviews: [{ ...review, commit_id: 'old' }], permission: 'admin' }, 'failure'],
+    [{ reviews: [review], permission: 'admin' }, 'success']
+  ]) {
+    const f = snapshotFixture('1.0.0', options);
+    assert.equal(await exactNewArchive(f), false);
+    const errors = [];
+    await run({ github: f.github, context, core: { setFailed: x => errors.push(x) } });
+    assert.equal(f.github.statuses.at(-1).state, expected);
+    assert.equal(errors.length, expected === 'failure' ? 1 : 0);
+  }
+});
+
+test('major archive modifications, deletions, and both rename directions require admin approval', async () => {
+  const review = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
+  for (const file of [
+    { filename: 'versions/archive-2.0.0/intro.md', status: 'modified' },
+    { filename: 'versions/archive-2.0.0/intro.md', status: 'removed' },
+    { filename: 'versions/sidebars/version-2.0.0.json', status: 'added' },
+    { filename: 'versions/sidebars/version-2.0.0.json', status: 'modified' },
+    { filename: 'versions/sidebars/version-2.0.0.json', status: 'removed' },
+    { filename: 'versions/sidebars/version-2.1.0.json', previous_filename: 'versions/sidebars/version-2.0.0.json', status: 'renamed' },
+    { filename: 'versions/archive-2.0.0/intro.md', previous_filename: 'versions/archive-2.1.0/intro.md', status: 'renamed' }
+  ]) {
+    for (const permission of ['write', 'admin']) {
+      const gh = fake({ files: [file], reviews: [review], permission });
+      const errors = [];
+      await run({ github: gh, context, core: { setFailed: x => errors.push(x) } });
+      assert.equal(gh.statuses.at(-1).state, permission === 'admin' ? 'success' : 'failure');
+      assert.equal(errors.length, permission === 'admin' ? 0 : 1);
+    }
+  }
+});
+
+test('exact minor and patch snapshots retain the exemption', async () => {
+  for (const version of ['1.1.0', '1.0.1']) {
+    const f = snapshotFixture(version);
+    assert.equal(await exactNewArchive(f), true);
+    await run({ github: f.github, context, core: { setFailed: () => { throw new Error('unexpected'); } } });
+    assert.equal(f.github.statuses.at(-1).state, 'success');
+  }
 });
 
 for (const [label, mutate] of [

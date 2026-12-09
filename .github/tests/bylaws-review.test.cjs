@@ -86,12 +86,17 @@ for (const [label, options] of [
 test('draft edits and minor snapshots do not require admin review', async () => {
   await check({ files: [{ filename: 'docs/bylaws.md', status: 'modified' }] }, 'success');
   await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws.md', status: 'added' }] }, 'success');
+  await check({ files: [{ filename: 'versions/sidebars/version-1.0.1.json', status: 'added' }] }, 'success');
 });
 
 test('major release, baseline, selection logic, and draft relocation require admin review', async () => {
   for (const file of [
     { filename: 'versions/archive-1.0.0/bylaws.md', status: 'added' },
     { filename: 'versions/archive-2.0.0/intro.md', status: 'added' },
+    { filename: 'versions/sidebars/version-1.0.0.json', status: 'added' },
+    { filename: 'versions/sidebars/version-2.0.0.json', status: 'modified' },
+    { filename: 'versions/sidebars/version-1.0.0.json', status: 'removed' },
+    { filename: 'versions/sidebars/version-1.1.0.json', previous_filename: 'versions/sidebars/version-1.0.0.json', status: 'renamed' },
     { filename: 'versions/archive-1.0.0/bylaws.md', status: 'removed' },
     { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws.md', status: 'renamed' },
     { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },

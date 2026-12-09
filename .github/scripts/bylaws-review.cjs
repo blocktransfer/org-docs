@@ -3,7 +3,7 @@
 const STATUS_CONTEXT = 'bylaws-approval';
 const BYLAWS_LABEL = 'bylaws';
 const BYLAWS_PATHS = new Set(['docs/bylaws.md']);
-const {isMajorRelease} = require('../../scripts/bylaws-release.cjs');
+const {isMajorArchivePath} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'scripts/bylaws-proposals.cjs',
   'src/components/BylawsProposalsPage.jsx',
@@ -57,8 +57,7 @@ function bylawsProtectedFiles(files) {
   for (const file of files) {
     for (const path of [file.filename, file.previous_filename]) {
       if (typeof path !== 'string') continue;
-      const version = path.match(/^versions\/archive-([^/]+)(?:\/|$)/)?.[1];
-      if (POLICY_PATHS.has(path) || (version && isMajorRelease(version))) matches.add(path);
+      if (POLICY_PATHS.has(path) || isMajorArchivePath(path)) matches.add(path);
       // Draft edits are free, but changing its location or removing it is not.
       if (path === 'docs/bylaws.md' &&
           (file.status !== 'modified' || file.previous_filename)) matches.add(path);
