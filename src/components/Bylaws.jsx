@@ -18,6 +18,26 @@ export function BylawsVersion({version, date, proposals, status}) {
   );
 }
 
+const mergeabilityLabels = {
+  mergeable: "Mergeable",
+  conflicts: "Conflicts",
+  unknown: "Mergeability pending",
+  unavailable: "Mergeability unavailable"
+};
+
+function PullRequestStatus({pr}) {
+  if (pr.status !== "Open") return null;
+  return (
+    <span className="bylaws-pr-status">
+      {pr.draft && <span className="bylaws-notice">Draft</span>}
+      <span className={"bylaws-notice bylaws-merge-" + pr.mergeability}
+        title="Git mergeability against the base branch; not a determination of approval or required checks">
+        {mergeabilityLabels[pr.mergeability]}
+      </span>
+    </span>
+  );
+}
+
 export function BylawsPullRequests({date}) {
   const [state, setState] = useState({status: "loading", items: []});
   useEffect(() => {
@@ -48,7 +68,10 @@ export function BylawsPullRequests({date}) {
             <section key={group.status}>
               <h2>{group.name}</h2>
               {items.length ? <ul className="bylaws-pr-list">{items.map(pr => (
-                <li key={pr.number}><a href={repo + "/pull/" + pr.number}>#{pr.number} — {pr.title}</a></li>
+                <li key={pr.number}>
+                  <a href={repo + "/pull/" + pr.number}>#{pr.number} — {pr.title}</a>
+                  <PullRequestStatus pr={pr}/>
+                </li>
               ))}</ul> : <p>No matching pull requests.</p>}
             </section>
           );

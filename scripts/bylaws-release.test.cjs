@@ -74,7 +74,7 @@ test('renderer selects archived effective text, labels proposals, and preserves 
   assert.deepEqual(legacy, parse('# Legacy'));
 }));
 
-const {touchesBylaws, releaseDay, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
+const {touchesBylaws, releaseDay, mergeability, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
 
 test("proposal list uses exact changed paths and includes renames", () => {
   assert.equal(touchesBylaws({filename: "docs/bylaws-proposed.md"}), true);
@@ -91,15 +91,35 @@ test("proposal list includes only relevant open and merged PRs", async () => {
     calls.push(url);
     let data;
     if (url.includes("/search/issues")) data = {total_count: 1, items: [{number: 3, title: "Merged draft"}]};
-    else if (url.includes("/pulls?")) data = [{number: 4, title: "Open draft"}, {number: 5, title: "Other docs"}];
+    else if (url.includes("/pulls?")) data = [{number: 4, title: "Open draft", draft: true}, {number: 5, title: "Other docs"}];
     else if (url.includes("/5/files")) data = [{filename: "docs/intro.md"}];
+    else if (url.endsWith("/pulls/4")) data = {draft: true, mergeable: false};
     else data = [{filename: "docs/bylaws-proposed.md"}];
     return {ok: true, json: async () => data};
   };
   assert.deepEqual(await loadBylawsPullRequests(fetcher, "27 Nov 2026"), [
-    {number: 4, title: "Open draft", status: "Open"},
+    {number: 4, title: "Open draft", status: "Open", draft: true, mergeability: "conflicts"},
     {number: 3, title: "Merged draft", status: "Merged"}
   ]);
   assert.ok(calls.some(url => decodeURIComponent(url).includes("merged:>=2026-11-27")));
+  assert.ok(!calls.some(url => url.endsWith("/pulls/5") || url.endsWith("/pulls/3")));
   await assert.rejects(loadBylawsPullRequests(async () => ({ok: false, status: 403}), "27 Nov 2026"), /403/);
+});
+
+test("mergeability is independent of draft state and is never inferred from missing data", () => {
+  assert.equal(mergeability({draft: true, mergeable: true}), "mergeable");
+  assert.equal(mergeability({draft: false, mergeable: false}), "conflicts");
+  assert.equal(mergeability({mergeable: null}), "unknown");
+  assert.equal(mergeability({}), "unknown");
+});
+
+test("failed status lookups retain amendments and known draft status", async () => {
+  const fetcher = async url => {
+    if (url.endsWith("/pulls/4")) return {ok: false, status: 403};
+    const data = url.includes("/pulls?") ? [{number: 4, title: "Draft", draft: true}] : [{filename: "docs/bylaws.md"}];
+    return {ok: true, json: async () => data};
+  };
+  assert.deepEqual(await loadBylawsPullRequests(fetcher), [
+    {number: 4, title: "Draft", status: "Open", draft: true, mergeability: "unavailable"}
+  ]);
 });

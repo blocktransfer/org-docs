@@ -49,6 +49,24 @@ async function mergedSince(fetcher, day, signal) {
   }
 }
 
+function mergeability(pr) {
+  if (pr.mergeable === true) return "mergeable";
+  if (pr.mergeable === false) return "conflicts";
+  return "unknown";
+}
+
+async function openStatus(fetcher, root, pr, signal) {
+  try {
+    const detail = await request(fetcher, root + "/" + pr.number, signal);
+    return {draft: typeof detail.draft === "boolean" ? detail.draft : pr.draft,
+      mergeability: mergeability(detail)};
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    // A failed detail lookup must not hide a known amendment or imply it is mergeable.
+    return {draft: pr.draft, mergeability: "unavailable"};
+  }
+}
+
 async function loadBylawsPullRequests(fetcher, label, signal) {
   const day = releaseDay(label);
   const root = api + "/repos/" + repo + "/pulls";
@@ -58,16 +76,18 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   for (const [status, list] of [["Open", open], ["Merged", merged]]) {
     for (const pr of list) {
       if (Number.isSafeInteger(pr.number) && pr.number > 0 && typeof pr.title === "string") {
-        candidates.set(pr.number, {number: pr.number, title: pr.title, status});
+        candidates.set(pr.number, {number: pr.number, title: pr.title, status,
+          ...(status === "Open" ? {draft: pr.draft === true} : {})});
       }
     }
   }
   const matches = [];
   for (const pr of candidates.values()) {
     const files = await pages(fetcher, root + "/" + pr.number + "/files", signal, 3000);
-    if (files.some(touchesBylaws)) matches.push(pr);
+    if (!files.some(touchesBylaws)) continue;
+    matches.push(pr.status === "Open" ? {...pr, ...await openStatus(fetcher, root, pr, signal)} : pr);
   }
   return matches.sort((a, b) => b.number - a.number);
 }
 
-module.exports = {touchesBylaws, releaseDay, loadBylawsPullRequests};
+module.exports = {touchesBylaws, releaseDay, mergeability, loadBylawsPullRequests};

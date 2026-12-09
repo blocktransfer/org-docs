@@ -115,3 +115,21 @@ h6 {
 .bylaws-pr-list li + li {
   margin-top: 0.45rem;
 }
+
+.bylaws-pr-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+}
+
+.bylaws-pr-status .bylaws-notice {
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bylaws-merge-conflicts {
+  border-color: var(--ifm-color-danger);
+}
