@@ -110,8 +110,8 @@ test("proposal list includes only relevant open and merged PRs", async () => {
     return {ok: true, json: async () => data};
   };
   assert.deepEqual(await loadBylawsPullRequests(fetcher, "27 Nov 2026"), [
-    {number: 4, title: "Open draft", status: "Open", draft: true, mergeability: "conflicts"},
-    {number: 3, title: "Merged draft", status: "Merged"}
+    {number: 3, title: "Merged draft", status: "Merged"},
+    {number: 4, title: "Open draft", status: "Open", draft: true, mergeability: "conflicts"}
   ]);
   assert.ok(calls.some(url => decodeURIComponent(url).includes("merged:>=2026-11-27")));
   assert.equal(calls.length, 3);
@@ -153,4 +153,20 @@ test("proposal failures distinguish rate limits, network failures, and incomplet
   await fail(async () => { throw new TypeError("Failed to fetch"); }, "network", /internet connection/);
   await fail(async () => ({ok: true, json: async () => ({})}), "incomplete", /incomplete results/);
   await fail(async () => ({ok: true, json: async () => { throw new SyntaxError("Invalid JSON"); }}), "incomplete", /incomplete results/);
+});
+
+test("amendments are ordered oldest first regardless of search result order", async () => {
+  const fetcher = async url => {
+    const query = new URL(url).searchParams.get("q");
+    if (!query) return {ok: true, json: async () => ({draft: false, mergeable: true})};
+    const numbers = query.includes("is:merged") ? [93, 81, 82] : [101, 99];
+    return {ok: true, json: async () => ({
+      total_count: numbers.length,
+      items: numbers.map(number => ({number, title: "Amendment " + number}))
+    })};
+  };
+  const items = await loadBylawsPullRequests(fetcher, "27 Nov 2026");
+  assert.deepEqual(items.map(pr => pr.number), [81, 82, 93, 99, 101]);
+  assert.deepEqual(items.filter(pr => pr.status === "Open").map(pr => pr.number), [99, 101]);
+  assert.deepEqual(items.filter(pr => pr.status === "Merged").map(pr => pr.number), [81, 82, 93]);
 });

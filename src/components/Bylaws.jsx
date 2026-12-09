@@ -65,7 +65,7 @@ export function BylawsPullRequests({date}) {
               <button type="button" className="button button--outline button--primary button--sm"
                 onClick={() => setAttempt(value => value + 1)}>Try again</button>
               <a className="button button--outline button--secondary button--sm"
-                href={repo + "/pulls?q=" + encodeURIComponent("is:pr label:bylaws")}>Browse bylaws amendments</a>
+                href={repo + "/pulls?q=" + encodeURIComponent("is:pr label:bylaws sort:created-asc")}>Browse bylaws amendments</a>
             </div>
           </div>
         )}

@@ -110,7 +110,7 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   for (const pr of candidates.values()) {
     matches.push(pr.status === "Open" ? {...pr, ...await openStatus(fetcher, root, pr, signal)} : pr);
   }
-  return matches.sort((a, b) => b.number - a.number);
+  return matches.sort((a, b) => a.number - b.number);
 }
 
 module.exports = {releaseDay, mergeability, failureMessage, loadBylawsPullRequests};
