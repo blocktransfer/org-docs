@@ -20,11 +20,6 @@ const sidebars: SidebarsConfig = {
           type: 'link',
           href: '/docs/bylaws-proposed',
           label: 'Proposed amendments (current)'
-        },
-        {
-          type: 'doc',
-          id: 'ledger',
-          label: 'Stock Ledger'
         }
       ]
     },
