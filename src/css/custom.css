@@ -133,3 +133,22 @@ h6 {
 .bylaws-merge-conflicts {
   border-color: var(--ifm-color-danger);
 }
+
+.bylaws-pr-number {
+  margin-inline-end: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  vertical-align: middle;
+  color: var(--ifm-link-color);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bylaws-pr-number:hover,
+.bylaws-pr-number:focus-visible {
+  color: var(--ifm-link-hover-color);
+  border-color: currentColor;
+  text-decoration: none;
+}

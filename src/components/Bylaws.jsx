@@ -80,7 +80,9 @@ export function BylawsPullRequests({date}) {
               <h2>{group.name}</h2>
               {items.length ? <ul className="bylaws-pr-list">{items.map(pr => (
                 <li key={pr.number}>
-                  <a href={repo + "/pull/" + pr.number}>#{pr.number} — {pr.title}</a>
+                  <a className="bylaws-notice bylaws-pr-number" href={repo + "/pull/" + pr.number}
+                    aria-label={"Pull request #" + pr.number + ": " + pr.title}>#{pr.number}</a>
+                  <a href={repo + "/pull/" + pr.number}>{pr.title}</a>
                   <PullRequestStatus pr={pr}/>
                 </li>
               ))}</ul> : <p>No matching pull requests.</p>}
