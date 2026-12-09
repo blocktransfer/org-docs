@@ -27,6 +27,8 @@ jobs:
         run: node --test .github/scripts/bylaws-review.test.cjs
       - name: Test historical asset link handling
         run: node --test .github/scripts/remark-archived-assets.test.cjs
+      - name: Test archive version navigation
+        run: node --test .github/scripts/version-target.test.cjs
       - name: Test 404 history links
         run: node --test .github/scripts/not-found-history.test.cjs
       - name: Test CSV reference previews
