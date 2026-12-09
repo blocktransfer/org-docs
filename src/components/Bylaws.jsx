@@ -40,16 +40,17 @@ function PullRequestStatus({pr}) {
 
 export function BylawsPullRequests({date}) {
   const [state, setState] = useState({status: "loading", items: []});
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const controller = new AbortController();
     setState({status: "loading", items: []});
     requests.loadBylawsPullRequests(fetch, date, controller.signal).then(items => {
       if (!controller.signal.aborted) setState({status: "ready", items});
-    }).catch(() => {
-      if (!controller.signal.aborted) setState({status: "error", items: []});
+    }).catch(error => {
+      if (!controller.signal.aborted) setState({status: "error", items: [], message: requests.failureMessage(error)});
     });
     return () => controller.abort();
-  }, [date]);
+  }, [date, attempt]);
   const day = requests.releaseDay(date);
   const groups = [
     {name: "Open pull requests", status: "Open"},
@@ -61,7 +62,17 @@ export function BylawsPullRequests({date}) {
       <p><a href={repo + "/blob/main/docs/bylaws-proposed.md"}>View the working draft on GitHub.</a></p>
       <div aria-live="polite">
         {state.status === "loading" && <p>Loading bylaws pull requests…</p>}
-        {state.status === "error" && <p>GitHub could not provide a complete list. <a href={repo + "/pulls"}>Browse pull requests on GitHub.</a></p>}
+        {state.status === "error" && (
+          <div>
+            <p><strong>Proposed amendments temporarily unavailable.</strong> {state.message} This does not mean there are no proposed amendments.</p>
+            <div className="bylaws-notices">
+              <button type="button" className="button button--outline button--primary button--sm"
+                onClick={() => setAttempt(value => value + 1)}>Try again</button>
+              <a className="button button--outline button--secondary button--sm"
+                href={repo + "/pulls"}>Browse pull requests on GitHub</a>
+            </div>
+          </div>
+        )}
         {state.status === "ready" && groups.map(group => {
           const items = state.items.filter(pr => pr.status === group.status);
           return (

@@ -74,7 +74,7 @@ test('renderer selects archived effective text, labels proposals, and preserves 
   assert.deepEqual(legacy, parse('# Legacy'));
 }));
 
-const {touchesBylaws, releaseDay, mergeability, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
+const {touchesBylaws, releaseDay, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
 
 test("proposal list uses exact changed paths and includes renames", () => {
   assert.equal(touchesBylaws({filename: "docs/bylaws-proposed.md"}), true);
@@ -122,4 +122,22 @@ test("failed status lookups retain amendments and known draft status", async () 
   assert.deepEqual(await loadBylawsPullRequests(fetcher), [
     {number: 4, title: "Draft", status: "Open", draft: true, mergeability: "unavailable"}
   ]);
+});
+
+test("proposal failures distinguish rate limits, network failures, and incomplete results", async () => {
+  const fail = async (fetcher, code, pattern) => {
+    await assert.rejects(loadBylawsPullRequests(fetcher), error => {
+      assert.equal(error.code, code);
+      assert.match(failureMessage(error), pattern);
+      return true;
+    });
+  };
+  await fail(async () => ({ok: false, status: 429}), "rate-limit", /shared network/);
+  await fail(async () => ({ok: false, status: 403, headers: {get: name => name === "x-ratelimit-remaining" ? "0" : null}}), "rate-limit", /request limit/);
+  await fail(async () => ({ok: false, status: 403, json: async () => ({message: "You have exceeded a secondary rate limit."})}), "rate-limit", /request limit/);
+  await fail(async () => ({ok: false, status: 403, json: async () => ({message: "Forbidden"})}), "http", /could not provide/);
+  await fail(async () => ({ok: false, status: 503}), "http", /could not provide/);
+  await fail(async () => { throw new TypeError("Failed to fetch"); }, "network", /internet connection/);
+  await fail(async () => ({ok: true, json: async () => ({})}), "incomplete", /incomplete results/);
+  await fail(async () => ({ok: true, json: async () => { throw new SyntaxError("Invalid JSON"); }}), "incomplete", /incomplete results/);
 });

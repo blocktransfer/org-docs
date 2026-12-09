@@ -17,19 +17,60 @@ function releaseDay(label) {
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : iso;
 }
 
+function requestError(code, message) {
+  return Object.assign(new Error(message), {code});
+}
+
+function failureMessage(error) {
+  switch (error?.code) {
+    case "rate-limit":
+      return "GitHub's request limit has been reached. This can happen on a shared network. Please try again later.";
+    case "network":
+      return "Unable to connect to GitHub. Check your internet connection or try again later.";
+    case "incomplete":
+      return "GitHub returned incomplete results. The amendment list cannot be verified right now.";
+    default:
+      return "GitHub could not provide the amendment list. Please try again later.";
+  }
+}
+
 async function request(fetcher, url, signal) {
-  const response = await fetcher(url, {signal, headers: {Accept: "application/vnd.github+json"}});
-  if (!response.ok) throw new Error("GitHub returned HTTP " + response.status);
-  return response.json();
+  let response;
+  try {
+    response = await fetcher(url, {signal, headers: {Accept: "application/vnd.github+json"}});
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw requestError("network", "Unable to connect to GitHub");
+  }
+  if (!response.ok) {
+    const header = name => response.headers?.get(name);
+    let limited = response.status === 429 ||
+      (response.status === 403 && (header("x-ratelimit-remaining") === "0" || !!header("retry-after")));
+    if (response.status === 403 && !limited) {
+      try {
+        const body = await response.json();
+        limited = typeof body?.message === "string" && /rate limit/i.test(body.message);
+      } catch {
+        // A missing or invalid error body does not establish a rate limit.
+      }
+    }
+    throw requestError(limited ? "rate-limit" : "http", "GitHub returned HTTP " + response.status);
+  }
+  try {
+    return await response.json();
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    throw requestError("incomplete", "Invalid GitHub response");
+  }
 }
 
 async function pages(fetcher, url, signal, max = Infinity) {
   const results = [];
   for (let page = 1; ; page++) {
     const data = await request(fetcher, url + (url.includes("?") ? "&" : "?") + "per_page=100&page=" + page, signal);
-    if (!Array.isArray(data)) throw new Error("Unexpected GitHub response");
+    if (!Array.isArray(data)) throw requestError("incomplete", "Unexpected GitHub response");
     results.push(...data);
-    if (results.length >= max) throw new Error("GitHub file list may be incomplete");
+    if (results.length >= max) throw requestError("incomplete", "GitHub file list may be incomplete");
     if (data.length < 100) return results;
   }
 }
@@ -41,11 +82,11 @@ async function mergedSince(fetcher, day, signal) {
   for (let page = 1; ; page++) {
     const data = await request(fetcher, api + "/search/issues?q=" + query + "&per_page=100&page=" + page, signal);
     if (data.incomplete_results || data.total_count > 1000 || !Array.isArray(data.items)) {
-      throw new Error("GitHub search results are incomplete");
+      throw requestError("incomplete", "GitHub search results are incomplete");
     }
     results.push(...data.items);
     if (results.length >= data.total_count) return results;
-    if (!data.items.length) throw new Error("GitHub search returned an incomplete page");
+    if (!data.items.length) throw requestError("incomplete", "GitHub search returned an incomplete page");
   }
 }
 
@@ -90,4 +131,4 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   return matches.sort((a, b) => b.number - a.number);
 }
 
-module.exports = {touchesBylaws, releaseDay, mergeability, loadBylawsPullRequests};
+module.exports = {touchesBylaws, releaseDay, mergeability, failureMessage, loadBylawsPullRequests};
