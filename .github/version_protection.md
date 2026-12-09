@@ -55,8 +55,8 @@ create an active branch ruleset called **Version archive protection**:
    another write/admin collaborator approves the current head SHA.
    Confirm that a `docs/`-only PR and an exact new archive pass without this approval.
 
-After merging the workflow, open or update a PR to produce the first
-`version-archives` check if the ruleset UI does not yet list it.
+After merging the workflow, its main-push recheck publishes statuses for open
+PRs. It can also be dispatched manually from main if a signal is missing.
 
 ## Testing and version creation
 
@@ -78,10 +78,14 @@ sorting of folder suffixes, matching Docusaurus's required ordering.
 
 The privileged `version-archive-review.yml` workflow checks out **main**
 only, never PR-controlled code. An unprivileged
-`version-archive-review-signal.yml` workflow emits a validated numeric
-PR number for review-event rechecks. The trusted workflow independently
+`version-archive-review-signal.yml` workflow emits an untrusted numeric
+PR number for PR updates and review events. The privileged `workflow_run`
+verifier validates that number before use. It also rechecks open PRs on
+pushes to main, daily at 00:17 UTC, and on manual dispatch from main.
+This avoids the default GitHub Actions block on `pull_request_target` in
+affected public repositories. The trusted workflow independently
 fetches the changed paths, pinned Git trees, sidebar blobs, and reviews through
 the GitHub API. It parses static sidebar data without evaluating PR code.
 
-Run `node --test .github/scripts/version-archive-review.test.cjs`
+Run `node --test .github/tests/version-archive-review.test.cjs`
 to verify approval logic.

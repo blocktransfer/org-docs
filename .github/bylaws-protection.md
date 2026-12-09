@@ -1,27 +1,37 @@
 # Bylaws approval policy
 
-The independent `bylaws-approval` commit status protects `docs/bylaws.md` and
-`docs/ledger.md` (including additions, amendments, removals, and both rename directions)
-and this policy, its verifier, its review signal, and its regression tests.
+The published bylaws at `/docs/bylaws` are rendered from the latest
+adopted major documentation archive. Version 0.3.0 is the migration
+baseline; its archived bylaws preserve the pre-amendment text.
 
-A protected change on a PR targeting main requires an explicit APPROVED
-review of the current head SHA by a different human with repository admin
-permission. Write access alone, stale reviews, self approvals, bots, and
-dismissed or superseded approvals do not qualify. Unrelated changes
-automatically receive a successful bylaws status. API failures fail closed.
+Edit `docs/bylaws.md` to propose amendments. It is the only working source.
+Ordinary amendments and minor or patch documentation snapshots do not activate
+the proposals. The public Bylaws page renders the effective archive, not the
+working file. The Governance sidebar links to the current, generated
+`/docs/bylaws-proposed` route; it has no Markdown source. The trusted review
+workflow maintains the `bylaws` label from exact changed paths (including
+renames), and the finder searches that label. Labels are not approval evidence.
+Historical documentation renders the bylaws effective at that version;
+pre-migration archives remain unchanged.
 
-## Temporary exception
+Publish a canonical major version (such as `1.0.0`) with the existing
+documentation archive command to incorporate the proposed text. The
+`bylaws-approval` status requires an independent human administrator's
+APPROVED review on the current head SHA for all changes to major archives,
+the baseline bylaws, the stock ledger (`docs/ledger.md`, including additions,
+modifications, deletions, and both rename directions), and the protected policy,
+rendering, and selection machinery. It also protects against removal or relocation of the working file. Stale, self, bot, dismissed, and non-admin reviews do not qualify.
+API failures fail closed. The separate `version-archives` approval policy continues to apply.
 
-Until December 31, 2026, at 00:00 UTC, a PR authored by the human GitHub
-account `JFWooten4` (ID `60260750`) can pass without independent approval
-if the author retains admin permission and the PR only modifies
-`docs/bylaws.md`. Ledger changes, additions, deletions, renames, verifier
-changes, and mixed PRs are excluded. The ledger protection takes effect once
-the updated trusted verifier is merged into main. This is a repository review exception, not a substitute
-for any legally required governance action.
+A repository approval records the publication decision; any legally
+required corporate adoption must precede publication. A draft or GitHub
+approval alone does not amend the corporation's governing documents.
 
-The cutoff applies at verification time. The trusted workflow rechecks open
-PRs daily at 00:07 UTC and can be dispatched manually from main. GitHub
-may delay scheduled execution; an already successful status is not
-automatically revoked at the exact cutoff. Recheck outstanding exempt PRs
-at expiration and remove the transition exception when no longer needed.
+## Trusted status-check execution
+
+The read-only signal workflow handles PR updates and review events. Its artifact
+contains only a PR number, which the privileged `workflow_run` verifier treats
+as untrusted input. The verifier checks out main only and independently reads
+the current PR and its reviews through the GitHub API. This avoids the default
+GitHub Actions block on `pull_request_target` in affected public repositories.
+If a signal is missing or cannot run, use the trusted workflow's manual recheck.

@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, protectedFiles, approvedReviewers, exactNewArchive, parseSidebarSource } = require('./version-archive-review.cjs');
+const { run, protectedFiles, approvedReviewers, exactNewArchive, parseSidebarSource } = require('../scripts/version-archive-review.cjs');
 
 test('detects all protected version paths and historic rename sources', () => {
   assert.deepEqual(protectedFiles([
@@ -11,10 +11,12 @@ test('detects all protected version paths and historic rename sources', () => {
     { filename: 'new/location.md', previous_filename: 'versions/archive-0.1.0/old.md' },
     { filename: 'versions/sidebars/version-0.1.0.json' },
     { filename: '.github/scripts/version-archive-review.cjs' },
+    { filename: '.github/tests/version-archive-review.test.cjs' },
     { filename: '.github/workflows/version-archive-review.yml' },
     { filename: '.github/version_protection.md' }
   ]), [
     '.github/scripts/version-archive-review.cjs',
+    '.github/tests/version-archive-review.test.cjs',
     '.github/version_protection.md',
     '.github/workflows/version-archive-review.yml',
     'versions/archive-0.1.0/intro.md',
@@ -85,6 +87,7 @@ test('unrelated docs changes pass automatically without fetching reviews', async
 for (const filename of [
   'versions/archive-0.1.0/intro.md', 'versions/sidebars/version-0.1.0.json',
   '.github/scripts/version-archive-review.cjs',
+  '.github/tests/version-archive-review.test.cjs',
   '.github/version_protection.md'
 ]) {
   test('unapproved protected change fails: ' + filename, async () => {
@@ -247,4 +250,27 @@ test('new snapshot Git API failure fails closed', async () => {
   f.github.rest.git.getTree = async () => ({ data: { tree: [], truncated: true } });
   await assert.rejects(run({ github: f.github, context, core: { setFailed() {} } }), /Incomplete Git tree/);
   assert.equal(f.github.statuses.at(-1).state, 'failure');
+});
+
+test('PR and review signals keep privileged verification on trusted main', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const workflow = name => readFileSync(join(__dirname, '../workflows', name), 'utf8');
+  const signal = workflow('version-archive-review-signal.yml');
+  const verifier = workflow('version-archive-review.yml');
+
+  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited\]/);
+  assert.match(signal, /\n  pull_request_review:\n    types: \[submitted, dismissed, edited\]/);
+  assert.match(signal, /\npermissions:\n  contents: read\n\njobs:/);
+  assert.doesNotMatch(signal, /actions\/checkout|statuses: write/);
+  assert.doesNotMatch(verifier, /pull_request_target/);
+  assert.match(verifier, /\n  workflow_run:\n    workflows: \[Version archive review signal\]\n    types: \[completed\]/);
+  assert.match(verifier, /event == 'pull_request' \|\| github.event.workflow_run.event == 'pull_request_review'/);
+  assert.match(verifier, /github.event.workflow_run.conclusion == 'success'/);
+  assert.match(verifier, /\n  statuses: write\n/);
+  assert.match(verifier, /\n          ref: main\n          persist-credentials: false/);
+  assert.match(verifier, /\n  push:\n    branches: \[main\]/);
+  assert.match(verifier, /\n  schedule:\n/);
+  assert.match(verifier, /\n  workflow_dispatch:\n/);
+  assert.match(verifier, /state: 'open', base: 'main'/);
 });

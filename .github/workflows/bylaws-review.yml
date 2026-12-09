@@ -1,9 +1,8 @@
 name: Bylaws review
 
 on:
-  pull_request_target:
+  push:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
   schedule:
     - cron: '7 0 * * *'
   workflow_dispatch:
@@ -13,13 +12,13 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
   actions: read
   statuses: write
 
 jobs:
   verify-bylaws:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request_review' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'workflow_run' || ((github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_review') && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     steps:
       # The workflow and checked-out code both originate from trusted main.
@@ -31,7 +30,7 @@ jobs:
         with:
           script: |
             const { run } = require('./.github/scripts/bylaws-review.cjs');
-            let pull_number = context.payload.pull_request?.number;
+            let pull_number;
             if (context.eventName === 'workflow_run') {
               // The artifact is untrusted: extract ONLY a decimal PR number.
               const { owner, repo } = context.repo;
@@ -40,7 +39,7 @@ jobs:
                 owner, repo, run_id, per_page: 100
               });
               const artifact = artifacts.find(a => a.name === 'bylaws-review-pr' && !a.expired);
-              if (!artifact) throw new Error('Review signal artifact is missing');
+              if (!artifact) throw new Error('PR signal artifact is missing');
               const response = await github.rest.actions.downloadArtifact({
                 owner, repo, artifact_id: artifact.id, archive_format: 'zip'
               });
@@ -51,10 +50,10 @@ jobs:
               const text = cp.execFileSync('unzip', ['-p', filename, 'pr-number.txt'], {
                 encoding: 'utf8', maxBuffer: 1024
               }).trim();
-              if (!/^[1-9][0-9]{0,8}$/.test(text)) throw new Error('Invalid review signal PR number');
+              if (!/^[1-9][0-9]{0,8}$/.test(text)) throw new Error('Invalid PR signal number');
               pull_number = Number(text);
             }
-            if (context.eventName === 'schedule' || context.eventName === 'workflow_dispatch') {
+            if (context.eventName === 'schedule' || context.eventName === 'workflow_dispatch' || context.eventName === 'push') {
               const { owner, repo } = context.repo;
               const prs = await github.paginate(github.rest.pulls.list, {
                 owner, repo, state: 'open', base: 'main', per_page: 100

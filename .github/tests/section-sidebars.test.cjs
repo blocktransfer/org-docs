@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {test} = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
-const {parseSidebarSource} = require('./version-archive-review.cjs');
+const {parseSidebarSource} = require('../scripts/version-archive-review.cjs');
 const root = path.resolve(__dirname, '../..');
 
 const sidebars = parseSidebarSource(fs.readFileSync(path.join(root, 'sidebars.ts'), 'utf8'));
