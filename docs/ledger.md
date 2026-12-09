@@ -1,4 +1,11 @@
+---
+title: Stock Ledger
+description: Stock ledger of BlockTrans Syndicate under 8 Del. C. §§ 219 and 224.
+---
+
 # Stock Ledger
+
+[Delaware General Corporation Law, Title 8, Chapter 1, Subchapter VII](https://delcode.delaware.gov/title8/c001/sc07/index.html)
 
 ## Shareholders of record
 
