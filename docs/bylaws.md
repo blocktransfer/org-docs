@@ -72,6 +72,8 @@ The Corporation may advance reasonable defense expenses, including attorney's fe
 
 Indemnification rights and any granted advancement rights shall continue after a Steward's departure for acts or omissions arising from their covered service and shall benefit their heirs, executors, and administrators, subject to applicable law. No subsequent amendment or repeal of these Bylaws shall impair accrued rights to the extent protected by the Statutes.
 
+## XIV. Amendments
+
 These Bylaws may be amended upon approval by Shareholders holding at least 75% of the voting power entitled to vote on the matter, subject to the Statutes and the certificate of incorporation. Proposed amendments shall be published electronically and submitted for online voting in accordance with the Corporation's decentralized governance procedures, without dispensing with any approvals required by law.
 
 ## XV. Stock Certificates
