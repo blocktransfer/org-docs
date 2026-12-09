@@ -15,6 +15,11 @@ const sidebars: SidebarsConfig = {
           type: 'doc',
           id: 'bylaws',
           label: 'Bylaws'
+        },
+        {
+          type: 'link',
+          href: '/docs/bylaws-proposed',
+          label: 'Proposed amendments (current)'
         }
       ]
     },

@@ -2,8 +2,28 @@ import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 const remarkArchivedAssets = require('./scripts/remark-archived-assets.cjs');
+const remarkBylaws = require('./scripts/remark-bylaws.cjs');
 
 const {remarkCsvPreviews} = require('./scripts/csv-previews.cjs');
+
+const versions = {
+  current: {
+    label: 'Current',
+    badge: false,
+  },
+  '0.3.0': {
+    label: '27 Nov 2026',
+    banner: 'none',
+  },
+  '0.2.0': {
+    label: '14 Sep 2026',
+    banner: 'none',
+  },
+  '0.1.0': {
+    label: '2 Jun 2026',
+    banner: 'none',
+  },
+} as const;
 
 const config: Config = {
   title: 'BlockTransfer Org Docs',
@@ -24,34 +44,17 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
-  plugins: [require.resolve('./scripts/csv-previews.cjs')],
+  plugins: [require.resolve('./scripts/csv-previews.cjs'), [require.resolve('./scripts/bylaws-proposals.cjs'), {versions}]],
   presets: [
     [
       'classic',
       {
         docs: {
-          beforeDefaultRemarkPlugins: [remarkCsvPreviews, remarkArchivedAssets],
+          beforeDefaultRemarkPlugins: [[remarkBylaws, {versions}], remarkCsvPreviews, remarkArchivedAssets],
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/blocktransfer/org-docs/tree/main/',
           lastVersion: 'current',
-          versions: {
-            current: {
-              label: 'Current',
-              badge: false,
-            },
-            '0.3.0': {
-              label: '27 Nov 2026',
-              banner: 'none',
-            },
-            '0.2.0': {
-              label: '14 Sep 2026',
-              banner: 'none',
-            },
-            '0.1.0': {
-              label: '2 Jun 2026',
-              banner: 'none',
-            },
-          },
+          versions,
         },
         blog: false,
         theme: {

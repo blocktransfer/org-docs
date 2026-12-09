@@ -3,7 +3,7 @@ name: Bylaws review signal
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
+    types: [opened, reopened, synchronize, ready_for_review, edited, closed]
   pull_request_review:
     types: [submitted, dismissed, edited]
 

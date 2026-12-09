@@ -2,24 +2,26 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, bylawsProtectedFiles } = require('../scripts/bylaws-review.cjs');
+const { run, bylawsProtectedFiles, touchesBylaws } = require('../scripts/bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
-const exceptionAuthor = { id: 60260750, login: 'JFWooten4', type: 'User' };
-const amendment = { filename: 'docs/bylaws.md', status: 'modified' };
-const beforeExpiry = Date.parse('2026-12-30T23:59:59Z');
-const atExpiry = Date.parse('2026-12-31T00:00:00Z');
+const draft = { filename: 'docs/bylaws.md', status: 'modified' };
+const amendment = { filename: 'scripts/bylaws-release.cjs', status: 'modified' };
 const context = { repo: { owner: 'blocktransfer', repo: 'org-docs' },
   payload: { pull_request: { number: 1 } }, serverUrl: 'https://github.com', runId: 10 };
 const approval = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
 
 function fake({ files = [amendment], reviews = [], permission = 'admin',
-  prAuthor = author, throwFiles = false, throwPermissions = false } = {}) {
-  const statuses = [], failures = [];
+  prAuthor = author, throwFiles = false, throwPermissions = false, labels = [], state = 'open', throwLabels = false } = {}) {
+  const statuses = [], failures = [], labelCalls = [], warnings = [];
   const github = { rest: {
     pulls: {
-      get: async () => ({ data: { state: 'open', base: { ref: 'main' }, head: { sha: 'head' }, user: prAuthor } }),
+      get: async () => ({ data: { state, base: { ref: 'main' }, head: { sha: 'head' }, user: prAuthor, labels: labels.map(name => ({name})) } }),
       listFiles() {}, listReviews() {}
+    },
+    issues: {
+      addLabels: async item => { if (throwLabels) throw new Error('label failed'); labelCalls.push(['add', item.labels]); },
+      removeLabel: async item => { if (throwLabels) throw new Error('label failed'); labelCalls.push(['remove', item.name]); }
     },
     repos: {
       createCommitStatus: async item => { statuses.push(item); },
@@ -36,11 +38,11 @@ function fake({ files = [amendment], reviews = [], permission = 'admin',
     }
     return reviews;
   };
-  return { github, statuses, failures, core: { setFailed: error => failures.push(error) } };
+  return { github, statuses, failures, labelCalls, warnings, core: { setFailed: error => failures.push(error), warning: message => warnings.push(message) } };
 }
-async function check(options, expected, now = beforeExpiry) {
+async function check(options, expected) {
   const f = fake(options);
-  await run({ github: f.github, core: f.core, context, now });
+  await run({ github: f.github, core: f.core, context });
   assert.equal(f.statuses.at(-1).state, expected);
   assert.ok(f.statuses.every(s => s.context === 'bylaws-approval' && s.sha === 'head'));
   assert.equal(f.failures.length, expected === 'failure' ? 1 : 0);
@@ -52,7 +54,7 @@ test('ordinary docs and archive changes do not require bylaws approval', async (
 });
 test('bylaws path and both rename directions are protected', () => {
   for (const file of [
-    { filename: 'docs/bylaws.md', status: 'added' }, amendment,
+    { filename: 'docs/bylaws.md', status: 'added' },
     { filename: 'docs/bylaws.md', status: 'removed' },
     { filename: 'docs/relocated.md', previous_filename: 'docs/bylaws.md' },
     { filename: 'docs/bylaws.md', previous_filename: 'docs/old.md' }
@@ -62,7 +64,9 @@ test('the bylaws verifier and policy protect themselves', async () => {
   for (const filename of [
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
-    '.github/tests/bylaws-review.test.cjs'
+    '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
+    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js',
+    'src/theme/EditThisPage/index.tsx'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
 test('independent current-head admin approval passes', async () => {
@@ -79,23 +83,25 @@ for (const [label, options] of [
   ['changes requested', { reviews: [approval, { ...approval, id: 2, state: 'CHANGES_REQUESTED' }] }]
 ]) test('rejects ' + label, async () => { await check(options, 'failure'); });
 
-test('temporary exception permits the designated admin to amend only the bylaws', async () => {
-  const f = await check({ prAuthor: exceptionAuthor }, 'success');
-  assert.match(f.statuses.at(-1).description, /Temporary JFWooten4/);
+test('draft edits and minor snapshots do not require admin review', async () => {
+  await check({ files: [{ filename: 'docs/bylaws.md', status: 'modified' }] }, 'success');
+  await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws.md', status: 'added' }] }, 'success');
 });
-for (const [label, options, now = beforeExpiry] of [
-  ['different account', { prAuthor: { ...exceptionAuthor, id: 101 } }],
-  ['non-admin author', { permission: 'write' }],
-  ['bot author', { prAuthor: { ...exceptionAuthor, type: 'Bot' } }],
-  ['expiration', {}, atExpiry],
-  ['deletion', { files: [{ ...amendment, status: 'removed' }] }],
-  ['addition', { files: [{ ...amendment, status: 'added' }] }],
-  ['rename', { files: [{ ...amendment, status: 'renamed', previous_filename: 'docs/old.md' }] }],
-  ['mixed archive changes', { files: [amendment, { filename: 'versions/archive-0.1.0/bylaws.md' }] }],
-  ['policy changes', { files: [{ filename: '.github/bylaws-protection.md' }] }],
-  ['mixed ordinary changes', { files: [amendment, { filename: 'docs/intro.md' }] }]
-]) test('temporary exception rejects ' + label, async () => {
-  await check({ prAuthor: exceptionAuthor, ...options }, 'failure', now);
+
+test('major release, baseline, selection logic, and draft relocation require admin review', async () => {
+  for (const file of [
+    { filename: 'versions/archive-1.0.0/bylaws.md', status: 'added' },
+    { filename: 'versions/archive-2.0.0/intro.md', status: 'added' },
+    { filename: 'versions/archive-1.0.0/bylaws.md', status: 'removed' },
+    { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws.md', status: 'renamed' },
+    { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },
+    { filename: 'scripts/bylaws-release.cjs', status: 'modified' },
+    { filename: 'docusaurus.config.ts', status: 'modified' },
+    { filename: 'docs/bylaws.md', status: 'removed' }
+  ]) {
+    await check({ files: [file] }, 'failure');
+    await check({ files: [file], reviews: [approval] }, 'success');
+  }
 });
 
 test('API errors and incomplete changed-file listings fail closed', async () => {
@@ -117,7 +123,7 @@ test('PR and review signals keep privileged verification on trusted main', () =>
   const signal = workflow('bylaws-review-signal.yml');
   const verifier = workflow('bylaws-review.yml');
 
-  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited\]/);
+  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited, closed\]/);
   assert.match(signal, /\n  pull_request_review:\n    types: \[submitted, dismissed, edited\]/);
   assert.match(signal, /\npermissions:\n  contents: read\n\njobs:/);
   assert.doesNotMatch(signal, /actions\/checkout|statuses: write/);
@@ -126,9 +132,35 @@ test('PR and review signals keep privileged verification on trusted main', () =>
   assert.match(verifier, /event == 'pull_request' \|\| github.event.workflow_run.event == 'pull_request_review'/);
   assert.match(verifier, /github.event.workflow_run.conclusion == 'success'/);
   assert.match(verifier, /\n  statuses: write\n/);
+  assert.match(verifier, /\n  pull-requests: write\n/);
   assert.match(verifier, /\n          ref: main\n          persist-credentials: false/);
   assert.match(verifier, /\n  push:\n    branches: \[main\]/);
   assert.match(verifier, /\n  schedule:\n/);
   assert.match(verifier, /\n  workflow_dispatch:\n/);
   assert.match(verifier, /state: 'open', base: 'main'/);
+});
+
+test('bylaws labels match live files and rename directions but not archive snapshots', () => {
+  assert.equal(touchesBylaws({filename: 'docs/bylaws.md'}), true);
+  assert.equal(touchesBylaws({filename: 'docs/bylaws-proposed.md'}), false);
+  assert.equal(touchesBylaws({filename: 'docs/other.md', previous_filename: 'docs/bylaws.md'}), true);
+  assert.equal(touchesBylaws({filename: 'versions/archive-1.0.0/bylaws.md'}), false);
+});
+
+test('labels are added and removed without changing approval policy', async () => {
+  const added = await check({files: [{filename: 'docs/bylaws.md', status: 'modified'}]}, 'success');
+  assert.deepEqual(added.labelCalls, [['add', ['bylaws']]]);
+  const removed = await check({files: [{filename: 'docs/intro.md'}], labels: ['bylaws', 'other']}, 'success');
+  assert.deepEqual(removed.labelCalls, [['remove', 'bylaws']]);
+  const unchanged = await check({files: [draft], labels: ['bylaws']}, 'success');
+  assert.deepEqual(unchanged.labelCalls, []);
+  const failed = await check({files: [draft, amendment], reviews: [approval], throwLabels: true}, 'success');
+  assert.match(failed.warnings[0], /label failed/);
+});
+
+test('closed PRs reconcile historical labels without changing approval status', async () => {
+  const f = fake({state: 'closed', files: [draft]});
+  await run({github: f.github, core: f.core, context});
+  assert.deepEqual(f.labelCalls, [['add', ['bylaws']]]);
+  assert.deepEqual(f.statuses, []);
 });
