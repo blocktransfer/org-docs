@@ -160,6 +160,7 @@ h6 {
 }
 
 .bylaws-pr-author {
+  text-align: right;
   margin-top: 0.35rem;
   font-size: 0.75rem;
   color: var(--ifm-color-emphasis-700);
