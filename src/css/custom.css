@@ -128,6 +128,15 @@ h6 {
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
   column-gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.65rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.bylaws-pr-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bylaws-pr-list .bylaws-pr-number {
@@ -151,7 +160,7 @@ h6 {
 }
 
 .bylaws-pr-list li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.65rem;
 }
 
 .bylaws-pr-status {
