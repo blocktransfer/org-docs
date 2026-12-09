@@ -8,7 +8,7 @@ It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organiz
 
 The Corporation is organized under the relevant laws of Delaware (“Statutes”), and except as otherwise provided herein, the Statutes shall apply to the governance of the Corporation.
 
-The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [certificate of incorporation](https://blocktransfer.org/ref/articles/incorporation). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the certificate of incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
+The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [Certificate of Incorporation](https://blocktransfer.org/ref/articles/incorporation). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the Certificate of Incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
 
 ## III. Purpose
 
@@ -22,7 +22,7 @@ The Corporation shall comply with the annual meeting and election requirements o
 
 ## V. Special Meetings
 
-Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the certificate of incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
+Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the Certificate of Incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
 
 ## VI. Means of Meetings
 
@@ -32,7 +32,7 @@ Stewards shall provide reasonable means of verifying eligible participants, enab
 
 ## VII. Dissolution
 
-The Corporation may be dissolved upon approval by Shareholders holding at least 90% of the voting power entitled to vote on the matter, subject to all other requirements of the Statutes and the certificate of incorporation.
+The Corporation may be dissolved upon approval by Shareholders holding at least 90% of the voting power entitled to vote on the matter, subject to all other requirements of the Statutes and the Certificate of Incorporation.
 
 ## VIII. Notice of Meetings
 
@@ -42,13 +42,13 @@ Notice may be delivered by electronic mail or other electronic transmission in a
 
 ## IX. Quorum
 
-Quorum requirements for decentralized governance proposals shall be governed by the Corporation's operating policies, subject to applicable law. For meetings of Shareholders, a quorum shall consist of Shareholders representing at least one-third of the shares entitled to vote, or such greater proportion as may be required by the Statutes or the certificate of incorporation.
+Quorum requirements for decentralized governance proposals shall be governed by the Corporation's operating policies, subject to applicable law. For meetings of Shareholders, a quorum shall consist of Shareholders representing at least one-third of the shares entitled to vote, or such greater proportion as may be required by the Statutes or the Certificate of Incorporation.
 
 ## X. Actions of the Corporation
 
 Matters requiring a governance decision shall be published electronically and submitted for online voting in accordance with Section XVI and the Corporation's operating policies.
 
-To the extent permitted by the Statutes and the certificate of incorporation, action requiring Shareholder approval may be taken without a meeting by written or electronic consent of the holders of outstanding shares having not less than the minimum voting power required to approve such action at a meeting at which all Shareholders entitled to vote were present and voted. The Corporation shall maintain a record of such consents and provide any notices required by law. An online governance vote shall not substitute for any separate statutory consent, approval, or meeting requirement.
+To the extent permitted by the Statutes and the Certificate of Incorporation, action requiring Shareholder approval may be taken without a meeting by written or electronic consent of the holders of outstanding shares having not less than the minimum voting power required to approve such action at a meeting at which all Shareholders entitled to vote were present and voted. The Corporation shall maintain a record of such consents and provide any notices required by law. An online governance vote shall not substitute for any separate statutory consent, approval, or meeting requirement.
 
 ## XI. Corporate Seal
 
@@ -66,7 +66,7 @@ Subject to applicable law, Stewards shall be indemnified and held harmless by th
 
 ## XIV. Amendments
 
-These Bylaws may be amended upon approval by Shareholders holding at least 75% of the voting power entitled to vote on the matter, subject to the Statutes and the certificate of incorporation. Proposed amendments shall be published electronically and submitted for online voting in accordance with the Corporation's decentralized governance procedures, without dispensing with any approvals required by law.
+These Bylaws may be amended upon approval by Shareholders holding at least 75% of the voting power entitled to vote on the matter, subject to the Statutes and the Certificate of Incorporation. Proposed amendments shall be published electronically and submitted for online voting in accordance with the Corporation's decentralized governance procedures, without dispensing with any approvals required by law.
 
 ## XV. Stock Certificates
 
@@ -74,7 +74,7 @@ The Corporation shall issue shares without certificates to the extent permitted 
 
 ## XVI. Stewards and Decentralized Governance
 
-The Corporation shall operate through a flat organizational structure of working Stewards, without a separate operational management hierarchy or standing committees. Its decentralized governance and operating procedures shall be maintained in its online organizational repository, subject to the Statutes and the certificate of incorporation as provided in Section II.
+The Corporation shall operate through a flat organizational structure of working Stewards, without a separate operational management hierarchy or standing committees. Its decentralized governance and operating procedures shall be maintained in its online organizational repository, subject to the Statutes and the Certificate of Incorporation as provided in Section II.
 
 **a.) Engagement.** The engagement of Stewards and assignment of their responsibilities shall be governed by the Corporation's operating policies. Any election or appointment required by the Statutes shall be conducted in accordance with applicable law.
 
