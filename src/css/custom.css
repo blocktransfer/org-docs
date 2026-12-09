@@ -112,6 +112,12 @@ h6 {
   font-weight: 500;
 }
 
+.container.bylaws-proposals-page {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
 .bylaws-pr-list {
   list-style: none;
   padding-inline-start: 0;
@@ -139,6 +145,7 @@ h6 {
   color: var(--ifm-color-emphasis-700);
   font-size: 0.85rem;
   line-height: 1.4;
+  max-width: 80ch;
   max-height: 4.2em;
   margin-top: 0.2rem;
 }
