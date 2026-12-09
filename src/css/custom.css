@@ -112,6 +112,12 @@ h6 {
   font-weight: 500;
 }
 
+.container.bylaws-proposals-page {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
 .bylaws-pr-list {
   list-style: none;
   padding-inline-start: 0;
@@ -122,6 +128,15 @@ h6 {
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: start;
   column-gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.65rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.bylaws-pr-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .bylaws-pr-list .bylaws-pr-number {
@@ -139,12 +154,44 @@ h6 {
   color: var(--ifm-color-emphasis-700);
   font-size: 0.85rem;
   line-height: 1.4;
+  max-width: 80ch;
   max-height: 4.2em;
   margin-top: 0.2rem;
 }
 
+.bylaws-pr-author {
+  text-align: right;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.bylaws-pr-author a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+}
+
+.bylaws-pr-avatar {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bylaws-pr-avatar[hidden] {
+  display: none;
+}
+
+.bylaws-pr-author a:hover,
+.bylaws-pr-author a:focus-visible {
+  color: var(--ifm-link-color);
+}
+
 .bylaws-pr-list li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.65rem;
 }
 
 .bylaws-pr-status {
