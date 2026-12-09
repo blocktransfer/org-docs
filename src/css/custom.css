@@ -91,3 +91,27 @@ h6 {
   min-width: 6rem;
   vertical-align: top;
 }
+
+.bylaws-notices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 var(--ifm-leading);
+}
+
+.bylaws-notice {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-button-border-radius);
+  padding: 0.2rem 0.5rem;
+  color: var(--ifm-color-emphasis-800);
+  background: var(--ifm-color-emphasis-100);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.bylaws-pr-list li + li {
+  margin-top: 0.45rem;
+}

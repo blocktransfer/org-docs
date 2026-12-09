@@ -6,6 +6,25 @@ const remarkBylaws = require('./scripts/remark-bylaws.cjs');
 
 const {remarkCsvPreviews} = require('./scripts/csv-previews.cjs');
 
+const versions = {
+  current: {
+    label: 'Current',
+    badge: false,
+  },
+  '0.3.0': {
+    label: '27 Nov 2026',
+    banner: 'none',
+  },
+  '0.2.0': {
+    label: '14 Sep 2026',
+    banner: 'none',
+  },
+  '0.1.0': {
+    label: '2 Jun 2026',
+    banner: 'none',
+  },
+};
+
 const config: Config = {
   title: 'BlockTransfer Org Docs',
   tagline: 'Operational documents and records.',
@@ -31,28 +50,11 @@ const config: Config = {
       'classic',
       {
         docs: {
-          beforeDefaultRemarkPlugins: [remarkBylaws, remarkCsvPreviews, remarkArchivedAssets],
+          beforeDefaultRemarkPlugins: [[remarkBylaws, {versions}], remarkCsvPreviews, remarkArchivedAssets],
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/blocktransfer/org-docs/tree/main/',
           lastVersion: 'current',
-          versions: {
-            current: {
-              label: 'Current',
-              badge: false,
-            },
-            '0.3.0': {
-              label: '27 Nov 2026',
-              banner: 'none',
-            },
-            '0.2.0': {
-              label: '14 Sep 2026',
-              banner: 'none',
-            },
-            '0.1.0': {
-              label: '2 Jun 2026',
-              banner: 'none',
-            },
-          },
+          versions,
         },
         blog: false,
         theme: {

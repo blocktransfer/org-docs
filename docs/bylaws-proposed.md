@@ -1,3 +1,7 @@
+---
+title: Proposed amendments
+---
+
 # Bylaws of BlockTrans Syndicate
 
 ## I. Incorporation

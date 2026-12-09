@@ -50,16 +50,22 @@ test('an incomplete major release fails closed instead of using the draft or an 
 test('renderer selects archived effective text, labels proposals, and preserves old versions', () => fixture(root => {
   const heading = value => ({type: 'heading', depth: 1, children: [{type: 'text', value}]});
   const parse = source => ({type: 'root', children: [heading(source.trim())]});
-  const transform = remarkBylaws.call({parse}, {siteDir: root});
+  const transform = remarkBylaws.call({parse}, {siteDir: root, versions: {'1.0.0': {label: '9 Dec 2026'}}});
   const tree = parse('# Stub');
   transform(tree, {path: path.join(root, 'docs/bylaws.md')});
   assert.equal(tree.children[0].children[0].value, '# Adopted');
-  assert.match(tree.children[1].children[0].children[0].value, /1\.0\.0/);
-  assert.equal(tree.children[1].children[0].children[2].url, './bylaws-proposed.md');
+  assert.equal(tree.children[1].name, 'BylawsVersion');
+  assert.deepEqual(Object.fromEntries(tree.children[1].attributes.map(a => [a.name, a.value])), {version: '1.0.0', date: '9 Dec 2026', proposals: 'yes'});
   const proposal = parse('# New draft');
   transform(proposal, {path: path.join(root, 'docs/bylaws-proposed.md')});
-  assert.equal(proposal.children[0].children[0].value, '# New draft');
-  assert.match(proposal.children[1].children[0].children[0].value, /not effective/);
+  assert.equal(proposal.children[0].children[0].value, 'Proposed amendments');
+  assert.equal(proposal.children[1].name, 'BylawsPullRequests');
+  assert.equal(proposal.children[1].attributes[0].value, '9 Dec 2026');
+  assert.equal(fs.readFileSync(path.join(root, 'docs/bylaws-proposed.md'), 'utf8'), '# New draft\n');
+  const historicalProposal = parse('# Archived draft');
+  transform(historicalProposal, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws-proposed.md')});
+  assert.equal(historicalProposal.children[0].children[0].value, '# Archived draft');
+  assert.equal(historicalProposal.children[1].attributes[0].value, 'Historical draft');
   const historical = parse('# Historical');
   transform(historical, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws.md')});
   assert.equal(historical.children[0].children[0].value, '# Original');
@@ -67,3 +73,33 @@ test('renderer selects archived effective text, labels proposals, and preserves 
   transform(legacy, {path: path.join(root, 'versioned_docs/version-0.2.0/bylaws.md')});
   assert.deepEqual(legacy, parse('# Legacy'));
 }));
+
+const {touchesBylaws, releaseDay, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
+
+test("proposal list uses exact changed paths and includes renames", () => {
+  assert.equal(touchesBylaws({filename: "docs/bylaws-proposed.md"}), true);
+  assert.equal(touchesBylaws({filename: "docs/other.md", previous_filename: "docs/bylaws.md"}), true);
+  assert.equal(touchesBylaws({filename: "versions/archive-1.1.0/bylaws-proposed.md"}), false);
+  assert.equal(releaseDay("27 Nov 2026"), "2026-11-27");
+  assert.equal(releaseDay("31 Feb 2026"), null);
+  assert.equal(releaseDay("Current"), null);
+});
+
+test("proposal list includes only relevant open and merged PRs", async () => {
+  const calls = [];
+  const fetcher = async url => {
+    calls.push(url);
+    let data;
+    if (url.includes("/search/issues")) data = {total_count: 1, items: [{number: 3, title: "Merged draft"}]};
+    else if (url.includes("/pulls?")) data = [{number: 4, title: "Open draft"}, {number: 5, title: "Other docs"}];
+    else if (url.includes("/5/files")) data = [{filename: "docs/intro.md"}];
+    else data = [{filename: "docs/bylaws-proposed.md"}];
+    return {ok: true, json: async () => data};
+  };
+  assert.deepEqual(await loadBylawsPullRequests(fetcher, "27 Nov 2026"), [
+    {number: 4, title: "Open draft", status: "Open"},
+    {number: 3, title: "Merged draft", status: "Merged"}
+  ]);
+  assert.ok(calls.some(url => decodeURIComponent(url).includes("merged:>=2026-11-27")));
+  await assert.rejects(loadBylawsPullRequests(async () => ({ok: false, status: 403}), "27 Nov 2026"), /403/);
+});

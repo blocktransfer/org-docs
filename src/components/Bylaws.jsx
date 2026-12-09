@@ -1,0 +1,60 @@
+import React, {useEffect, useState} from "react";
+import Link from "@docusaurus/Link";
+import {useLocation} from "@docusaurus/router";
+import requests from "./bylaws-pull-requests.cjs";
+
+const repo = "https://github.com/blocktransfer/org-docs";
+
+export function BylawsVersion({version, date, proposals, status}) {
+  const {pathname} = useLocation();
+  const proposalPath = pathname.replace(/\/bylaws\/?$/, "/bylaws-proposed");
+  return (
+    <div className="bylaws-notices">
+      {status && <span className="bylaws-notice">{status}</span>}
+      {version && <span className="bylaws-notice">Version {version}</span>}
+      {date && <span className="bylaws-notice">Published {date}</span>}
+      {proposals === "yes" && <Link className="button button--outline button--primary button--sm" to={proposalPath}>Proposed amendments</Link>}
+    </div>
+  );
+}
+
+export function BylawsPullRequests({date}) {
+  const [state, setState] = useState({status: "loading", items: []});
+  useEffect(() => {
+    const controller = new AbortController();
+    setState({status: "loading", items: []});
+    requests.loadBylawsPullRequests(fetch, date, controller.signal).then(items => {
+      if (!controller.signal.aborted) setState({status: "ready", items});
+    }).catch(() => {
+      if (!controller.signal.aborted) setState({status: "error", items: []});
+    });
+    return () => controller.abort();
+  }, [date]);
+  const day = requests.releaseDay(date);
+  const groups = [
+    {name: "Open pull requests", status: "Open"},
+    ...(day ? [{name: "Merged since " + date, status: "Merged"}] : [])
+  ];
+  return (
+    <>
+      <p>These pull requests change the bylaws or their working draft. They do not become effective simply by being opened or merged.</p>
+      <p><a href={repo + "/blob/main/docs/bylaws-proposed.md"}>View the working draft on GitHub.</a></p>
+      <div aria-live="polite">
+        {state.status === "loading" && <p>Loading bylaws pull requests…</p>}
+        {state.status === "error" && <p>GitHub could not provide a complete list. <a href={repo + "/pulls"}>Browse pull requests on GitHub.</a></p>}
+        {state.status === "ready" && groups.map(group => {
+          const items = state.items.filter(pr => pr.status === group.status);
+          return (
+            <section key={group.status}>
+              <h2>{group.name}</h2>
+              {items.length ? <ul className="bylaws-pr-list">{items.map(pr => (
+                <li key={pr.number}><a href={repo + "/pull/" + pr.number}>#{pr.number} — {pr.title}</a></li>
+              ))}</ul> : <p>No matching pull requests.</p>}
+            </section>
+          );
+        })}
+        {!day && <p>A publication date is not configured; only open pull requests are listed.</p>}
+      </div>
+    </>
+  );
+}
