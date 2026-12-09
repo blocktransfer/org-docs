@@ -117,6 +117,32 @@ h6 {
   padding-inline-start: 0;
 }
 
+.bylaws-pr-list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.5rem;
+}
+
+.bylaws-pr-list .bylaws-pr-number {
+  margin-inline-end: 0;
+  margin-top: 0.12rem;
+}
+
+.bylaws-pr-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-height: 2.8em;
+  margin-top: 0.2rem;
+}
+
 .bylaws-pr-list li + li {
   margin-top: 0.45rem;
 }

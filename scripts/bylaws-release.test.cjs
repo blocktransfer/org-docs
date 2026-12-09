@@ -86,7 +86,7 @@ test('dynamic proposal route has no draft Markdown dependency and uses the adopt
   })();
 }));
 
-const {releaseDay, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
+const {releaseDay, descriptionPreview, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
 
 test("publication dates are parsed strictly", () => {
   assert.equal(releaseDay("27 Nov 2026"), "2026-11-27");
@@ -169,4 +169,28 @@ test("amendments are ordered oldest first regardless of search result order", as
   assert.deepEqual(items.map(pr => pr.number), [81, 82, 93, 99, 101]);
   assert.deepEqual(items.filter(pr => pr.status === "Open").map(pr => pr.number), [99, 101]);
   assert.deepEqual(items.filter(pr => pr.status === "Merged").map(pr => pr.number), [81, 82, 93]);
+});
+
+test("PR description previews strip common Markdown and omit empty bodies", () => {
+  assert.equal(descriptionPreview(null), "");
+  assert.equal(descriptionPreview("  <!-- comment -->  "), "");
+  assert.equal(descriptionPreview("## Rationale\n\n**Change** the [bylaws](/docs/bylaws).\n\n- Add online voting.\n<details><summary>Source</summary>Hidden metadata</details>"), "Change the bylaws. Add online voting.");
+  assert.equal(descriptionPreview("Before\n```js\nconst a = 1;\nconst b = 2;\n```\nAfter"), "Before After");
+  assert.equal(descriptionPreview("Before\n```js\nconst a = 1;\nconst b = 2;"), "Before");
+  assert.equal(descriptionPreview("![Image](https://example.com/image.png)"), "");
+});
+
+test("PR descriptions use the search response without additional API requests", async () => {
+  const calls = [];
+  const fetcher = async url => {
+    calls.push(url);
+    const query = new URL(url).searchParams.get("q");
+    const data = query ? {total_count: 1, items: [query.includes("is:merged")
+      ? {number: 2, title: "Merged", body: "**Earlier** amendment."}
+      : {number: 3, title: "Open", body: "## Rationale\n\nA new amendment."}]} : {mergeable: true, draft: false};
+    return {ok: true, json: async () => data};
+  };
+  const items = await loadBylawsPullRequests(fetcher, "27 Nov 2026");
+  assert.deepEqual(items.map(pr => pr.description), ["Earlier amendment.", "A new amendment."]);
+  assert.equal(calls.length, 3);
 });

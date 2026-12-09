@@ -74,6 +74,25 @@ async function searchPullRequests(fetcher, qualifier, signal) {
   }
 }
 
+function descriptionPreview(body) {
+  if (typeof body !== "string") return "";
+  return body
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, " ")
+    .replace(/<details\b[^>]*>[\s\S]*?(?:<\/details\s*>|$)/gi, " ")
+    .replace(/^[ \t]*(?:```|~~~)[^\n]*\n[\s\S]*?(?:^[ \t]*(?:```|~~~)[^\n]*$|(?![\s\S]))/gm, " ")
+    .replace(/^ {0,3}#{1,6}[ \t]+.*$/gm, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\[[ xX]\][ \t]+)?/gm, "")
+    .replace(/^[ \t]*>[ \t]?/gm, "")
+    .replace(/(\*\*|__|~~)(.*?)\1/g, "$2")
+    .replace(/([*_])([^*_\n]+)\1/g, "$2")
+    .replace(/`+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function mergeability(pr) {
   if (pr.mergeable === true) return "mergeable";
   if (pr.mergeable === false) return "conflicts";
@@ -101,7 +120,9 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   for (const [status, list] of [["Open", open], ["Merged", merged]]) {
     for (const pr of list) {
       if (Number.isSafeInteger(pr.number) && pr.number > 0 && typeof pr.title === "string") {
+        const description = descriptionPreview(pr.body);
         candidates.set(pr.number, {number: pr.number, title: pr.title, status,
+          ...(description ? {description} : {}),
           ...(status === "Open" ? {draft: pr.draft === true} : {})});
       }
     }
@@ -113,4 +134,4 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   return matches.sort((a, b) => a.number - b.number);
 }
 
-module.exports = {releaseDay, mergeability, failureMessage, loadBylawsPullRequests};
+module.exports = {releaseDay, descriptionPreview, mergeability, failureMessage, loadBylawsPullRequests};

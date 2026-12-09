@@ -78,8 +78,11 @@ export function BylawsPullRequests({date}) {
                 <li key={pr.number}>
                   <a className="bylaws-notice bylaws-pr-number" href={repo + "/pull/" + pr.number}
                     aria-label={"Pull request #" + pr.number + ": " + pr.title}>#{pr.number}</a>
-                  <a href={repo + "/pull/" + pr.number}>{pr.title}</a>
-                  <PullRequestStatus pr={pr}/>
+                  <div className="bylaws-pr-content">
+                    <a href={repo + "/pull/" + pr.number}>{pr.title}</a>
+                    <PullRequestStatus pr={pr}/>
+                    {pr.description && <div className="bylaws-pr-description">{pr.description}</div>}
+                  </div>
                 </li>
               ))}</ul> : <p>No matching pull requests.</p>}
             </section>
