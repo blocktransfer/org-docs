@@ -18,8 +18,9 @@ Publish a canonical major version (such as `1.0.0`) with the existing
 documentation archive command to incorporate the proposed text. The
 `bylaws-approval` status requires an independent human administrator's
 APPROVED review on the current head SHA for all changes to major archives,
-the baseline bylaws, and the protected policy, rendering, and selection
-machinery. It also protects against removal or relocation of the working file. Stale, self, bot, dismissed, and non-admin reviews do not qualify.
+the baseline bylaws, the stock ledger (`docs/ledger.md`, including additions,
+modifications, deletions, and both rename directions), and the protected policy,
+rendering, and selection machinery. It also protects against removal or relocation of the working file. Stale, self, bot, dismissed, and non-admin reviews do not qualify.
 API failures fail closed. The separate `version-archives` approval policy continues to apply.
 
 A repository approval records the publication decision; any legally
