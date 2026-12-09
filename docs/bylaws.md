@@ -2,11 +2,11 @@
 
 ## I. Incorporation
 
-It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organized corporation authorized to do business in the State of Delaware, ("State of Formation") by its Articles of Incorporation or similar registered documents.
+It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organized corporation authorized to do business in the State of Delaware by its [Articles of Incorporation](https://blocktransfer.org/ref/articles/incorporation) or similar registered documents.
 
 ## II. State Law
 
-The Corporation is organized under the relevant laws of the State of Formation (“Statutes”), and except as otherwise provided herein, the Statutes shall apply to the governance of the Corporation.
+The Corporation is organized under the relevant laws of Delaware (“Statutes”), and except as otherwise provided herein, the Statutes shall apply to the governance of the Corporation.
 
 ## III. Purpose
 
@@ -158,7 +158,7 @@ The Corporation shall be managed by 1 Directors, who together constitute the Boa
 
 **f.) Conflict of Interest.** If any vote, either during a regular meeting, special meeting, or any other Corporate action takes place and a Director has a conflict of interest, such interest shall not invalidate their vote.
 
-**g.) Board of Director Actions.** A majority of the total number of Board of Directors shall constitute a quorum for the transaction of all business matters. The act of a majority of Directors present at any meeting at which a quorum is present shall be considered an action taken by the entire Board of Directors, except as provided by law, the Articles of Incorporation, or these Bylaws. Each Director present shall have one vote, irrespective of the number of shares of stock, if any, he or she may hold.
+**g.) Board of Director Actions.** A majority of the total number of Board of Directors shall constitute a quorum for the transaction of all business matters. The act of a majority of Directors present at any meeting at which a quorum is present shall be considered an action taken by the entire Board of Directors, except as provided by law, the [Articles of Incorporation](https://blocktransfer.org/ref/articles/incorporation), or these Bylaws. Each Director present shall have one vote, irrespective of the number of shares of stock, if any, he or she may hold.
 
 **h.) Removal.** Any Director or the entire Board of Directors may be removed, at any time, with or without cause, by the holders of a majority of the voting stock of the Corporation, by such Shareholders attending a meeting for such purpose.
 
