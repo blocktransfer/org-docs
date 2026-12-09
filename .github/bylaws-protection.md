@@ -28,9 +28,7 @@ bylaws approval. Changes to the effective source, release selection, route
 registration, the governance release explanation (`docs/governance.md`), or
 trusted approval machinery remain protected.
 
-A repository approval records the publication decision; any legally
-required corporate adoption must precede publication. A draft or GitHub
-approval alone does not amend the corporation's governing documents.
+A repository approval records the publication decision. Bylaw amendments require ratification by a simple DUNA vote and any other required corporate approvals before publication. A draft or GitHub approval alone does not amend the corporation's governing documents.
 
 ## Trusted status-check execution
 
