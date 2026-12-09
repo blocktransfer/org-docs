@@ -10,6 +10,8 @@ The Corporation is organized under the relevant laws of the State of Formation (
 
 The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its certificate of incorporation. Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the certificate of incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
 
+Until an alternative allocation of board powers and duties becomes effective under the Statutes and the certificate of incorporation, the duly elected or appointed Board of Directors shall exercise those powers and discharge those duties, including any approvals required by law. Steward governance decisions shall be implemented subject to that authority. Thereafter, such powers and duties shall be exercised by the persons designated in the certificate of incorporation to the extent provided therein, with any remaining board powers and duties retained by the Board of Directors.
+
 ## III. Purpose
 
 The purpose of the Corporation is to engage in any lawful activity for which corporations may be formed.
@@ -22,7 +24,7 @@ The Corporation shall comply with the annual meeting and election requirements o
 
 ## V. Special Meetings
 
-Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the certificate of incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
+Special meetings of Shareholders may be called by the Board of Directors or by any Steward assigned authority to call such meetings in accordance with the Corporation's operating policies, subject to applicable law and the certificate of incorporation. Such meetings shall be convened online by Stewards in accordance with those policies. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
 
 ## VI. Means of Meetings
 
@@ -76,6 +78,8 @@ The Corporation shall issue shares without certificates to the extent permitted 
 
 The Corporation shall operate through a flat organizational structure of working Stewards, without a separate operational management hierarchy or standing committees. Its decentralized governance and operating procedures shall be maintained in its online organizational repository, subject to the Statutes and the certificate of incorporation as provided in Section II.
 
+For as long as a Board of Directors is required, the Board of Directors shall consist of one director, unless the certificate of incorporation fixes a different number. The director shall be elected or appointed and shall serve in accordance with the Statutes and the certificate of incorporation.
+
 **a.) Engagement.** The engagement of Stewards and assignment of their responsibilities shall be governed by the Corporation's operating policies. Any election or appointment required by the Statutes shall be conducted in accordance with applicable law.
 
 **b.) Quorum.** Quorum requirements for decentralized governance decisions shall be established in the Corporation's operating policies, subject to applicable law.
@@ -99,6 +103,8 @@ The Corporation shall operate through a flat organizational structure of working
 **k.) Electronic Records.** Governance proposals, votes, consents, and resulting decisions shall be recorded electronically and retained in accordance with the Corporation's operating policies and applicable law.
 
 **l.) Compensation.** The compensation and reimbursement of expenses of Stewards shall be governed by the Corporation's operating policies, as maintained in its online organizational repository, subject to applicable law.
+
+**m.) Operating Policies.** Operating policies may be adopted, amended, or repealed through published proposals and online votes in accordance with the procedures in effect before the proposal, subject to these Bylaws, the certificate of incorporation, and the Statutes. In the absence of an applicable approval procedure, approval shall require a majority of all engaged Stewards. Any approval required of the Board of Directors or other legally authorized person or body shall also be obtained before the policy takes effect. An authorized Steward responsible for corporate records shall authenticate the approved text and record its adoption, effective date, and required approvals in the Corporation's online organizational repository, retaining prior versions. Publication or revision of repository content alone shall not constitute adoption or amendment of a policy.
 
 ## XVII. Conflict of Interest
 
@@ -128,6 +134,10 @@ The Corporation shall maintain an electronic list of Shareholders and make it av
 
 The original, or a copy of these bylaws, as amended or otherwise altered to date, certified by an authorized Steward, shall be maintained in the Corporation's online repository and shall be accessible to the stockholders of the Corporation for inspection at any time.
 
-By the signature below, these bylaws are hereby certified to be a complete and correct copy of the above-named Corporation, duly adopted by the initial Board of Directors on 30 Nov 2026.
+Upon lawful adoption, an authorized Steward shall certify that these Bylaws are a complete and correct copy of the Bylaws duly adopted by the Corporation. The certification shall identify the actual approving body, the date of adoption, and the certifying Steward, and shall be retained with the record of approval.
 
-John Wooten, Steward
+Approving body: [To be completed upon adoption]
+
+Date of adoption: [To be completed upon adoption]
+
+Certifying Steward and signature: [To be completed upon certification]
