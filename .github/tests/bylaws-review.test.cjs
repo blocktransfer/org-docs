@@ -65,7 +65,8 @@ test('the bylaws verifier and policy protect themselves', async () => {
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
     '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
-    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js'
+    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js',
+    'src/theme/EditThisPage/index.tsx'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
 test('independent current-head admin approval passes', async () => {

@@ -10,6 +10,7 @@ const POLICY_PATHS = new Set([
   'src/components/Bylaws.jsx',
   'src/components/bylaws-pull-requests.cjs',
   'src/theme/MDXComponents.js',
+  'src/theme/EditThisPage/index.tsx',
   'versions/archive-0.3.0/bylaws.md',
   'scripts/bylaws-release.cjs',
   'scripts/remark-bylaws.cjs',
