@@ -23,7 +23,7 @@ const versions = {
     label: '2 Jun 2026',
     banner: 'none',
   },
-};
+} as const;
 
 const config: Config = {
   title: 'BlockTransfer Org Docs',
