@@ -8,7 +8,9 @@ Edit `docs/bylaws-proposed.md` to propose amendments. Ordinary amendments
 and minor or patch documentation snapshots do not activate the proposals.
 The Governance sidebar distinguishes the published text from proposals.
 The current proposal page lists open bylaws-changing pull requests and
-those merged since the published archive date, when configured. Its source
+those merged since the published archive date, when configured. The trusted
+review workflow maintains the `bylaws` label from exact changed paths (including
+renames), and the finder searches that label. Labels are not approval evidence. Its source
 Markdown remains the working draft used for subsequent major releases.
 Historical proposal pages retain their archived draft rather than listing
 present-day pull requests.

@@ -74,12 +74,9 @@ test('renderer selects archived effective text, labels proposals, and preserves 
   assert.deepEqual(legacy, parse('# Legacy'));
 }));
 
-const {touchesBylaws, releaseDay, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
+const {releaseDay, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
 
-test("proposal list uses exact changed paths and includes renames", () => {
-  assert.equal(touchesBylaws({filename: "docs/bylaws-proposed.md"}), true);
-  assert.equal(touchesBylaws({filename: "docs/other.md", previous_filename: "docs/bylaws.md"}), true);
-  assert.equal(touchesBylaws({filename: "versions/archive-1.1.0/bylaws-proposed.md"}), false);
+test("publication dates are parsed strictly", () => {
   assert.equal(releaseDay("27 Nov 2026"), "2026-11-27");
   assert.equal(releaseDay("31 Feb 2026"), null);
   assert.equal(releaseDay("Current"), null);
@@ -90,11 +87,14 @@ test("proposal list includes only relevant open and merged PRs", async () => {
   const fetcher = async url => {
     calls.push(url);
     let data;
-    if (url.includes("/search/issues")) data = {total_count: 1, items: [{number: 3, title: "Merged draft"}]};
-    else if (url.includes("/pulls?")) data = [{number: 4, title: "Open draft", draft: true}, {number: 5, title: "Other docs"}];
-    else if (url.includes("/5/files")) data = [{filename: "docs/intro.md"}];
-    else if (url.endsWith("/pulls/4")) data = {draft: true, mergeable: false};
-    else data = [{filename: "docs/bylaws-proposed.md"}];
+    if (url.includes("/search/issues")) {
+      const query = new URL(url).searchParams.get("q");
+      assert.match(query, /label:bylaws/);
+      data = query.includes("is:merged")
+        ? {total_count: 1, items: [{number: 3, title: "Merged draft"}]}
+        : {total_count: 1, items: [{number: 4, title: "Open draft", draft: true}]};
+    } else if (url.endsWith("/pulls/4")) data = {draft: true, mergeable: false};
+    else throw new Error("Unexpected request: " + url);
     return {ok: true, json: async () => data};
   };
   assert.deepEqual(await loadBylawsPullRequests(fetcher, "27 Nov 2026"), [
@@ -102,7 +102,8 @@ test("proposal list includes only relevant open and merged PRs", async () => {
     {number: 3, title: "Merged draft", status: "Merged"}
   ]);
   assert.ok(calls.some(url => decodeURIComponent(url).includes("merged:>=2026-11-27")));
-  assert.ok(!calls.some(url => url.endsWith("/pulls/5") || url.endsWith("/pulls/3")));
+  assert.equal(calls.length, 3);
+  assert.ok(!calls.some(url => url.includes("/files")));
   await assert.rejects(loadBylawsPullRequests(async () => ({ok: false, status: 403}), "27 Nov 2026"), /403/);
 });
 
@@ -116,7 +117,7 @@ test("mergeability is independent of draft state and is never inferred from miss
 test("failed status lookups retain amendments and known draft status", async () => {
   const fetcher = async url => {
     if (url.endsWith("/pulls/4")) return {ok: false, status: 403};
-    const data = url.includes("/pulls?") ? [{number: 4, title: "Draft", draft: true}] : [{filename: "docs/bylaws.md"}];
+    const data = {total_count: 1, items: [{number: 4, title: "Draft", draft: true}]};
     return {ok: true, json: async () => data};
   };
   assert.deepEqual(await loadBylawsPullRequests(fetcher), [

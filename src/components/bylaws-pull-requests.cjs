@@ -2,11 +2,7 @@
 
 const api = "https://api.github.com";
 const repo = "blocktransfer/org-docs";
-const bylawsPaths = new Set(["docs/bylaws.md", "docs/bylaws-proposed.md"]);
-
-function touchesBylaws(file) {
-  return bylawsPaths.has(file.filename) || bylawsPaths.has(file.previous_filename);
-}
+const bylawsLabel = "bylaws";
 
 function releaseDay(label) {
   const match = /^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/.exec(label || "");
@@ -64,20 +60,8 @@ async function request(fetcher, url, signal) {
   }
 }
 
-async function pages(fetcher, url, signal, max = Infinity) {
-  const results = [];
-  for (let page = 1; ; page++) {
-    const data = await request(fetcher, url + (url.includes("?") ? "&" : "?") + "per_page=100&page=" + page, signal);
-    if (!Array.isArray(data)) throw requestError("incomplete", "Unexpected GitHub response");
-    results.push(...data);
-    if (results.length >= max) throw requestError("incomplete", "GitHub file list may be incomplete");
-    if (data.length < 100) return results;
-  }
-}
-
-async function mergedSince(fetcher, day, signal) {
-  if (!day) return [];
-  const query = encodeURIComponent("repo:" + repo + " is:pr is:merged base:main merged:>=" + day);
+async function searchPullRequests(fetcher, qualifier, signal) {
+  const query = encodeURIComponent("repo:" + repo + " is:pr base:main label:" + bylawsLabel + " " + qualifier);
   const results = [];
   for (let page = 1; ; page++) {
     const data = await request(fetcher, api + "/search/issues?q=" + query + "&per_page=100&page=" + page, signal);
@@ -111,8 +95,8 @@ async function openStatus(fetcher, root, pr, signal) {
 async function loadBylawsPullRequests(fetcher, label, signal) {
   const day = releaseDay(label);
   const root = api + "/repos/" + repo + "/pulls";
-  const open = await pages(fetcher, root + "?state=open&base=main", signal);
-  const merged = await mergedSince(fetcher, day, signal);
+  const open = await searchPullRequests(fetcher, "is:open", signal);
+  const merged = day ? await searchPullRequests(fetcher, "is:merged merged:>=" + day, signal) : [];
   const candidates = new Map();
   for (const [status, list] of [["Open", open], ["Merged", merged]]) {
     for (const pr of list) {
@@ -124,11 +108,9 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
   }
   const matches = [];
   for (const pr of candidates.values()) {
-    const files = await pages(fetcher, root + "/" + pr.number + "/files", signal, 3000);
-    if (!files.some(touchesBylaws)) continue;
     matches.push(pr.status === "Open" ? {...pr, ...await openStatus(fetcher, root, pr, signal)} : pr);
   }
   return matches.sort((a, b) => b.number - a.number);
 }
 
-module.exports = {touchesBylaws, releaseDay, mergeability, failureMessage, loadBylawsPullRequests};
+module.exports = {releaseDay, mergeability, failureMessage, loadBylawsPullRequests};

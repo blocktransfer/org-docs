@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, bylawsProtectedFiles } = require('./bylaws-review.cjs');
+const { run, bylawsProtectedFiles, touchesBylaws } = require('./bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
 const amendment = { filename: 'docs/bylaws.md', status: 'modified' };
@@ -11,12 +11,16 @@ const context = { repo: { owner: 'blocktransfer', repo: 'org-docs' },
 const approval = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
 
 function fake({ files = [amendment], reviews = [], permission = 'admin',
-  prAuthor = author, throwFiles = false, throwPermissions = false } = {}) {
-  const statuses = [], failures = [];
+  prAuthor = author, throwFiles = false, throwPermissions = false, labels = [], state = 'open', throwLabels = false } = {}) {
+  const statuses = [], failures = [], labelCalls = [], warnings = [];
   const github = { rest: {
     pulls: {
-      get: async () => ({ data: { state: 'open', base: { ref: 'main' }, head: { sha: 'head' }, user: prAuthor } }),
+      get: async () => ({ data: { state, base: { ref: 'main' }, head: { sha: 'head' }, user: prAuthor, labels: labels.map(name => ({name})) } }),
       listFiles() {}, listReviews() {}
+    },
+    issues: {
+      addLabels: async item => { if (throwLabels) throw new Error('label failed'); labelCalls.push(['add', item.labels]); },
+      removeLabel: async item => { if (throwLabels) throw new Error('label failed'); labelCalls.push(['remove', item.name]); }
     },
     repos: {
       createCommitStatus: async item => { statuses.push(item); },
@@ -33,7 +37,7 @@ function fake({ files = [amendment], reviews = [], permission = 'admin',
     }
     return reviews;
   };
-  return { github, statuses, failures, core: { setFailed: error => failures.push(error) } };
+  return { github, statuses, failures, labelCalls, warnings, core: { setFailed: error => failures.push(error), warning: message => warnings.push(message) } };
 }
 async function check(options, expected) {
   const f = fake(options);
@@ -116,7 +120,7 @@ test('PR and review signals keep privileged verification on trusted main', () =>
   const signal = workflow('bylaws-review-signal.yml');
   const verifier = workflow('bylaws-review.yml');
 
-  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited\]/);
+  assert.match(signal, /\n  pull_request:\n    branches: \[main\]\n    types: \[opened, reopened, synchronize, ready_for_review, edited, closed\]/);
   assert.match(signal, /\n  pull_request_review:\n    types: \[submitted, dismissed, edited\]/);
   assert.match(signal, /\npermissions:\n  contents: read\n\njobs:/);
   assert.doesNotMatch(signal, /actions\/checkout|statuses: write/);
@@ -125,9 +129,35 @@ test('PR and review signals keep privileged verification on trusted main', () =>
   assert.match(verifier, /event == 'pull_request' \|\| github.event.workflow_run.event == 'pull_request_review'/);
   assert.match(verifier, /github.event.workflow_run.conclusion == 'success'/);
   assert.match(verifier, /\n  statuses: write\n/);
+  assert.match(verifier, /\n  pull-requests: write\n/);
   assert.match(verifier, /\n          ref: main\n          persist-credentials: false/);
   assert.match(verifier, /\n  push:\n    branches: \[main\]/);
   assert.match(verifier, /\n  schedule:\n/);
   assert.match(verifier, /\n  workflow_dispatch:\n/);
   assert.match(verifier, /state: 'open', base: 'main'/);
+});
+
+test('bylaws labels match live files and rename directions but not archive snapshots', () => {
+  assert.equal(touchesBylaws({filename: 'docs/bylaws.md'}), true);
+  assert.equal(touchesBylaws({filename: 'docs/bylaws-proposed.md'}), true);
+  assert.equal(touchesBylaws({filename: 'docs/other.md', previous_filename: 'docs/bylaws.md'}), true);
+  assert.equal(touchesBylaws({filename: 'versions/archive-1.0.0/bylaws.md'}), false);
+});
+
+test('labels are added and removed without changing approval policy', async () => {
+  const added = await check({files: [{filename: 'docs/bylaws-proposed.md', status: 'modified'}]}, 'success');
+  assert.deepEqual(added.labelCalls, [['add', ['bylaws']]]);
+  const removed = await check({files: [{filename: 'docs/intro.md'}], labels: ['bylaws', 'other']}, 'success');
+  assert.deepEqual(removed.labelCalls, [['remove', 'bylaws']]);
+  const unchanged = await check({files: [amendment], labels: ['bylaws'], reviews: [approval]}, 'success');
+  assert.deepEqual(unchanged.labelCalls, []);
+  const failed = await check({files: [amendment], reviews: [approval], throwLabels: true}, 'success');
+  assert.match(failed.warnings[0], /label failed/);
+});
+
+test('closed PRs reconcile historical labels without changing approval status', async () => {
+  const f = fake({state: 'closed', files: [amendment]});
+  await run({github: f.github, core: f.core, context});
+  assert.deepEqual(f.labelCalls, [['add', ['bylaws']]]);
+  assert.deepEqual(f.statuses, []);
 });

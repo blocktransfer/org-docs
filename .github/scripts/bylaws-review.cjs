@@ -1,6 +1,8 @@
 'use strict';
 
 const STATUS_CONTEXT = 'bylaws-approval';
+const BYLAWS_LABEL = 'bylaws';
+const BYLAWS_PATHS = new Set(['docs/bylaws.md', 'docs/bylaws-proposed.md']);
 const {isMajorRelease} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'docs/bylaws.md',
@@ -19,6 +21,31 @@ const POLICY_PATHS = new Set([
   '.github/scripts/bylaws-review.cjs',
   '.github/scripts/bylaws-review.test.cjs'
 ]);
+
+function touchesBylaws(file) {
+  return BYLAWS_PATHS.has(file.filename) || BYLAWS_PATHS.has(file.previous_filename);
+}
+
+async function reconcileBylawsLabel({github, owner, repo, prNumber, pr, files}) {
+  const wanted = files.some(touchesBylaws);
+  const current = pr.labels?.some(label => label.name === BYLAWS_LABEL) || false;
+  if (current === wanted) return;
+  const {data: latest} = await github.rest.pulls.get({owner, repo, pull_number: prNumber});
+  if (latest.head.sha !== pr.head.sha || latest.base.ref !== pr.base.ref || latest.state !== pr.state) {
+    throw new Error('PR changed during label reconciliation');
+  }
+  const labeled = latest.labels?.some(label => label.name === BYLAWS_LABEL) || false;
+  if (labeled === wanted) return;
+  if (wanted) {
+    await github.rest.issues.addLabels({owner, repo, issue_number: prNumber, labels: [BYLAWS_LABEL]});
+  } else {
+    try {
+      await github.rest.issues.removeLabel({owner, repo, issue_number: prNumber, name: BYLAWS_LABEL});
+    } catch (error) {
+      if (error.status !== 404) throw error;
+    }
+  }
+}
 
 function bylawsProtectedFiles(files) {
   const matches = new Set();
@@ -55,7 +82,7 @@ async function run({ github, context, core, pull_number }) {
   const prNumber = pull_number || context.payload.pull_request?.number;
   if (!prNumber) throw new Error('No PR associated with event');
   const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: prNumber });
-  if (pr.base.ref !== 'main' || pr.state === 'closed') return;
+  if (pr.base.ref !== 'main') return;
   const sha = pr.head.sha;
   async function status(state, description) {
     await github.rest.repos.createCommitStatus({
@@ -73,6 +100,13 @@ async function run({ github, context, core, pull_number }) {
       owner, repo, pull_number: prNumber, per_page: 100
     });
     if (files.length >= 3000) throw new Error('PR has 3000+ files; cannot verify complete changes');
+    try {
+      await reconcileBylawsLabel({github, owner, repo, prNumber, pr, files});
+    } catch (error) {
+      // Labels are discovery metadata, never evidence of corporate approval.
+      core.warning('Unable to reconcile bylaws label for PR #' + prNumber + ': ' + error.message);
+    }
+    if (pr.state === 'closed') return;
     const paths = bylawsProtectedFiles(files);
     if (!paths.length) {
       await status('success', 'No bylaws approval required');
@@ -92,9 +126,9 @@ async function run({ github, context, core, pull_number }) {
     core.setFailed('Changes to ' + paths.join(', ') +
       ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha);
   } catch (error) {
-    await status('failure', 'Unable to verify bylaws approvals');
+    if (pr.state !== 'closed') await status('failure', 'Unable to verify bylaws approvals');
     throw error;
   }
 }
 
-module.exports = { run, bylawsProtectedFiles, approvedReviewers };
+module.exports = { run, bylawsProtectedFiles, approvedReviewers, touchesBylaws, reconcileBylawsLabel };
