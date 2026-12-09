@@ -17,8 +17,4 @@ npm run build
 
 ## CSV references
 
-Place public CSV files under `static/ref/`. The site generates a readable table
-at the reference path without the `.csv` extension. Current documentation
-links to existing CSV references automatically open their previews. The original
-`.csv` URL remains available for direct downloads, including from the preview.
-Archived documentation retains its original links.
+Place public CSV files under `static/ref/`. The site generates a readable table at the reference path without the `.csv` extension. Current documentation links to existing CSV references automatically open their previews. The original `.csv` URL remains available for direct downloads, including from the preview. Archived documentation retains its original links.
