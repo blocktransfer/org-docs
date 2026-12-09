@@ -112,6 +112,11 @@ h6 {
   font-weight: 500;
 }
 
+.bylaws-pr-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
 .bylaws-pr-list li + li {
   margin-top: 0.45rem;
 }
@@ -135,12 +140,16 @@ h6 {
 }
 
 .bylaws-pr-number {
-  margin-inline-end: 0.4rem;
-  padding: 0.1rem 0.4rem;
+  margin-inline-end: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #fff;
   font-size: 0.75rem;
+  font-weight: 600;
   line-height: 1.4;
   vertical-align: middle;
-  color: var(--ifm-link-color);
   text-decoration: none;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -148,7 +157,12 @@ h6 {
 
 .bylaws-pr-number:hover,
 .bylaws-pr-number:focus-visible {
-  color: var(--ifm-link-hover-color);
-  border-color: currentColor;
+  background: var(--ifm-color-primary-dark);
+  color: #fff;
   text-decoration: none;
+}
+
+.bylaws-pr-number:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
 }

@@ -75,7 +75,7 @@ export function BylawsPullRequests({date}) {
           return (
             <section key={group.status}>
               <h2>{group.name}</h2>
-              {items.length ? <ul className="bylaws-pr-list">{items.map(pr => (
+              {items.length ? <ul className="bylaws-pr-list" role="list">{items.map(pr => (
                 <li key={pr.number}>
                   <a className="bylaws-notice bylaws-pr-number" href={repo + "/pull/" + pr.number}
                     aria-label={"Pull request #" + pr.number + ": " + pr.title}>#{pr.number}</a>
