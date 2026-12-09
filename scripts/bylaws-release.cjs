@@ -40,12 +40,9 @@ function effectiveBylaws(siteDir, asOf = 'current') {
   const version = effectiveVersion(versions, asOf);
   if (!version) return null;
   const archive = path.join(versionsDir, 'archive-' + version);
-  const filename = path.join(archive, version === baseline ? 'bylaws.md' : 'bylaws-proposed.md');
+  const filename = path.join(archive, 'bylaws.md');
   // Never fall back to a draft or to an older release if the selected archive is incomplete.
   if (!fs.lstatSync(filename).isFile()) throw new Error('Missing regular bylaws source: ' + filename);
-  if (version !== baseline && !fs.lstatSync(path.join(archive, 'bylaws.md')).isFile()) {
-    throw new Error('Missing effective bylaws page in ' + archive);
-  }
   const source = fs.readFileSync(filename, 'utf8');
   if (!source.trim()) throw new Error('Empty bylaws source: ' + filename);
   return {version, source};

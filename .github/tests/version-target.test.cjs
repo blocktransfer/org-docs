@@ -44,3 +44,10 @@ test("the source version path must match a complete path segment", () => {
   assert.deepEqual(versionTarget(archive, context(current), "/docs-other/bylaws"),
     {path: "/docs/0.1.0/intro", missing: false});
 });
+
+test("the live proposal finder has no historical version", () => {
+  assert.deepEqual(versionTarget(archive, context(current), "/docs/bylaws-proposed"),
+    {path: "/docs/0.1.0/bylaws-proposed", missing: true});
+  assert.deepEqual(versionTarget(current, context(archive), "/docs/0.1.0/bylaws-proposed"),
+    {path: "/docs/bylaws-proposed", missing: false});
+});

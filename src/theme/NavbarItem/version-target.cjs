@@ -7,6 +7,13 @@ function versionTarget(version, activeDocContext, pathname) {
   // Keep the requested route when switching versions, even from a 404.
   const activeVersion = activeDocContext.activeVersion;
   const normalize = (value) => value.replace(/\/+$/, "");
+  // The proposal finder is a live route, not a versioned Markdown document.
+  if (normalize(pathname) === "/docs/bylaws-proposed") {
+    return {path: normalize(version.path) + "/bylaws-proposed", missing: version.name !== "current"};
+  }
+  if (version.name === "current" && /^\/docs\/[^/]+\/bylaws-proposed\/?$/.test(pathname)) {
+    return {path: "/docs/bylaws-proposed", missing: false};
+  }
   if (activeVersion) {
     const source = normalize(activeVersion.path);
     const current = normalize(pathname);

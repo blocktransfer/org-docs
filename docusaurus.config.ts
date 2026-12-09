@@ -44,7 +44,7 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
-  plugins: [require.resolve('./scripts/csv-previews.cjs')],
+  plugins: [require.resolve('./scripts/csv-previews.cjs'), [require.resolve('./scripts/bylaws-proposals.cjs'), {versions}]],
   presets: [
     [
       'classic',

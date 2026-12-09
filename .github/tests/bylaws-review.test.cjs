@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
 const { run, bylawsProtectedFiles, touchesBylaws } = require('../scripts/bylaws-review.cjs');
 
 const author = { id: 100, login: 'author', type: 'User' };
-const amendment = { filename: 'docs/bylaws.md', status: 'modified' };
+const draft = { filename: 'docs/bylaws.md', status: 'modified' };
+const amendment = { filename: 'scripts/bylaws-release.cjs', status: 'modified' };
 const context = { repo: { owner: 'blocktransfer', repo: 'org-docs' },
   payload: { pull_request: { number: 1 } }, serverUrl: 'https://github.com', runId: 10 };
 const approval = { id: 1, user: { login: 'reviewer', type: 'User' }, state: 'APPROVED', commit_id: 'head' };
@@ -53,7 +54,7 @@ test('ordinary docs and archive changes do not require bylaws approval', async (
 });
 test('bylaws path and both rename directions are protected', () => {
   for (const file of [
-    { filename: 'docs/bylaws.md', status: 'added' }, amendment,
+    { filename: 'docs/bylaws.md', status: 'added' },
     { filename: 'docs/bylaws.md', status: 'removed' },
     { filename: 'docs/relocated.md', previous_filename: 'docs/bylaws.md' },
     { filename: 'docs/bylaws.md', previous_filename: 'docs/old.md' }
@@ -63,7 +64,8 @@ test('the bylaws verifier and policy protect themselves', async () => {
   for (const filename of [
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
-    '.github/tests/bylaws-review.test.cjs'
+    '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
+    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
 test('independent current-head admin approval passes', async () => {
@@ -81,20 +83,20 @@ for (const [label, options] of [
 ]) test('rejects ' + label, async () => { await check(options, 'failure'); });
 
 test('draft edits and minor snapshots do not require admin review', async () => {
-  await check({ files: [{ filename: 'docs/bylaws-proposed.md', status: 'modified' }] }, 'success');
-  await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws-proposed.md', status: 'added' }] }, 'success');
+  await check({ files: [{ filename: 'docs/bylaws.md', status: 'modified' }] }, 'success');
+  await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws.md', status: 'added' }] }, 'success');
 });
 
 test('major release, baseline, selection logic, and draft relocation require admin review', async () => {
   for (const file of [
-    { filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'added' },
+    { filename: 'versions/archive-1.0.0/bylaws.md', status: 'added' },
     { filename: 'versions/archive-2.0.0/intro.md', status: 'added' },
-    { filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'removed' },
-    { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws-proposed.md', status: 'renamed' },
+    { filename: 'versions/archive-1.0.0/bylaws.md', status: 'removed' },
+    { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws.md', status: 'renamed' },
     { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },
     { filename: 'scripts/bylaws-release.cjs', status: 'modified' },
     { filename: 'docusaurus.config.ts', status: 'modified' },
-    { filename: 'docs/bylaws-proposed.md', status: 'removed' }
+    { filename: 'docs/bylaws.md', status: 'removed' }
   ]) {
     await check({ files: [file] }, 'failure');
     await check({ files: [file], reviews: [approval] }, 'success');
@@ -139,24 +141,24 @@ test('PR and review signals keep privileged verification on trusted main', () =>
 
 test('bylaws labels match live files and rename directions but not archive snapshots', () => {
   assert.equal(touchesBylaws({filename: 'docs/bylaws.md'}), true);
-  assert.equal(touchesBylaws({filename: 'docs/bylaws-proposed.md'}), true);
+  assert.equal(touchesBylaws({filename: 'docs/bylaws-proposed.md'}), false);
   assert.equal(touchesBylaws({filename: 'docs/other.md', previous_filename: 'docs/bylaws.md'}), true);
   assert.equal(touchesBylaws({filename: 'versions/archive-1.0.0/bylaws.md'}), false);
 });
 
 test('labels are added and removed without changing approval policy', async () => {
-  const added = await check({files: [{filename: 'docs/bylaws-proposed.md', status: 'modified'}]}, 'success');
+  const added = await check({files: [{filename: 'docs/bylaws.md', status: 'modified'}]}, 'success');
   assert.deepEqual(added.labelCalls, [['add', ['bylaws']]]);
   const removed = await check({files: [{filename: 'docs/intro.md'}], labels: ['bylaws', 'other']}, 'success');
   assert.deepEqual(removed.labelCalls, [['remove', 'bylaws']]);
-  const unchanged = await check({files: [amendment], labels: ['bylaws'], reviews: [approval]}, 'success');
+  const unchanged = await check({files: [draft], labels: ['bylaws']}, 'success');
   assert.deepEqual(unchanged.labelCalls, []);
-  const failed = await check({files: [amendment], reviews: [approval], throwLabels: true}, 'success');
+  const failed = await check({files: [draft, amendment], reviews: [approval], throwLabels: true}, 'success');
   assert.match(failed.warnings[0], /label failed/);
 });
 
 test('closed PRs reconcile historical labels without changing approval status', async () => {
-  const f = fake({state: 'closed', files: [amendment]});
+  const f = fake({state: 'closed', files: [draft]});
   await run({github: f.github, core: f.core, context});
   assert.deepEqual(f.labelCalls, [['add', ['bylaws']]]);
   assert.deepEqual(f.statuses, []);

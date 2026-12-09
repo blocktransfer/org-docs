@@ -29,12 +29,14 @@ function fixture(run) {
   }
   try {
     put('versions/archive-0.3.0/bylaws.md', '# Original\n');
-    put('versions/archive-0.4.0/bylaws-proposed.md', '# Unadopted\n');
-    put('versions/archive-1.0.0/bylaws.md', '# Stub\n');
-    put('versions/archive-1.0.0/bylaws-proposed.md', '# Adopted\n');
-    put('docs/bylaws-proposed.md', '# New draft\n');
-    return run(root, put);
-  } finally { fs.rmSync(root, {recursive: true, force: true}); }
+    put('versions/archive-0.4.0/bylaws.md', '# Unadopted\n');
+    put('versions/archive-1.0.0/bylaws.md', '# Adopted\n');
+    put('docs/bylaws.md', '# Bylaws of BlockTrans Syndicate\n\nWorking draft\n');
+    const result = run(root, put);
+    if (result && typeof result.then === 'function') return result.finally(() => fs.rmSync(root, {recursive: true, force: true}));
+    fs.rmSync(root, {recursive: true, force: true});
+    return result;
+  } catch (error) { fs.rmSync(root, {recursive: true, force: true}); throw error; }
 }
 
 test('published source never uses the working draft or a minor archive', () => fixture(root => {
@@ -43,7 +45,7 @@ test('published source never uses the working draft or a minor archive', () => f
 }));
 
 test('an incomplete major release fails closed instead of using the draft or an older release', () => fixture((root, put) => {
-  put('versions/archive-2.0.0/bylaws.md', '# Stub\n');
+  put('versions/archive-2.0.0/intro.md', '# Incomplete\n');
   assert.throws(() => effectiveBylaws(root), /ENOENT/);
 }));
 
@@ -56,22 +58,32 @@ test('renderer selects archived effective text, labels proposals, and preserves 
   assert.equal(tree.children[0].children[0].value, '# Adopted');
   assert.equal(tree.children[1].name, 'BylawsVersion');
   assert.deepEqual(Object.fromEntries(tree.children[1].attributes.map(a => [a.name, a.value])), {version: '1.0.0', date: '9 Dec 2026', proposals: 'yes'});
-  const proposal = parse('# New draft');
-  transform(proposal, {path: path.join(root, 'docs/bylaws-proposed.md')});
-  assert.equal(proposal.children[0].children[0].value, 'Proposed amendments');
-  assert.equal(proposal.children[1].name, 'BylawsPullRequests');
-  assert.equal(proposal.children[1].attributes[0].value, '9 Dec 2026');
-  assert.equal(fs.readFileSync(path.join(root, 'docs/bylaws-proposed.md'), 'utf8'), '# New draft\n');
-  const historicalProposal = parse('# Archived draft');
-  transform(historicalProposal, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws-proposed.md')});
-  assert.equal(historicalProposal.children[0].children[0].value, '# Archived draft');
-  assert.equal(historicalProposal.children[1].attributes[0].value, 'Historical draft');
+  assert.equal(fs.existsSync(path.join(root, 'docs/bylaws-proposed.md')), false);
+  assert.match(fs.readFileSync(path.join(root, 'docs/bylaws.md'), 'utf8'), /Working draft/);
   const historical = parse('# Historical');
   transform(historical, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws.md')});
   assert.equal(historical.children[0].children[0].value, '# Original');
+  assert.equal(historical.children[1].attributes.some(a => a.name === 'proposals'), false);
   const legacy = parse('# Legacy');
   transform(legacy, {path: path.join(root, 'versioned_docs/version-0.2.0/bylaws.md')});
   assert.deepEqual(legacy, parse('# Legacy'));
+}));
+
+test('dynamic proposal route has no draft Markdown dependency and uses the adopted release date', () => fixture((root, put) => {
+  const plugin = require('./bylaws-proposals.cjs')({siteDir: root}, {versions: {'1.0.0': {label: '9 Dec 2026'}}});
+  return (async () => {
+    const data = await plugin.loadContent();
+    assert.deepEqual(data, {date: '9 Dec 2026'});
+    const routes = [];
+    await plugin.contentLoaded({content: data, actions: {
+      createData: async (name, value) => {assert.equal(name, 'bylaws-proposals.json'); assert.deepEqual(JSON.parse(value), data); return name;},
+      addRoute: route => routes.push(route)
+    }});
+    assert.equal(routes[0].path, '/docs/bylaws-proposed');
+    assert.equal(routes[0].exact, true);
+    put('docs/bylaws.md', '---\nslug: /wrong\n---\n# Bylaws of BlockTrans Syndicate\n');
+    await assert.rejects(plugin.loadContent(), /canonical heading/);
+  })();
 }));
 
 const {releaseDay, mergeability, failureMessage, loadBylawsPullRequests} = require("../src/components/bylaws-pull-requests.cjs");
