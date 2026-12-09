@@ -16,6 +16,7 @@ const POLICY_PATHS = new Set([
   'docusaurus.config.ts',
   'sidebars.ts',
   'docs/organization.md',
+  'docs/governance.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',

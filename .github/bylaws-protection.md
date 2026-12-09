@@ -25,7 +25,8 @@ API failures fail closed. The separate `version-archives` approval policy contin
 Presentation and PR metadata changes in the amendment components and finder,
 stylesheet changes, and release regression tests do not independently require
 bylaws approval. Changes to the effective source, release selection, route
-registration, or trusted approval machinery remain protected.
+registration, the governance release explanation (`docs/governance.md`), or
+trusted approval machinery remain protected.
 
 A repository approval records the publication decision; any legally
 required corporate adoption must precede publication. A draft or GitHub
