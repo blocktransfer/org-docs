@@ -123,6 +123,7 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
         const description = descriptionPreview(pr.body);
         candidates.set(pr.number, {number: pr.number, title: pr.title, status,
           ...(description ? {description} : {}),
+          ...(typeof pr.user?.login === "string" && pr.user.login.trim() ? {author: pr.user.login} : {}),
           ...(status === "Open" ? {draft: pr.draft === true} : {})});
       }
     }
