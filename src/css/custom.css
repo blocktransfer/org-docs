@@ -166,7 +166,22 @@ h6 {
 }
 
 .bylaws-pr-author a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: inherit;
+}
+
+.bylaws-pr-avatar {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bylaws-pr-avatar[hidden] {
+  display: none;
 }
 
 .bylaws-pr-author a:hover,

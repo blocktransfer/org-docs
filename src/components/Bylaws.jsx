@@ -82,7 +82,12 @@ export function BylawsPullRequests({date}) {
                     <a href={repo + "/pull/" + pr.number}>{pr.title}</a>
                     <PullRequestStatus pr={pr}/>
                     {pr.description && <div className="bylaws-pr-description">{pr.description}</div>}
-                    {pr.author && <div className="bylaws-pr-author">By <a href={"https://github.com/" + encodeURIComponent(pr.author)}>@{pr.author}</a></div>}
+                    {pr.author && <div className="bylaws-pr-author">
+                      <a href={"https://github.com/" + encodeURIComponent(pr.author)}>
+                        {pr.avatar && <img className="bylaws-pr-avatar" src={pr.avatar} alt="" width={18} height={18} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => {event.currentTarget.hidden = true;}}/>}
+                        <span>By @{pr.author}</span>
+                      </a>
+                    </div>}
                   </div>
                 </li>
               ))}</ul> : <p>No matching pull requests.</p>}

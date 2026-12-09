@@ -93,6 +93,18 @@ function descriptionPreview(body) {
     .trim();
 }
 
+function authorAvatar(user) {
+  if (typeof user?.avatar_url !== "string") return null;
+  try {
+    const url = new URL(user.avatar_url);
+    if (url.protocol === "https:" && url.hostname === "avatars.githubusercontent.com" &&
+        !url.username && !url.password && !url.port) return url.href;
+  } catch {
+    // Ignore invalid or missing avatar URLs.
+  }
+  return null;
+}
+
 function mergeability(pr) {
   if (pr.mergeable === true) return "mergeable";
   if (pr.mergeable === false) return "conflicts";
@@ -121,9 +133,10 @@ async function loadBylawsPullRequests(fetcher, label, signal) {
     for (const pr of list) {
       if (Number.isSafeInteger(pr.number) && pr.number > 0 && typeof pr.title === "string") {
         const description = descriptionPreview(pr.body);
+        const avatar = authorAvatar(pr.user);
         candidates.set(pr.number, {number: pr.number, title: pr.title, status,
           ...(description ? {description} : {}),
-          ...(typeof pr.user?.login === "string" && pr.user.login.trim() ? {author: pr.user.login} : {}),
+          ...(typeof pr.user?.login === "string" && pr.user.login.trim() ? {author: pr.user.login, ...(avatar ? {avatar} : {})} : {}),
           ...(status === "Open" ? {draft: pr.draft === true} : {})});
       }
     }
