@@ -130,13 +130,33 @@ h6 {
 }
 
 .bylaws-pr-status .bylaws-notice {
-  padding: 0.1rem 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
   font-size: 0.75rem;
   line-height: 1.4;
 }
 
-.bylaws-merge-conflicts {
-  border-color: var(--ifm-color-danger);
+.bylaws-pr-status .bylaws-merge-mergeable {
+  background: #e5eee8;
+  color: #375c47;
+}
+
+.bylaws-pr-status .bylaws-merge-conflicts {
+  background: #f3e5e5;
+  color: #854848;
+}
+
+[data-theme="dark"] .bylaws-pr-status .bylaws-merge-mergeable {
+  background: #263d30;
+  color: #b5d3be;
+}
+
+[data-theme="dark"] .bylaws-pr-status .bylaws-merge-conflicts {
+  background: #462e30;
+  color: #e2b8bc;
 }
 
 .bylaws-pr-number {
