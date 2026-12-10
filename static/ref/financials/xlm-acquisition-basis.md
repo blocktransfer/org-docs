@@ -2,7 +2,7 @@
 
 Account: [GD2O…PRCY](https://stellar.expert/explorer/public/account/GD2OUJ4QKAPESM2NVGREBZTLFJYMLPCGSUHZVRMTQMF5T34UODVHPRCY).
 
-| Date (UTC) | Source | XLM received | USD paid | USD per XLM |
+| Date (UTC) | Source | XLM received | USD paid | Price |
 | --- | --- | ---: | ---: | ---: |
 | 2022-09-12 | [Coinbase Pro withdrawal](https://stellar.expert/explorer/public/tx/a36fff096ed83816dc8ec36dfffe069bf98446da3d397ddf5bb12f41bd3e3466) | 863.5765021 | 99.3112977 (proxy) | 0.115 (proxy) |
 | 2023-02-02 | [Coinbase Pro withdrawal](https://stellar.expert/explorer/public/tx/c1989c385d5fabff1a5a2ea3b9ae01d109fcef6ee009e03454f6a8b4c5d3f907) | 8,016.7085687 | 745.5538969 (proxy) | 0.093 (proxy) |
