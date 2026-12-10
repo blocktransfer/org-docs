@@ -10,6 +10,6 @@ displayed_sidebar: complianceSidebar
 Explore records, regulatory examinations, and incident response documentation.
 
 - [Records](./records.md)
-- [Examinations](./examinations/index.md)
+- [Examinations](./examinations/README.md)
 - [Incidents](./incidents/README.md)
 - [Incident Response Program](./incidents/response.md)

@@ -119,7 +119,7 @@ const config: Config = {
           to: '/docs/compliance',
           position: 'left',
           items: [
-            {type: 'doc', docId: 'examinations/index', label: 'Examinations'},
+            {type: 'doc', docId: 'examinations/README', label: 'Examinations'},
             {type: 'doc', docId: 'incidents/README', label: 'Incidents'},
             {type: 'doc', docId: 'incidents/response', label: 'Incident Response Program'},
             {type: 'doc', docId: 'records', label: 'Records'},
@@ -131,10 +131,10 @@ const config: Config = {
           to: '/docs/financials',
           position: 'left',
           items: [
-            {type: 'doc', docId: 'finance/index', label: 'Taxes & Financials'},
+            {type: 'doc', docId: 'finance/README', label: 'Taxes & Financials'},
             {type: 'doc', docId: 'finance/how-finances-work', label: 'How Finances Work'},
             {type: 'doc', docId: 'finance/annual-records', label: 'Annual Financial Records'},
-            {type: 'doc', docId: 'taxes/index', label: 'Tax Records'},
+            {type: 'doc', docId: 'taxes/README', label: 'Tax Records'},
           ],
         },
         {
