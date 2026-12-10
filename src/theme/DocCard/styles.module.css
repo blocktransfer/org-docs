@@ -1,0 +1,14 @@
+.card > p {
+  --card-description-lines: 4;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--card-description-lines);
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
