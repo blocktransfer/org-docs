@@ -2,13 +2,13 @@
 
 ## I. Incorporation
 
-It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organized corporation authorized to do business in the State of Delaware by its [Articles of Incorporation](https://blocktransfer.org/ref/articles/incorporation) or similar registered documents.
+It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organized corporation authorized to do business in the State of Delaware by its [Articles of Incorporation](https://blocktransfer.org/ref/articles.pdf) or similar registered documents.
 
 ## II. State Law
 
 The Corporation is organized under the relevant laws of Delaware (“Statutes”), and except as otherwise provided herein, the Statutes shall apply to the governance of the Corporation.
 
-The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [Certificate of Incorporation](https://blocktransfer.org/ref/articles/incorporation). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the Certificate of Incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
+The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [Certificate of Incorporation](https://blocktransfer.org/ref/articles.pdf). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the Certificate of Incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
 
 ## III. Purpose
 
