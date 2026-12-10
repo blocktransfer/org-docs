@@ -1,6 +1,4 @@
-# XLM Acquisition Basis
-
-Account: [GD2O…PRCY](https://stellar.expert/explorer/public/account/GD2OUJ4QKAPESM2NVGREBZTLFJYMLPCGSUHZVRMTQMF5T34UODVHPRCY).
+# XLM Cost Basis
 
 | Date (UTC) | Source | XLM received | USD paid | Price |
 | --- | --- | ---: | ---: | ---: |
