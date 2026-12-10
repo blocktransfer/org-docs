@@ -44,7 +44,13 @@ const config: Config = {
     defaultLocale: 'en',
     locales: ['en'],
   },
-  plugins: [require.resolve('./scripts/doc-card-disclosure.cjs'), require.resolve('./scripts/csv-previews.cjs'), [require.resolve('./scripts/bylaws-proposals.cjs'), {versions}]],
+  plugins: [[require.resolve('./scripts/doc-card-icons.cjs'), {
+    // First matching tag wins. Keep disclosure icons ahead of other mappings.
+    tagIcons: {
+      redacted: '🔒',
+      public: '👁️',
+    },
+  }], require.resolve('./scripts/csv-previews.cjs'), [require.resolve('./scripts/bylaws-proposals.cjs'), {versions}]],
   presets: [
     [
       'classic',

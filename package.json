@@ -12,7 +12,7 @@
     "clean:versioned-docs": "node scripts/clean-versioned-docs.cjs",
     "version:docs": "node scripts/create-docs-version.cjs",
     "typecheck": "tsc --noEmit",
-    "test:versions": "node --test scripts/archive-versions.test.cjs scripts/doc-card-disclosure.test.cjs"
+    "test:versions": "node --test scripts/archive-versions.test.cjs scripts/doc-card-icons.test.cjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.1",
