@@ -1,10 +1,13 @@
 name: Version archive review signal
 
 on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
   pull_request_review:
     types: [submitted, dismissed, edited]
 
-# Review workflows can be changed by a contributor's PR; NEVER give this write access.
+# PR and review signals may be changed by a contributor; NEVER give them write access.
 permissions:
   contents: read
 
