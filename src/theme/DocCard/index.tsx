@@ -3,6 +3,7 @@ import clsx from "clsx";
 import isInternalUrl from "@docusaurus/isInternalUrl";
 import {useDocsVersion, useVersions} from "@docusaurus/plugin-content-docs/client";
 import {extractLeadingEmoji} from "@docusaurus/theme-common/internal";
+import {usePluginData} from "@docusaurus/useGlobalData";
 import OriginalDocCard from "@theme-original/DocCard";
 import type {Props} from "@theme/DocCard";
 import styles from "./styles.module.css";
@@ -31,16 +32,19 @@ export default function DocCard({item}: Props): ReactNode {
       : doc && version.docs[doc.id]?.description;
   }
 
-  // Keep the source metadata intact, but represent disclosure status with
-  // the card icon rather than a repeated prefix in the visible description.
+  const disclosure = usePluginData("doc-card-disclosure") as Record<
+    string, Record<string, Record<string, {
+      status: "public" | "redacted";
+      legacyDescription?: string;
+    }>>
+  >;
   let label = item.label;
   if (item.type === "link" && item.docId) {
-    const docDescription = description ?? version.docs[item.docId]?.description;
-    const status = /^(Public|Redacted):\s*/.exec(docDescription ?? "");
-    if (status && docDescription != null) {
-      const icon = status[1] === "Public" ? "👁️" : "🔒";
+    const entry = disclosure[version.pluginId]?.[version.version]?.[item.docId];
+    if (entry) {
+      const icon = entry.status === "public" ? "👁️" : "🔒";
       label = `${icon} ${extractLeadingEmoji(item.label).rest.trim()}`;
-      description = docDescription.slice(status[0].length);
+      description ??= entry.legacyDescription;
     }
   }
 
