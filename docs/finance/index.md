@@ -8,6 +8,8 @@ slug: /taxes-and-financials
 
 This section explains how BlockTrans Syndicate records its finances and provides the supporting annual records published with this site.
 
+All financial reporting uses US dollars (USD). Monetary amounts are expressed in USD unless otherwise specified.
+
 ## Start here
 
 - [How the finances work](./how-finances-work.md) explains the reporting cycle and how the statements relate to one another.
