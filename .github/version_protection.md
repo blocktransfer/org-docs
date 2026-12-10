@@ -8,8 +8,7 @@ Protected changes include:
 
 - All paths under `versions/`, including archived snapshots and sidebars.
 - The version generation, staging and cleanup scripts under `scripts/`.
-- `package.json`, `.gitignore`, the version-protection policy, and the
-  privileged verifier workflow and helper files to prevent unreviewed bypasses.
+- `package.json`, `.gitignore`, the version-protection policy, and the privileged verifier workflow and helper files to prevent unreviewed bypasses.
 
 A PR adding one entirely new archive and its sidebar may pass without an independent review when the archive is an exact Git-tree copy of `docs/` from the PR's pinned main base commit, the sidebar is structurally equal to that commit's static `sidebars.ts`, and neither live source changes in the PR. All existing archive and sidebar entries must be unchanged. Mixed protected changes, renames, partial snapshots, and unverifiable sidebar syntax do not qualify for the exemption.
 
@@ -33,16 +32,10 @@ After merging the workflow, its main-push recheck publishes statuses for open PR
 
 ## Testing and version creation
 
-- `npm run test:versions` verifies archive detection, manifest generation,
-  staging, and cleanup.
-- `npm run build` reconstructs the temporary manifest, runs Docusaurus,
-  then cleans it up **even on failure**.
-- `npm start` reconstructs the same inputs for the development server
-  and cleans up when the server exits.
-- `npm run version:docs -- <version>` reconstructs the current versions,
-  runs Docusaurus version creation, copies the new archive and sidebar to
-  `versions/`, and removes the temporary manifest. Existing archives
-  cannot be overwritten by this command.
+- `npm run test:versions` verifies archive detection, manifest generation, staging, and cleanup.
+- `npm run build` reconstructs the temporary manifest, runs Docusaurus, then cleans it up **even on failure**.
+- `npm start` reconstructs the same inputs for the development server and cleans up when the server exits.
+- `npm run version:docs -- <version>` reconstructs the current versions, runs Docusaurus version creation, copies the new archive and sidebar to `versions/`, and removes the temporary manifest. Existing archives cannot be overwritten by this command.
 
 The version number list is generated newest-first using numeric-aware sorting of folder suffixes, matching Docusaurus's required ordering.
 
