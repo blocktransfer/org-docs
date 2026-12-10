@@ -205,3 +205,24 @@ test('closed PRs reconcile historical labels without changing approval status', 
   assert.deepEqual(f.labelCalls, [['add', ['bylaws']]]);
   assert.deepEqual(f.statuses, []);
 });
+
+for (const eventName of ['push', 'schedule', 'workflow_dispatch']) {
+  test(eventName + ' scan reports missing approval only on the PR head', async () => {
+    const f = fake();
+    const failures = [], warnings = [];
+    const core = { setFailed: message => failures.push(message), warning: message => warnings.push(message) };
+    await run({ github: f.github, core, context: { ...context, eventName }, pull_number: 1 });
+    const statuses = f.statuses;
+    assert.deepEqual(statuses.map(s => s.state), ['pending', 'failure']);
+    assert.ok(statuses.every(s => s.sha === 'head' && s.context === 'bylaws-approval'));
+    assert.equal(failures.length, 0);
+    assert.match(warnings[0], /PR #1: Changes to .* require a fresh APPROVED review/);
+  });
+
+  test(eventName + ' scan still rejects verifier API errors', async () => {
+    const f = fake({ throwFiles: true });
+    const core = { setFailed() {}, warning() {} };
+    await assert.rejects(run({ github: f.github, core, context: { ...context, eventName }, pull_number: 1 }), /files API failed/);
+    assert.equal(f.statuses.at(-1).state, 'failure');
+  });
+}

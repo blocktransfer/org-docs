@@ -125,8 +125,14 @@ async function run({ github, context, core, pull_number }) {
       }
     }
     await status('failure', 'Bylaws changes require admin approval');
-    core.setFailed('Changes to ' + paths.join(', ') +
-      ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha);
+    const message = 'Changes to ' + paths.join(', ') +
+      ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha;
+    // The PR status is authoritative; a completed batch scan is not a policy failure.
+    if (['push', 'schedule', 'workflow_dispatch'].includes(context.eventName)) {
+      core.warning('PR #' + prNumber + ': ' + message);
+    } else {
+      core.setFailed(message);
+    }
   } catch (error) {
     if (pr.state !== 'closed') await status('failure', 'Unable to verify bylaws approvals');
     throw error;
