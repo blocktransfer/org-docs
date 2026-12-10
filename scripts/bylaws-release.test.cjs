@@ -180,17 +180,19 @@ test("PR description previews strip common Markdown and omit empty bodies", () =
   assert.equal(descriptionPreview("![Image](https://example.com/image.png)"), "");
 });
 
-test("PR descriptions use the search response without additional API requests", async () => {
+test("PR descriptions and authors use the search response without additional API requests", async () => {
   const calls = [];
   const fetcher = async url => {
     calls.push(url);
     const query = new URL(url).searchParams.get("q");
     const data = query ? {total_count: 1, items: [query.includes("is:merged")
-      ? {number: 2, title: "Merged", body: "**Earlier** amendment."}
-      : {number: 3, title: "Open", body: "## Rationale\n\nA new amendment."}]} : {mergeable: true, draft: false};
+      ? {number: 2, title: "Merged", body: "**Earlier** amendment.", user: {login: "original-author", avatar_url: "https://avatars.githubusercontent.com/u/1?v=4"}}
+      : {number: 3, title: "Open", body: "## Rationale\n\nA new amendment.", user: {login: "proposer", avatar_url: "https://example.com/untrusted.png"}}]} : {mergeable: true, draft: false};
     return {ok: true, json: async () => data};
   };
   const items = await loadBylawsPullRequests(fetcher, "27 Nov 2026");
   assert.deepEqual(items.map(pr => pr.description), ["Earlier amendment.", "A new amendment."]);
+  assert.deepEqual(items.map(pr => pr.author), ["original-author", "proposer"]);
+  assert.deepEqual(items.map(pr => pr.avatar), ["https://avatars.githubusercontent.com/u/1?v=4", undefined]);
   assert.equal(calls.length, 3);
 });

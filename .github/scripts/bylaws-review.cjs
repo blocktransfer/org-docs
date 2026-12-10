@@ -5,6 +5,7 @@ const BYLAWS_LABEL = 'bylaws';
 const BYLAWS_PATHS = new Set(['docs/bylaws.md']);
 const {isMajorArchivePath} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
+  'docs/ledger.md',
   'scripts/bylaws-proposals.cjs',
   'src/theme/MDXComponents.js',
   'src/theme/EditThisPage/index.tsx',
