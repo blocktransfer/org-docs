@@ -30,11 +30,20 @@ function remarkBylaws({siteDir = path.resolve(__dirname, ".."), versions = {}} =
     if (!effective) return;
     const parsed = processor.parse(effective.source);
     tree.children = parsed.children.filter(child => child.type !== "yaml" && child.type !== "toml");
+    // Bind the notice locally to the effective bylaws page rather than the
+    // shared MDX component registry.
+    const [noticeImport] = processor.parse(
+      'import {BylawsVersion} from "@site/src/components/Bylaws";\n'
+    ).children;
+    if (noticeImport?.type !== "mdxjsEsm") {
+      throw new Error("Unable to import the bylaws version notice");
+    }
     insertNotice(tree, component("BylawsVersion", {
       version: effective.version,
       date: versions[effective.version]?.label,
       proposals: page.version === "current" ? "yes" : undefined
     }));
+    tree.children.unshift(noticeImport);
   };
 }
 

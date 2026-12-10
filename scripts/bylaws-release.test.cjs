@@ -51,22 +51,29 @@ test('an incomplete major release fails closed instead of using the draft or an 
 
 test('renderer selects archived effective text, labels proposals, and preserves old versions', () => fixture(root => {
   const heading = value => ({type: 'heading', depth: 1, children: [{type: 'text', value}]});
-  const parse = source => ({type: 'root', children: [heading(source.trim())]});
+  const importSource = 'import {BylawsVersion} from "@site/src/components/Bylaws";';
+  const importNode = {type: 'mdxjsEsm', value: importSource};
+  const parse = source => ({type: 'root', children: [source.trim() === importSource ? importNode : heading(source.trim())]});
   const transform = remarkBylaws.call({parse}, {siteDir: root, versions: {'1.0.0': {label: '9 Dec 2026'}}});
   const tree = parse('# Stub');
   transform(tree, {path: path.join(root, 'docs/bylaws.md')});
-  assert.equal(tree.children[0].children[0].value, '# Adopted');
-  assert.equal(tree.children[1].name, 'BylawsVersion');
-  assert.deepEqual(Object.fromEntries(tree.children[1].attributes.map(a => [a.name, a.value])), {version: '1.0.0', date: '9 Dec 2026', proposals: 'yes'});
+  assert.deepEqual(tree.children[0], importNode);
+  assert.equal(tree.children[1].children[0].value, '# Adopted');
+  assert.equal(tree.children[2].name, 'BylawsVersion');
+  assert.deepEqual(Object.fromEntries(tree.children[2].attributes.map(a => [a.name, a.value])), {version: '1.0.0', date: '9 Dec 2026', proposals: 'yes'});
   assert.equal(fs.existsSync(path.join(root, 'docs/bylaws-proposed.md')), false);
   assert.match(fs.readFileSync(path.join(root, 'docs/bylaws.md'), 'utf8'), /Working draft/);
   const historical = parse('# Historical');
   transform(historical, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws.md')});
-  assert.equal(historical.children[0].children[0].value, '# Original');
-  assert.equal(historical.children[1].attributes.some(a => a.name === 'proposals'), false);
+  assert.deepEqual(historical.children[0], importNode);
+  assert.equal(historical.children[1].children[0].value, '# Original');
+  assert.equal(historical.children[2].attributes.some(a => a.name === 'proposals'), false);
   const legacy = parse('# Legacy');
   transform(legacy, {path: path.join(root, 'versioned_docs/version-0.2.0/bylaws.md')});
   assert.deepEqual(legacy, parse('# Legacy'));
+  const unrelated = parse('# Unrelated');
+  transform(unrelated, {path: path.join(root, 'docs/intro.md')});
+  assert.deepEqual(unrelated, parse('# Unrelated'));
 }));
 
 test('dynamic proposal route has no draft Markdown dependency and uses the adopted release date', () => fixture((root, put) => {
