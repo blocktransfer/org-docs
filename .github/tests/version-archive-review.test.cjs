@@ -321,3 +321,24 @@ test('PR and review signals keep privileged verification on trusted main', () =>
   assert.match(verifier, /\n  workflow_dispatch:\n/);
   assert.match(verifier, /state: 'open', base: 'main'/);
 });
+
+for (const eventName of ['push', 'schedule', 'workflow_dispatch']) {
+  test(eventName + ' scan reports missing approval only on the PR head', async () => {
+    const gh = fake({ files: [{ filename: '.gitignore' }] });
+    const failures = [], warnings = [];
+    const core = { setFailed: message => failures.push(message), warning: message => warnings.push(message) };
+    await run({ github: gh, core, context: { ...context, eventName }, pull_number: 1 });
+    const statuses = gh.statuses;
+    assert.deepEqual(statuses.map(s => s.state), ['pending', 'failure']);
+    assert.ok(statuses.every(s => s.sha === 'head' && s.context === 'version-archives'));
+    assert.equal(failures.length, 0);
+    assert.match(warnings[0], /PR #1: Changes to .* require a fresh APPROVED review/);
+  });
+
+  test(eventName + ' scan still rejects verifier API errors', async () => {
+    const gh = fake({ throwFiles: true });
+    const core = { setFailed() {}, warning() {} };
+    await assert.rejects(run({ github: gh, core, context: { ...context, eventName }, pull_number: 1 }), /files API failed/);
+    assert.equal(gh.statuses.at(-1).state, 'failure');
+  });
+}
