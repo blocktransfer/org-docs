@@ -86,12 +86,14 @@ test('the bylaws verifier and policy protect themselves', async () => {
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
     '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
-    'src/theme/MDXComponents.js',
-    'src/theme/EditThisPage/index.tsx'
+    'scripts/remark-bylaws.cjs'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
 test('amendment presentation, metadata, and release regression tests do not require admin review', async () => {
   const files = [
+    'src/theme/MDXComponents.js',
+    'src/theme/EditThisPage/index.tsx',
+    'docs/organization.md',
     'src/components/Bylaws.jsx',
     'src/components/BylawsProposalsPage.jsx',
     'src/components/bylaws-pull-requests.cjs',
