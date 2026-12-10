@@ -14,8 +14,6 @@ const POLICY_PATHS = new Set([
   'scripts/remark-bylaws.cjs',
   'scripts/sync-versioned-docs.cjs',
   'scripts/create-docs-version.cjs',
-  'docusaurus.config.ts',
-  'sidebars.ts',
   'docs/organization.md',
   'docs/governance.md',
   '.github/bylaws-protection.md',

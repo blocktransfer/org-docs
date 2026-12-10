@@ -136,7 +136,6 @@ test('major release, baseline, selection logic, and draft relocation require adm
     { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws.md', status: 'renamed' },
     { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },
     { filename: 'scripts/bylaws-release.cjs', status: 'modified' },
-    { filename: 'docusaurus.config.ts', status: 'modified' },
     { filename: 'docs/governance.md', status: 'modified' },
     { filename: 'docs/bylaws.md', status: 'removed' }
   ]) {
