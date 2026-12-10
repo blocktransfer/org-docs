@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #2"
-description: "Redacted: Lost-securityholder searches, issuer records, onboarding, identity verification, and AML controls."
+description: "Lost-securityholder searches, issuer records, onboarding, identity verification, and AML controls."
+tags: [redacted]
 sidebar_label: "Response #2"
 slug: /examinations/2
 ---

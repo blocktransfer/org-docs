@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #8"
-description: "Public: Response to examination findings and proposed operational remediation."
+description: "Response to examination findings and proposed operational remediation."
+tags: [public]
 sidebar_label: "Response #8"
 slug: /examinations/8
 ---

@@ -1,6 +1,7 @@
 ---
 title: Operating Balances
 description: Period-end liquid resources, assets, liabilities, and operating results.
+tags: [finance]
 ---
 
 # Operating Balances

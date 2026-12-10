@@ -1,3 +1,7 @@
+---
+tags: [values]
+---
+
 # Values
 
 ## Flawless is Acceptable

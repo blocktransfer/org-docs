@@ -1,6 +1,7 @@
 ---
 title: Issuers.info
 description: Issuers.info disclosure platform notes.
+tags: [platform]
 ---
 
 # Issuers.info

@@ -1,6 +1,7 @@
 ---
 title: Cash Taxes
 description: Cash tax notes.
+tags: [tax]
 ---
 
 # Cash Taxes

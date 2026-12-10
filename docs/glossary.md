@@ -1,3 +1,7 @@
+---
+tags: [glossary]
+---
+
 # Glossary
 
 ## Account rectification

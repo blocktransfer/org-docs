@@ -1,6 +1,7 @@
 ---
 title: Investor Correspondence
 description: Investor mailing and physical material preparation notes.
+tags: [correspondence]
 ---
 
 # Investor Correspondence

@@ -3,6 +3,7 @@ title: Financials
 description: Explore financial reporting, operating balances, and tax records.
 slug: /financials
 displayed_sidebar: financialsSidebar
+tags: [finance]
 ---
 
 # Financials
