@@ -12,7 +12,7 @@ The current documentation is a working record, with numbered archives preserving
 
 Major releases (X.0.0) publish the effective bylaws following ratification by a DUNA vote.
 
-Minor and patch archives capture proposed amendments without changing the effective bylaws. For other matters, the DUNA proposer is responsible for determining whether to submit a proposition for a vote.
+Minor and patch archives capture proposed amendments without changing the effective bylaws. For other matters, the DUNA proposer is responsible for determining whether to submit a vote.
 
 ## Bylaws
 
