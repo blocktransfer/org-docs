@@ -122,7 +122,7 @@ The appointment, tenure, departure, and compensation of Stewards shall be govern
 
 ## XIX. List of Shareholders
 
-The Corporation shall maintain an electronic list of Shareholders and make it available for inspection in accordance with 8 Del. C. § 219.
+The Corporation shall maintain an electronic list of Shareholders and make it available for inspection in accordance with 8 Del. C. § 219. The Corporation's [stock ledger](./ledger.md) is maintained separately from these Bylaws.
 
 ## XX. Certification
 
