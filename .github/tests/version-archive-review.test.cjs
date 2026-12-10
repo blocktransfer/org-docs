@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { run, protectedFiles, approvedReviewers, exactNewArchive, parseSidebarSource } = require('./version-archive-review.cjs');
+const { run, protectedFiles, approvedReviewers, exactNewArchive, parseSidebarSource } = require('../scripts/version-archive-review.cjs');
 
 test('detects all protected version paths and historic rename sources', () => {
   assert.deepEqual(protectedFiles([
@@ -11,10 +11,12 @@ test('detects all protected version paths and historic rename sources', () => {
     { filename: 'new/location.md', previous_filename: 'versions/archive-0.1.0/old.md' },
     { filename: 'versions/sidebars/version-0.1.0.json' },
     { filename: '.github/scripts/version-archive-review.cjs' },
+    { filename: '.github/tests/version-archive-review.test.cjs' },
     { filename: '.github/workflows/version-archive-review.yml' },
     { filename: '.github/version_protection.md' }
   ]), [
     '.github/scripts/version-archive-review.cjs',
+    '.github/tests/version-archive-review.test.cjs',
     '.github/version_protection.md',
     '.github/workflows/version-archive-review.yml',
     'versions/archive-0.1.0/intro.md',
@@ -85,6 +87,7 @@ test('unrelated docs changes pass automatically without fetching reviews', async
 for (const filename of [
   'versions/archive-0.1.0/intro.md', 'versions/sidebars/version-0.1.0.json',
   '.github/scripts/version-archive-review.cjs',
+  '.github/tests/version-archive-review.test.cjs',
   '.github/version_protection.md'
 ]) {
   test('unapproved protected change fails: ' + filename, async () => {

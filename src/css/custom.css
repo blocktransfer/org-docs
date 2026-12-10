@@ -91,3 +91,171 @@ h6 {
   min-width: 6rem;
   vertical-align: top;
 }
+
+.bylaws-notices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 var(--ifm-leading);
+}
+
+.bylaws-notice {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-button-border-radius);
+  padding: 0.2rem 0.5rem;
+  color: var(--ifm-color-emphasis-800);
+  background: var(--ifm-color-emphasis-100);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.container.bylaws-proposals-page {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.bylaws-pr-list {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.bylaws-pr-list li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.5rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.65rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.bylaws-pr-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bylaws-pr-list .bylaws-pr-number {
+  margin-inline-end: 0;
+  margin-top: 0.12rem;
+}
+
+.bylaws-pr-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-width: 80ch;
+  max-height: 4.2em;
+  margin-top: 0.2rem;
+}
+
+.bylaws-pr-author {
+  text-align: right;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.bylaws-pr-author a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+}
+
+.bylaws-pr-avatar {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bylaws-pr-avatar[hidden] {
+  display: none;
+}
+
+.bylaws-pr-author a:hover,
+.bylaws-pr-author a:focus-visible {
+  color: var(--ifm-link-color);
+}
+
+.bylaws-pr-list li + li {
+  margin-top: 0.65rem;
+}
+
+.bylaws-pr-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-inline-start: 0.5rem;
+  vertical-align: middle;
+}
+
+.bylaws-pr-status .bylaws-notice {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bylaws-pr-status .bylaws-merge-mergeable {
+  background: #e5eee8;
+  color: #375c47;
+}
+
+.bylaws-pr-status .bylaws-merge-conflicts {
+  background: #f3e5e5;
+  color: #854848;
+}
+
+[data-theme="dark"] .bylaws-pr-status .bylaws-merge-mergeable {
+  background: #263d30;
+  color: #b5d3be;
+}
+
+[data-theme="dark"] .bylaws-pr-status .bylaws-merge-conflicts {
+  background: #462e30;
+  color: #e2b8bc;
+}
+
+.bylaws-pr-number {
+  margin-inline-end: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bylaws-pr-number:hover,
+.bylaws-pr-number:focus-visible {
+  background: var(--ifm-color-primary-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.bylaws-pr-number:focus-visible {
+  outline: 2px solid var(--ifm-link-color);
+  outline-offset: 2px;
+}
