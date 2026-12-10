@@ -52,6 +52,43 @@ async function check(options, expected) {
 test('ordinary docs and archive changes do not require bylaws approval', async () => {
   await check({ files: [{ filename: 'docs/intro.md' }, { filename: 'versions/archive-0.1.0/bylaws.md' }] }, 'success');
 });
+
+test('ordinary directory README renames exempt only exact sidebar and navbar references', async () => {
+  const rename = { filename: 'docs/finance/README.md', previous_filename: 'docs/finance/index.md', status: 'renamed' };
+  const sidebar = {
+    filename: 'sidebars.ts', status: 'modified', additions: 1, deletions: 1,
+    patch: "@@ -1,2 +1,2 @@\n-        id: 'finance/index'\n+        id: 'finance/README'\n       },"
+  };
+  const navbar = {
+    filename: 'docusaurus.config.ts', status: 'modified', additions: 1, deletions: 1,
+    patch: "@@ -1 +1 @@\n-            {type: 'doc', docId: 'finance/index', label: 'Financials'},\n+            {type: 'doc', docId: 'finance/README', label: 'Financials'},"
+  };
+  const files = [rename, sidebar, navbar];
+  assert.deepEqual(bylawsProtectedFiles(files), []);
+  await check({ files }, 'success');
+  await check({ files: [...files, amendment] }, 'failure');
+
+  for (const file of [
+    { ...sidebar, patch: undefined },
+    { ...sidebar, additions: 2, deletions: 2 },
+    { ...sidebar, patch: sidebar.patch.split('\n').slice(0, -1).join('\n') },
+    { ...sidebar, status: 'renamed', previous_filename: 'old.ts' },
+    { ...sidebar, patch: sidebar.patch.replace('finance/README', 'finance/other') },
+    { ...navbar, patch: navbar.patch.replace("label: 'Financials'},\n+","label: 'Original'},\n+") },
+    { ...sidebar, additions: 2, deletions: 2,
+      patch: sidebar.patch + "\n@@ -10 +10 @@\n-        id: 'bylaws'\n+        id: 'intro'" },
+    { ...navbar, additions: 2, deletions: 2,
+      patch: navbar.patch + "\n@@ -10 +10 @@\n-  routeBasePath: 'docs',\n+  routeBasePath: 'other'," }
+  ]) await check({ files: [rename, file] }, 'failure');
+  await check({ files: [sidebar, navbar] }, 'failure');
+
+  const governanceRename = { filename: 'docs/governance/README.md',
+    previous_filename: 'docs/governance/index.md', status: 'renamed' };
+  await check({ files: [governanceRename, {
+    ...sidebar, patch: sidebar.patch.replaceAll('finance/', 'governance/')
+  }] }, 'failure');
+});
+
 test('bylaws path and both rename directions are protected', () => {
   for (const file of [
     { filename: 'docs/bylaws.md', status: 'added' },

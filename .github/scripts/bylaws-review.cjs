@@ -50,12 +50,75 @@ async function reconcileBylawsLabel({github, owner, repo, prNumber, pr, files}) 
   }
 }
 
+function ordinaryReadmeNavigation(file, files) {
+  if (!['sidebars.ts', 'docusaurus.config.ts'].includes(file.filename) ||
+      file.status !== 'modified' || file.previous_filename ||
+      !Number.isSafeInteger(file.additions) || file.additions <= 0 ||
+      file.additions !== file.deletions || typeof file.patch !== 'string') return false;
+
+  // Only exact doc-ID substitutions for actual non-governance directory renames.
+  // Do not evaluate proposed TypeScript or exempt changes to surrounding code.
+  const linePattern = file.filename === 'sidebars.ts'
+    ? /^([ \t]+(?:id: )?')((?:examinations|finance|taxes|incidents)(?:\/[a-z0-9-]+)*\/index)(',?[ \t]*)$/
+    : /^([ \t]+\{type: 'doc', docId: ')((?:examinations|finance|taxes|incidents)(?:\/[a-z0-9-]+)*\/index)(', label: '[^'\\\r\n]*'\},?[ \t]*)$/;
+  let removed = [], added = [], hunk = null, deletions = 0, additions = 0;
+  function finishBlock() {
+    if (removed.length !== added.length) return false;
+    for (let i = 0; i < removed.length; i++) {
+      const match = removed[i].match(linePattern);
+      if (!match) return false;
+      const [, prefix, oldId, suffix] = match;
+      const newId = oldId.replace(/\/index$/, '/README');
+      if (added[i] !== prefix + newId + suffix ||
+          !files.some(candidate => candidate.status === 'renamed' &&
+            candidate.previous_filename === 'docs/' + oldId + '.md' &&
+            candidate.filename === 'docs/' + newId + '.md')) return false;
+    }
+    removed = [];
+    added = [];
+    return true;
+  }
+  function finishHunk() {
+    return finishBlock() && hunk.oldRemaining === 0 && hunk.newRemaining === 0;
+  }
+  const lines = file.patch.split('\n');
+  if (lines.at(-1) === '') lines.pop();
+  for (const line of lines) {
+    const header = line.match(/^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@(?: .*)?$/);
+    if (header) {
+      if (hunk && !finishHunk()) return false;
+      hunk = {oldRemaining: Number(header[1] ?? 1), newRemaining: Number(header[2] ?? 1)};
+    } else if (!hunk) {
+      return false;
+    } else if (line.startsWith(' ')) {
+      if (!finishBlock()) return false;
+      hunk.oldRemaining--;
+      hunk.newRemaining--;
+    } else if (line.startsWith('-')) {
+      if (added.length) return false;
+      removed.push(line.slice(1));
+      hunk.oldRemaining--;
+      deletions++;
+    } else if (line.startsWith('+')) {
+      added.push(line.slice(1));
+      hunk.newRemaining--;
+      additions++;
+    } else {
+      return false;
+    }
+    if (hunk.oldRemaining < 0 || hunk.newRemaining < 0) return false;
+  }
+  // GitHub may omit or truncate patches; never infer an exemption from partial data.
+  return !!hunk && finishHunk() && additions === file.additions && deletions === file.deletions;
+}
+
 function bylawsProtectedFiles(files) {
   const matches = new Set();
   for (const file of files) {
     for (const path of [file.filename, file.previous_filename]) {
       if (typeof path !== 'string') continue;
-      if (POLICY_PATHS.has(path) || isMajorArchivePath(path)) matches.add(path);
+      if (isMajorArchivePath(path) ||
+          (POLICY_PATHS.has(path) && !ordinaryReadmeNavigation(file, files))) matches.add(path);
       // Draft edits are free, but changing its location or removing it is not.
       if (path === 'docs/bylaws.md' &&
           (file.status !== 'modified' || file.previous_filename)) matches.add(path);
