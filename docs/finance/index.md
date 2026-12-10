@@ -8,6 +8,8 @@ slug: /taxes-and-financials
 
 This section explains how BlockTrans Syndicate records its finances and provides the supporting annual records published with this site.
 
+All financial reporting uses US dollars because that is the reporting currency our taxing authority and regulators expect. Income and other monetary amounts use ∅ for lumens.
+
 ## Start here
 
 - [How the finances work](./how-finances-work.md) explains the reporting cycle and how the statements relate to one another.
