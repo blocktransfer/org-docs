@@ -2,6 +2,7 @@ import React, {type ReactNode} from "react";
 import clsx from "clsx";
 import isInternalUrl from "@docusaurus/isInternalUrl";
 import {useDocsVersion, useVersions} from "@docusaurus/plugin-content-docs/client";
+import {extractLeadingEmoji} from "@docusaurus/theme-common/internal";
 import OriginalDocCard from "@theme-original/DocCard";
 import type {Props} from "@theme/DocCard";
 import styles from "./styles.module.css";
@@ -30,11 +31,22 @@ export default function DocCard({item}: Props): ReactNode {
       : doc && version.docs[doc.id]?.description;
   }
 
-  // Preserve Docusaurus's own layout, icons, link behavior, and count fallback.
+  // Examination responses identify redacted public copies in their descriptions.
+  const docDescription = item.type === "link" && item.docId
+    ? version.docs[item.docId]?.description
+    : undefined;
+  const redacted = item.type === "link" &&
+    /^Redacted:\s*/.test(description ?? docDescription ?? "");
+  const label = redacted
+    ? `🔒 ${extractLeadingEmoji(item.label).rest.trim()}`
+    : item.label;
+
+  // Preserve Docusaurus's own layout, link behavior, and count fallback.
   return (
     <OriginalDocCard
       item={{
         ...item,
+        label,
         description,
         className: clsx(item.className, styles.card),
       }}
