@@ -165,11 +165,17 @@ test('protects version-generation scripts and archives', () => {
     {filename: 'versions/sidebars/version-0.1.0.json'},
     {filename: 'docs/ordinary.md'}
   ]), [
-    '.gitignore',
     'scripts/archive-versions.cjs',
-    'scripts/build-docusaurus.cjs',
     'versions/sidebars/version-0.1.0.json'
   ]);
+});
+
+test('routine project configuration and site wrappers do not require archive reviewer approval', async () => {
+  const files = ['package.json', '.gitignore', 'scripts/build-docusaurus.cjs', 'scripts/start-docusaurus.cjs'].map(filename => ({ filename, status: 'modified' }));
+  const gh = fake({ files });
+  assert.deepEqual(protectedFiles(files), []);
+  await run({ github: gh, context, core: { setFailed: () => { throw new Error('unexpected'); } } });
+  assert.deepEqual(gh.statuses.map(x => x.state), ['success']);
 });
 
 test('generated root manifest does not require archive reviewer approval', () => {
@@ -324,7 +330,7 @@ test('PR and review signals keep privileged verification on trusted main', () =>
 
 for (const eventName of ['push', 'schedule', 'workflow_dispatch']) {
   test(eventName + ' scan reports missing approval only on the PR head', async () => {
-    const gh = fake({ files: [{ filename: '.gitignore' }] });
+    const gh = fake({ files: [{ filename: 'scripts/archive-versions.cjs' }] });
     const failures = [], warnings = [];
     const core = { setFailed: message => failures.push(message), warning: message => warnings.push(message) };
     await run({ github: gh, core, context: { ...context, eventName }, pull_number: 1 });

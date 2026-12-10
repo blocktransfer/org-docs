@@ -8,7 +8,9 @@ Protected changes include:
 
 - All paths under `versions/`, including archived snapshots and sidebars.
 - The version generation, staging, cleanup, and bylaws release-selection scripts under `scripts/`.
-- `package.json`, `.gitignore`, the version-protection policy, and the privileged verifier workflow and helper files to prevent unreviewed bypasses.
+- The version-protection policy and the privileged verifier workflow and helper files to prevent unreviewed bypasses.
+
+Changes to `package.json`, `.gitignore`, `scripts/build-docusaurus.cjs`, and `scripts/start-docusaurus.cjs` do not require archive approval. Changes to the archive-generation scripts or protected snapshots still do.
 
 A PR adding one entirely new non-major archive and its sidebar may pass without an independent review when the archive is an exact Git-tree copy of `docs/` from the PR's pinned main base commit, the sidebar is structurally equal to that commit's static `sidebars.ts`, and neither live source changes in the PR. All existing archive and sidebar entries must be unchanged. Mixed protected changes, renames, partial snapshots, and unverifiable sidebar syntax do not qualify for the exemption.
 
