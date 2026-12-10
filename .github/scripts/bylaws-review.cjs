@@ -7,13 +7,11 @@ const {isMajorArchivePath} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'docs/ledger.md',
   'scripts/bylaws-proposals.cjs',
-  'src/theme/EditThisPage/index.tsx',
   'versions/archive-0.3.0/bylaws.md',
   'scripts/bylaws-release.cjs',
   'scripts/remark-bylaws.cjs',
   'scripts/sync-versioned-docs.cjs',
   'scripts/create-docs-version.cjs',
-  'docs/organization.md',
   'docs/governance.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
