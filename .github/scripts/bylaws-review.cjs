@@ -122,7 +122,7 @@ async function run({ github, context, core, pull_number }) {
         return;
       }
     }
-    await status('failure', 'Bylaws changes require admin approval');
+    await status('failure', 'Proposed bylaw updates need a Steward endorsement');
     const message = 'Changes to ' + paths.join(', ') +
       ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha;
     // The PR status is authoritative; a completed batch scan is not a policy failure.

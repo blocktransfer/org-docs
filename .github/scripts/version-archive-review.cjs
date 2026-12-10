@@ -201,7 +201,7 @@ async function run({ github, context, core, pull_number }) {
     if (eligible.length) {
       await status('success', 'Archive changes approved by ' + eligible[0]);
     } else {
-      await status('failure', major ? 'Major archive changes require admin approval' : 'Archived documentation changes require approval');
+      await status('failure', major ? 'Major archive changes require admin approval' : 'Archive is malformed or contains prohibited changes');
       const message = 'Changes to ' + paths.join(', ') +
         ' require a fresh APPROVED review from a different human with ' +
         (major ? 'admin' : 'write/admin') + ' access on SHA ' + sha;
