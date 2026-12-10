@@ -172,6 +172,13 @@ test('protects version-generation scripts and archives', () => {
   ]);
 });
 
+test('package configuration does not require archive reviewer approval', async () => {
+  const gh = fake({ files: [{ filename: 'package.json', status: 'modified' }] });
+  assert.deepEqual(protectedFiles([{ filename: 'package.json' }]), []);
+  await run({ github: gh, context, core: { setFailed: () => { throw new Error('unexpected'); } } });
+  assert.deepEqual(gh.statuses.map(x => x.state), ['success']);
+});
+
 test('generated root manifest does not require archive reviewer approval', () => {
   assert.deepEqual(protectedFiles([{filename: 'versions.json'}]), []);
 });
