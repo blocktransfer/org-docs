@@ -1,3 +1,7 @@
+---
+tags: [security]
+---
+
 # Incident Response
 
 BlockTransfer uses a combination of open-source community tools and independent team judgment to stop cyber security threats. These systems revolve around our organizational GitHub, and they primarily live in [this repository](https://github.com/blocktransfer/org-docs). The organization itself requires strong 2FA for members of the team to join and hence display the BlockTransfer badge on their profile once they are invited to "internally" contribute.

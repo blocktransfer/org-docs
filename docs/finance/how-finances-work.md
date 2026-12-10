@@ -1,6 +1,7 @@
 ---
 title: How the Finances Work
 description: How BlockTrans Syndicate records activity and publishes annual financial information.
+tags: [finance]
 ---
 
 # How the Finances Work

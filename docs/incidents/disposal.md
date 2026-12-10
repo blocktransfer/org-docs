@@ -1,3 +1,7 @@
+---
+tags: [security]
+---
+
 # Data Destruction
 
 We retain substantial records for at least years in accordance with federal securities laws. After these retention periods, we may need to discard investor information. In such cases, we take the utmost care in ensuring privacy and permanence.

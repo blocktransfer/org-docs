@@ -1,6 +1,7 @@
 ---
 title: Records
 description: Downloadable records served with the Docusaurus site.
+tags: [records]
 ---
 
 # Records

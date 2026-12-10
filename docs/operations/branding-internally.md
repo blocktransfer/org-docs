@@ -1,6 +1,7 @@
 ---
 title: Internal Branding
 description: Branding and client meeting workflow notes.
+tags: [branding]
 ---
 
 # Internal Branding

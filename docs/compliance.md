@@ -3,6 +3,7 @@ title: Compliance
 description: Explore records, regulatory examinations, and incident response documentation.
 slug: /compliance
 displayed_sidebar: complianceSidebar
+tags: [policy]
 ---
 
 # Compliance

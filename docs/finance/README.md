@@ -2,6 +2,7 @@
 title: Taxes & Financials
 description: Financial reporting, operating balances, and tax records for BlockTrans Syndicate.
 slug: /taxes-and-financials
+tags: [finance]
 ---
 
 # Taxes & Financials

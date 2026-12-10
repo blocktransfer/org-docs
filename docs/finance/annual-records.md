@@ -1,6 +1,7 @@
 ---
 title: Annual Financial Records
 description: Balance sheets, income statements, and supporting financial data organized by year.
+tags: [finance]
 ---
 
 # Annual Financial Records

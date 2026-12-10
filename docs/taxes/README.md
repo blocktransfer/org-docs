@@ -1,6 +1,7 @@
 ---
 title: Tax Records
 description: Tax filing checklist, annual returns, and supporting notes.
+tags: [tax]
 ---
 
 # Tax Records
