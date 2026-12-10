@@ -7,8 +7,8 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Governance',
       link: {
-        type: 'generated-index',
-        title: 'Governance'
+        type: 'doc',
+        id: 'governance'
       },
       items: [
         {

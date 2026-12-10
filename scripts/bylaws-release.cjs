@@ -24,6 +24,13 @@ function isMajorRelease(version) {
   return !!parts && parts[0] > 0n && parts[1] === 0n && parts[2] === 0n;
 }
 
+// Both the snapshot and its archived navigation belong to the release.
+function isMajorArchivePath(filename) {
+  if (typeof filename !== 'string') return false;
+  const version = filename.match(/^versions\/(?:archive-([^/]+)(?:\/|$)|sidebars\/version-([^/]+)\.json$)/);
+  return !!version && isMajorRelease(version[1] || version[2]);
+}
+
 function effectiveVersion(versions, asOf = 'current') {
   if (asOf !== 'current' && !versionParts(asOf)) return null;
   if (asOf !== 'current' && compareVersions(asOf, baseline) < 0) return null;
@@ -48,4 +55,4 @@ function effectiveBylaws(siteDir, asOf = 'current') {
   return {version, source};
 }
 
-module.exports = {baseline, compareVersions, isMajorRelease, effectiveVersion, effectiveBylaws};
+module.exports = {baseline, compareVersions, isMajorRelease, isMajorArchivePath, effectiveVersion, effectiveBylaws};

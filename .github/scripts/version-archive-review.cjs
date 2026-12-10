@@ -1,6 +1,7 @@
 'use strict';
 
 const STATUS_CONTEXT = 'version-archives';
+const {isMajorArchivePath, isMajorRelease} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   '.github/version_protection.md',
   '.github/workflows/version-archive-review.yml',
@@ -9,6 +10,7 @@ const POLICY_PATHS = new Set([
   '.github/tests/version-archive-review.test.cjs',
   '.gitignore',
   'package.json',
+  'scripts/bylaws-release.cjs',
   'scripts/archive-versions.cjs',
   'scripts/archive-versions.test.cjs',
   'scripts/sync-versioned-docs.cjs',
@@ -87,6 +89,8 @@ async function exactNewArchive({ github, owner, repo, pr, files }) {
   // One release per PR; no edits to verifier code or existing archives.
   if (versions.size !== 1) return false;
   const [version] = versions;
+  // A major release activates governance changes even if the snapshot is exact.
+  if (isMajorRelease(version)) return false;
   const archive = 'archive-' + version;
   const sidebar = 'version-' + version + '.json';
   if (!pr.base.sha || !pr.head.sha) throw new Error('Missing pinned commit SHA');
@@ -150,7 +154,7 @@ function approvedReviewers(reviews, headSha, author) {
   }
   return [...decisions.values()].filter(review =>
     review.state === 'APPROVED' && review.commit_id === headSha &&
-    review.user.type !== 'Bot' && !review.user.login.endsWith('[bot]')
+    review.user.type === 'User' && !review.user.login.endsWith('[bot]')
   ).map(review => review.user.login);
 }
 
@@ -179,7 +183,8 @@ async function run({ github, context, core, pull_number }) {
       return;
     }
     await status('pending', 'Checking archive integrity and approvals');
-    if (await exactNewArchive({ github, owner, repo, pr, files })) {
+    const major = paths.some(isMajorArchivePath);
+    if (!major && await exactNewArchive({ github, owner, repo, pr, files })) {
       await status('success', 'New archive exactly matches current documentation and sidebar');
       return;
     }
@@ -191,14 +196,15 @@ async function run({ github, context, core, pull_number }) {
       const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
         owner, repo, username: reviewer
       });
-      if (['admin', 'write'].includes(data.permission)) eligible.push(reviewer);
+      if (data.permission === 'admin' || (!major && data.permission === 'write')) eligible.push(reviewer);
     }
     if (eligible.length) {
       await status('success', 'Archive changes approved by ' + eligible[0]);
     } else {
-      await status('failure', 'Archived documentation changes require approval');
+      await status('failure', major ? 'Major archive changes require admin approval' : 'Archived documentation changes require approval');
       core.setFailed('Changes to ' + paths.join(', ') +
-        ' require a fresh APPROVED review from a different human with write/admin access on SHA ' + sha);
+        ' require a fresh APPROVED review from a different human with ' +
+        (major ? 'admin' : 'write/admin') + ' access on SHA ' + sha);
     }
   } catch (error) {
     await status('failure', 'Unable to verify version archive approvals');
