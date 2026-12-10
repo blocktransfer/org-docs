@@ -31,15 +31,18 @@ export default function DocCard({item}: Props): ReactNode {
       : doc && version.docs[doc.id]?.description;
   }
 
-  // Examination responses identify redacted public copies in their descriptions.
-  const docDescription = item.type === "link" && item.docId
-    ? version.docs[item.docId]?.description
-    : undefined;
-  const redacted = item.type === "link" &&
-    /^Redacted:\s*/.test(description ?? docDescription ?? "");
-  const label = redacted
-    ? `🔒 ${extractLeadingEmoji(item.label).rest.trim()}`
-    : item.label;
+  // Keep the source metadata intact, but represent disclosure status with
+  // the card icon rather than a repeated prefix in the visible description.
+  let label = item.label;
+  if (item.type === "link" && item.docId) {
+    const docDescription = description ?? version.docs[item.docId]?.description;
+    const status = /^(Public|Redacted):\s*/.exec(docDescription ?? "");
+    if (status && docDescription != null) {
+      const icon = status[1] === "Public" ? "👁️" : "🔒";
+      label = `${icon} ${extractLeadingEmoji(item.label).rest.trim()}`;
+      description = docDescription.slice(status[0].length);
+    }
+  }
 
   // Preserve Docusaurus's own layout, link behavior, and count fallback.
   return (
