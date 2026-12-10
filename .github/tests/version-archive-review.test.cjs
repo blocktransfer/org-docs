@@ -166,13 +166,12 @@ test('protects version-generation scripts and archives', () => {
     {filename: 'docs/ordinary.md'}
   ]), [
     'scripts/archive-versions.cjs',
-    'scripts/build-docusaurus.cjs',
     'versions/sidebars/version-0.1.0.json'
   ]);
 });
 
-test('package and ignore configuration do not require archive reviewer approval', async () => {
-  const files = ['package.json', '.gitignore'].map(filename => ({ filename, status: 'modified' }));
+test('routine project configuration and site wrappers do not require archive reviewer approval', async () => {
+  const files = ['package.json', '.gitignore', 'scripts/build-docusaurus.cjs', 'scripts/start-docusaurus.cjs'].map(filename => ({ filename, status: 'modified' }));
   const gh = fake({ files });
   assert.deepEqual(protectedFiles(files), []);
   await run({ github: gh, context, core: { setFailed: () => { throw new Error('unexpected'); } } });

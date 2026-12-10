@@ -13,8 +13,6 @@ const POLICY_PATHS = new Set([
   'scripts/archive-versions.test.cjs',
   'scripts/sync-versioned-docs.cjs',
   'scripts/clean-versioned-docs.cjs',
-  'scripts/build-docusaurus.cjs',
-  'scripts/start-docusaurus.cjs',
   'scripts/create-docs-version.cjs'
 ]);
 
