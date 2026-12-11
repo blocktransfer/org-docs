@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #6"
-description: "Public: Authorized-share controls, issue dates, investor records, and revocation or reissuance documentation."
+description: "Authorized-share controls, issue dates, investor records, and revocation or reissuance documentation."
+tags: [public]
 sidebar_label: "Response #6"
 slug: /examinations/6
 ---

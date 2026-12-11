@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #1"
-description: "Public: Initial document request, organization, regulatory records, policies, and controls."
+description: "Initial document request, organization, regulatory records, policies, and controls."
+tags: [public]
 sidebar_label: "Response #1"
 slug: /examinations/1
 ---

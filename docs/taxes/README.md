@@ -1,6 +1,7 @@
 ---
 title: Tax Records
 description: Tax filing checklist, annual returns, and supporting notes.
+tags: [tax]
 ---
 
 # Tax Records
@@ -32,4 +33,4 @@ The checklist identifies forms tracked during preparation. The forms required in
 ## Supporting material
 
 - [Annual financial records](../finance/annual-records.md)
-- [Cash-tax working notes](./cash/index.md)
+- [Cash-tax working notes](./cash/README.md)

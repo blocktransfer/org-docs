@@ -2,6 +2,7 @@
 title: Examinations
 description: BlockTransfer's archive of regulatory examinations and responses.
 slug: /examinations
+tags: [examination]
 ---
 
 import DocCardList from '@theme/DocCardList';

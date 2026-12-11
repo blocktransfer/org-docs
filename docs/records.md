@@ -1,6 +1,7 @@
 ---
 title: Records
 description: Downloadable records served with the Docusaurus site.
+tags: [records]
 ---
 
 # Records
@@ -21,7 +22,7 @@ These files are copied into the Docusaurus static output so they remain availabl
 
 ## Financials
 
-For explanations and summarized figures, see [Taxes & Financials](./finance/index.md).
+For explanations and summarized figures, see [Taxes & Financials](./finance/README.md).
 
 - [2024 balance sheet](/ref/financials/2024/Balance%20Sheet.xlsx)
 - [2024 income statement](/ref/financials/2024/Income%20Statement.xlsx)

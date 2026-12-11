@@ -3,6 +3,7 @@ title: Operations
 description: Explore operating procedures, platform documentation, and investor services.
 slug: /operations
 displayed_sidebar: operationsSidebar
+tags: [operations]
 ---
 
 # Operations

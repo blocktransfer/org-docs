@@ -1,6 +1,7 @@
 ---
 title: Investor Banking
 description: Investor banking planning notes.
+tags: [investors]
 ---
 
 # Investor Banking

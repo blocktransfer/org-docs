@@ -1,6 +1,7 @@
 ---
 title: Backend Stellar
 description: Stellar backend planning notes.
+tags: [platform]
 ---
 
 # Backend Stellar

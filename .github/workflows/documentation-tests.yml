@@ -20,14 +20,22 @@ jobs:
       - name: Test version archive generation
         run: node --test scripts/archive-versions.test.cjs
       - name: Test section sidebars
-        run: node --test .github/scripts/section-sidebars.test.cjs
+        run: node --test .github/tests/section-sidebars.test.cjs
       - name: Test archive approval policy
-        run: node --test .github/scripts/version-archive-review.test.cjs
+        run: node --test .github/tests/version-archive-review.test.cjs
       - name: Test bylaws approval policy
-        run: node --test .github/scripts/bylaws-review.test.cjs
+        run: node --test .github/tests/bylaws-review.test.cjs
+      - name: Test bylaws release selection
+        run: node --test scripts/bylaws-release.test.cjs
       - name: Test historical asset link handling
-        run: node --test .github/scripts/remark-archived-assets.test.cjs
+        run: node --test .github/tests/remark-archived-assets.test.cjs
+      - name: Test archive version navigation
+        run: node --test .github/tests/version-target.test.cjs
       - name: Test 404 history links
-        run: node --test .github/scripts/not-found-history.test.cjs
+        run: node --test .github/tests/not-found-history.test.cjs
       - name: Test CSV reference previews
         run: node --test scripts/csv-previews.test.cjs
+      - name: Install dependencies
+        run: npm ci
+      - name: Build production site (including current and historical bylaws)
+        run: npm run build

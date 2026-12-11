@@ -1,6 +1,7 @@
 ---
 title: Extreme Compliance
 description: Compliance planning notes and transfer review workflows.
+tags: [policy]
 ---
 
 # Extreme Compliance
