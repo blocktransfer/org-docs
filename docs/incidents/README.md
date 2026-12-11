@@ -6,6 +6,10 @@ tags: [security]
 
 # Incidents
 
+## Incident records
+
+- [Incident Log](log.mdx) — live records from GitHub issues labeled `incident`.
+
 ## Regulation S-P
 
 - [Disposal Responsibility Map](disposal-responsibility-map.md)

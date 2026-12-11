@@ -106,6 +106,7 @@ const sidebars: SidebarsConfig = {
         id: 'incidents/README'
       },
       items: [
+        'incidents/log',
         'incidents/disposal-responsibility-map',
         'incidents/disposal',
         'incidents/customer-information',
