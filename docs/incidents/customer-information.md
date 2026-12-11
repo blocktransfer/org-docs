@@ -1,3 +1,7 @@
+---
+tags: [security]
+---
+
 # Sensitive Investor Information
 
 :::warning

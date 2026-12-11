@@ -1,11 +1,10 @@
 ---
 title: "Examination Response #4"
-description: "Redacted: Transaction evidence, account records, combined transactions, and public-ledger privacy."
+description: "Transaction evidence, account records, combined transactions, and public-ledger privacy."
+tags: [redacted]
 sidebar_label: "Response #4"
 slug: /examinations/4
 ---
-
-import ExamPdf from '@site/src/components/ExamPdf';
 
 # Examination Response #4
 
@@ -19,4 +18,4 @@ This June 17, 2025 letter extends Response #3 with transaction-level support and
 - Design choices involving minor relationships and combined transactions
 - Privacy implications of placing transaction evidence and account information on a public ledger
 
-<ExamPdf src="/ref/exams/4.pdf" title="Examination Response #4 PDF" />
+<PDF src="/ref/exams/4.pdf" title="Examination Response #4 PDF" />

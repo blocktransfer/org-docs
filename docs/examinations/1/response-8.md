@@ -1,11 +1,10 @@
 ---
 title: "Examination Response #8"
-description: "Public: Response to examination findings and proposed operational remediation."
+description: "Response to examination findings and proposed operational remediation."
+tags: [public]
 sidebar_label: "Response #8"
 slug: /examinations/8
 ---
-
-import ExamPdf from '@site/src/components/ExamPdf';
 
 # Examination Response #8
 
@@ -21,4 +20,4 @@ This September 15, 2025 letter responds to the findings of BlockTransfer's first
 - Principal-office requirements, mail-processing arrangements, and distributed operational models
 - Proposed community participation and governance structures for future remediation
 
-<ExamPdf src="/ref/exams/8.pdf" title="Examination Response #8 PDF" />
+<PDF src="/ref/exams/8.pdf" title="Examination Response #8 PDF" />

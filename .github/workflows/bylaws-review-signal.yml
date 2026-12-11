@@ -1,0 +1,26 @@
+name: Bylaws review signal
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited, closed]
+  pull_request_review:
+    types: [submitted, dismissed, edited]
+
+# PR and review signals may be changed by a contributor; NEVER give them write access.
+permissions:
+  contents: read
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record PR number as untrusted data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: printf '%s\n' "$PR_NUMBER" > pr-number.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bylaws-review-pr
+          path: pr-number.txt
+          retention-days: 1

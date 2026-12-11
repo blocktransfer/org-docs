@@ -1,11 +1,10 @@
 ---
 title: "Examination Response #6"
-description: "Public: Authorized-share controls, issue dates, investor records, and revocation or reissuance documentation."
+description: "Authorized-share controls, issue dates, investor records, and revocation or reissuance documentation."
+tags: [public]
 sidebar_label: "Response #6"
 slug: /examinations/6
 ---
-
-import ExamPdf from '@site/src/components/ExamPdf';
 
 # Examination Response #6
 
@@ -20,4 +19,4 @@ This July 1, 2025 letter responds to staff's June 27 document request. It addres
 - Capitalization-table omissions involving minor or beneficial ownership
 - Revocation, reissuance, claimable balances, and supporting authorization records
 
-<ExamPdf src="/ref/exams/6.pdf" title="Examination Response #6 PDF" />
+<PDF src="/ref/exams/6.pdf" title="Examination Response #6 PDF" />

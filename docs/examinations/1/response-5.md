@@ -1,11 +1,10 @@
 ---
 title: "Examination Response #5"
-description: "Public: Asset-holder records, distribution accounts, payment history, and restricted balances."
+description: "Asset-holder records, distribution accounts, payment history, and restricted balances."
+tags: [public]
 sidebar_label: "Response #5"
 slug: /examinations/5
 ---
-
-import ExamPdf from '@site/src/components/ExamPdf';
 
 # Examination Response #5
 
@@ -20,4 +19,4 @@ This June 20, 2025 letter responds to staff questions about asset-holder and tok
 - Treatment of an original restricted issuance through a claimable balance
 - Time limitations, restrictive legends, and transaction memo evidence
 
-<ExamPdf src="/ref/exams/5.pdf" title="Examination Response #5 PDF" />
+<PDF src="/ref/exams/5.pdf" title="Examination Response #5 PDF" />
