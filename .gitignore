@@ -1,15 +1,11 @@
-# macOS
 .DS_Store
 
-# Dependencies
 node_modules/
 
-# Docusaurus generated files
 .docusaurus/
 build/
 versioned_docs/
 versioned_sidebars/
 /versions.json
 
-# Development logs
 .docusaurus-dev*.log
