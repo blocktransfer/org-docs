@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #3"
-description: "Public: Control books, master securityholder files, issuances, revocations, and distributed-ledger records."
+description: "Control books, master securityholder files, issuances, revocations, and distributed-ledger records."
+tags: [public]
 sidebar_label: "Response #3"
 slug: /examinations/3
 ---

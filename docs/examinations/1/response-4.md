@@ -1,6 +1,7 @@
 ---
 title: "Examination Response #4"
-description: "Redacted: Transaction evidence, account records, combined transactions, and public-ledger privacy."
+description: "Transaction evidence, account records, combined transactions, and public-ledger privacy."
+tags: [redacted]
 sidebar_label: "Response #4"
 slug: /examinations/4
 ---

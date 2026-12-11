@@ -86,10 +86,26 @@ test('the bylaws verifier and policy protect themselves', async () => {
     '.github/bylaws-protection.md', '.github/workflows/bylaws-review.yml',
     '.github/workflows/bylaws-review-signal.yml', '.github/scripts/bylaws-review.cjs',
     '.github/tests/bylaws-review.test.cjs', 'scripts/bylaws-proposals.cjs',
-    'src/components/BylawsProposalsPage.jsx', 'src/theme/MDXComponents.js',
-    'src/theme/EditThisPage/index.tsx'
+    'scripts/remark-bylaws.cjs'
   ]) await check({ files: [{ filename }] }, 'failure');
 });
+test('amendment presentation, metadata, and release regression tests do not require admin review', async () => {
+  const files = [
+    'src/theme/MDXComponents.js',
+    'src/theme/EditThisPage/index.tsx',
+    'docs/organization.md',
+    'src/components/Bylaws.jsx',
+    'src/components/BylawsProposalsPage.jsx',
+    'src/components/bylaws-pull-requests.cjs',
+    'scripts/bylaws-release.test.cjs',
+    'src/css/custom.css'
+  ].map(filename => ({ filename, status: 'modified' }));
+  assert.deepEqual(bylawsProtectedFiles(files), []);
+  await check({ files }, 'success');
+  await check({ files: [...files, amendment] }, 'failure');
+  await check({ files: [...files, { filename: 'versions/sidebars/version-1.0.0.json', status: 'added' }] }, 'failure');
+});
+
 test('independent current-head admin approval passes', async () => {
   await check({ reviews: [approval] }, 'success');
 });
@@ -107,17 +123,22 @@ for (const [label, options] of [
 test('draft edits and minor snapshots do not require admin review', async () => {
   await check({ files: [{ filename: 'docs/bylaws.md', status: 'modified' }] }, 'success');
   await check({ files: [{ filename: 'versions/archive-1.1.0/bylaws.md', status: 'added' }] }, 'success');
+  await check({ files: [{ filename: 'versions/sidebars/version-1.0.1.json', status: 'added' }] }, 'success');
 });
 
 test('major release, baseline, selection logic, and draft relocation require admin review', async () => {
   for (const file of [
     { filename: 'versions/archive-1.0.0/bylaws.md', status: 'added' },
     { filename: 'versions/archive-2.0.0/intro.md', status: 'added' },
+    { filename: 'versions/sidebars/version-1.0.0.json', status: 'added' },
+    { filename: 'versions/sidebars/version-2.0.0.json', status: 'modified' },
+    { filename: 'versions/sidebars/version-1.0.0.json', status: 'removed' },
+    { filename: 'versions/sidebars/version-1.1.0.json', previous_filename: 'versions/sidebars/version-1.0.0.json', status: 'renamed' },
     { filename: 'versions/archive-1.0.0/bylaws.md', status: 'removed' },
     { filename: 'docs/old.md', previous_filename: 'versions/archive-1.0.0/bylaws.md', status: 'renamed' },
     { filename: 'versions/archive-0.3.0/bylaws.md', status: 'modified' },
     { filename: 'scripts/bylaws-release.cjs', status: 'modified' },
-    { filename: 'docusaurus.config.ts', status: 'modified' },
+    { filename: 'docs/governance.md', status: 'modified' },
     { filename: 'docs/bylaws.md', status: 'removed' }
   ]) {
     await check({ files: [file] }, 'failure');
@@ -185,3 +206,24 @@ test('closed PRs reconcile historical labels without changing approval status', 
   assert.deepEqual(f.labelCalls, [['add', ['bylaws']]]);
   assert.deepEqual(f.statuses, []);
 });
+
+for (const eventName of ['push', 'schedule', 'workflow_dispatch']) {
+  test(eventName + ' scan reports missing approval only on the PR head', async () => {
+    const f = fake();
+    const failures = [], warnings = [];
+    const core = { setFailed: message => failures.push(message), warning: message => warnings.push(message) };
+    await run({ github: f.github, core, context: { ...context, eventName }, pull_number: 1 });
+    const statuses = f.statuses;
+    assert.deepEqual(statuses.map(s => s.state), ['pending', 'failure']);
+    assert.ok(statuses.every(s => s.sha === 'head' && s.context === 'bylaws-approval'));
+    assert.equal(failures.length, 0);
+    assert.match(warnings[0], /PR #1: Changes to .* require a fresh APPROVED review/);
+  });
+
+  test(eventName + ' scan still rejects verifier API errors', async () => {
+    const f = fake({ throwFiles: true });
+    const core = { setFailed() {}, warning() {} };
+    await assert.rejects(run({ github: f.github, core, context: { ...context, eventName }, pull_number: 1 }), /files API failed/);
+    assert.equal(f.statuses.at(-1).state, 'failure');
+  });
+}

@@ -2,6 +2,7 @@
 title: "Examination #1"
 description: Responses from BlockTransfer's first examination, conducted in 2025 by the SEC's New York Regional Office.
 slug: /examinations/examination-1
+tags: [examination]
 ---
 
 import DocCardList from '@theme/DocCardList';

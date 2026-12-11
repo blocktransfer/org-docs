@@ -1,6 +1,7 @@
 ---
 title: Annual Financial Records
 description: Balance sheets, income statements, and supporting financial data organized by year.
+tags: [finance]
 ---
 
 # Annual Financial Records
@@ -46,4 +47,4 @@ Downloads:
 
 ## Related records
 
-See [Taxes](../taxes/index.md) for the corresponding tax-return downloads and filing checklist.
+See [Taxes](../taxes/README.md) for the corresponding tax-return downloads and filing checklist.

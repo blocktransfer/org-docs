@@ -1,3 +1,7 @@
+---
+tags: [policy]
+---
+
 ## Outsourcing Standards
 
 We do not presently employ any service providers for the maintenance of sensitive investor information. Notwithstanding, we are currently redesigning systems for the protected intake of investor information. Then and other operational needs may require an outside vendor.

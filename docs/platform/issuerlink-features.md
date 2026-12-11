@@ -1,6 +1,7 @@
 ---
 title: Issuerlink Features
 description: Issuerlink feature planning notes.
+tags: [platform]
 ---
 
 # Issuerlink Features

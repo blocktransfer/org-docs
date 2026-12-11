@@ -1,6 +1,7 @@
 ---
 title: Hot Operations
 description: Pending support portal, Trema, AWS, and operations work.
+tags: [operations]
 ---
 
 # Hot Operations

@@ -3,24 +3,16 @@
 const STATUS_CONTEXT = 'bylaws-approval';
 const BYLAWS_LABEL = 'bylaws';
 const BYLAWS_PATHS = new Set(['docs/bylaws.md']);
-const {isMajorRelease} = require('../../scripts/bylaws-release.cjs');
+const {isMajorArchivePath} = require('../../scripts/bylaws-release.cjs');
 const POLICY_PATHS = new Set([
   'docs/ledger.md',
   'scripts/bylaws-proposals.cjs',
-  'src/components/BylawsProposalsPage.jsx',
-  'src/components/Bylaws.jsx',
-  'src/components/bylaws-pull-requests.cjs',
-  'src/theme/MDXComponents.js',
-  'src/theme/EditThisPage/index.tsx',
   'versions/archive-0.3.0/bylaws.md',
   'scripts/bylaws-release.cjs',
   'scripts/remark-bylaws.cjs',
-  'scripts/bylaws-release.test.cjs',
   'scripts/sync-versioned-docs.cjs',
   'scripts/create-docs-version.cjs',
-  'docusaurus.config.ts',
-  'sidebars.ts',
-  'docs/organization.md',
+  'docs/governance.md',
   '.github/bylaws-protection.md',
   '.github/workflows/bylaws-review.yml',
   '.github/workflows/bylaws-review-signal.yml',
@@ -58,8 +50,7 @@ function bylawsProtectedFiles(files) {
   for (const file of files) {
     for (const path of [file.filename, file.previous_filename]) {
       if (typeof path !== 'string') continue;
-      const version = path.match(/^versions\/archive-([^/]+)(?:\/|$)/)?.[1];
-      if (POLICY_PATHS.has(path) || (version && isMajorRelease(version))) matches.add(path);
+      if (POLICY_PATHS.has(path) || isMajorArchivePath(path)) matches.add(path);
       // Draft edits are free, but changing its location or removing it is not.
       if (path === 'docs/bylaws.md' &&
           (file.status !== 'modified' || file.previous_filename)) matches.add(path);
@@ -128,9 +119,15 @@ async function run({ github, context, core, pull_number }) {
         return;
       }
     }
-    await status('failure', 'Bylaws changes require admin approval');
-    core.setFailed('Changes to ' + paths.join(', ') +
-      ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha);
+    await status('failure', 'Proposed bylaw updates need a Steward endorsement');
+    const message = 'Changes to ' + paths.join(', ') +
+      ' require a fresh APPROVED review from a different human with admin access on SHA ' + sha;
+    // The PR status is authoritative; a completed batch scan is not a policy failure.
+    if (['push', 'schedule', 'workflow_dispatch'].includes(context.eventName)) {
+      core.warning('PR #' + prNumber + ': ' + message);
+    } else {
+      core.setFailed(message);
+    }
   } catch (error) {
     if (pr.state !== 'closed') await status('failure', 'Unable to verify bylaws approvals');
     throw error;

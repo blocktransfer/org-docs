@@ -1,3 +1,7 @@
+---
+tags: [correspondence]
+---
+
 # Breach Notifications
 
 We use investor information to notify investors of a breach through the like means used to deliver routine communications such as issuer vote notices. When an investor adds their email and marks that it can be used for written account notifications, we email the investor regarding the breach. If a valid address is not known or otherwise opted out of official notices, the communication is sent to their mailing address on file.
