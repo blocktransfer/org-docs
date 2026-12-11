@@ -51,23 +51,28 @@ test('an incomplete major release fails closed instead of using the draft or an 
 
 test('renderer selects archived effective text, labels proposals, and preserves old versions', () => fixture(root => {
   const heading = value => ({type: 'heading', depth: 1, children: [{type: 'text', value}]});
-  const importSource = 'import {BylawsVersion} from "@site/src/components/Bylaws";';
-  const importNode = {type: 'mdxjsEsm', value: importSource};
-  const parse = source => ({type: 'root', children: [source.trim() === importSource ? importNode : heading(source.trim())]});
+  const parse = source => ({type: 'root', children: [heading(source.trim())]});
+  const attrs = node => Object.fromEntries(node.attributes.map(a => [a.name, a.value]));
+  const labels = node => node.children.map(child => child.children[0].value);
   const transform = remarkBylaws.call({parse}, {siteDir: root, versions: {'1.0.0': {label: '9 Dec 2026'}}});
   const tree = parse('# Stub');
   transform(tree, {path: path.join(root, 'docs/bylaws.md')});
-  assert.deepEqual(tree.children[0], importNode);
-  assert.equal(tree.children[1].children[0].value, '# Adopted');
-  assert.equal(tree.children[2].name, 'BylawsVersion');
-  assert.deepEqual(Object.fromEntries(tree.children[2].attributes.map(a => [a.name, a.value])), {version: '1.0.0', date: '9 Dec 2026', proposals: 'yes'});
+  assert.equal(tree.children[0].children[0].value, '# Adopted');
+  const notice = tree.children[1];
+  assert.equal(notice.name, 'div');
+  assert.deepEqual(attrs(notice), {className: 'bylaws-notices'});
+  assert.deepEqual(notice.children.map(child => child.name), ['span', 'span', 'a']);
+  assert.deepEqual(labels(notice), ['Version 1.0.0', 'Published 9 Dec 2026', 'Proposed amendments']);
+  assert.equal(attrs(notice.children[0]).className, 'bylaws-notice');
+  assert.equal(attrs(notice.children[2]).href, '/docs/bylaws-proposed');
+  assert.equal(tree.children.some(child => child.type === 'mdxjsEsm'), false);
   assert.equal(fs.existsSync(path.join(root, 'docs/bylaws-proposed.md')), false);
   assert.match(fs.readFileSync(path.join(root, 'docs/bylaws.md'), 'utf8'), /Working draft/);
   const historical = parse('# Historical');
   transform(historical, {path: path.join(root, 'versioned_docs/version-0.4.0/bylaws.md')});
-  assert.deepEqual(historical.children[0], importNode);
-  assert.equal(historical.children[1].children[0].value, '# Original');
-  assert.equal(historical.children[2].attributes.some(a => a.name === 'proposals'), false);
+  assert.equal(historical.children[0].children[0].value, '# Original');
+  assert.deepEqual(historical.children[1].children.map(child => child.name), ['span']);
+  assert.deepEqual(labels(historical.children[1]), ['Version 0.3.0']);
   const legacy = parse('# Legacy');
   transform(legacy, {path: path.join(root, 'versioned_docs/version-0.2.0/bylaws.md')});
   assert.deepEqual(legacy, parse('# Legacy'));
