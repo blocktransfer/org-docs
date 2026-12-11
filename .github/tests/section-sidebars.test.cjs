@@ -24,15 +24,17 @@ function documents(dir) {
   });
 }
 
-test('every current document is in exactly one section sidebar or is a standalone landing page', () => {
+test('every current document is in exactly one section sidebar or is explicitly standalone', () => {
   assert.deepEqual(Object.keys(sidebars), ['organizationSidebar', 'operationsSidebar', 'complianceSidebar', 'financialsSidebar']);
   const all = Object.values(sidebars).flatMap(docIds);
   assert.equal(new Set(all).size, all.length);
   const dir = path.join(root, 'docs');
   const expected = documents(dir).map(file => path.relative(dir, file).split(path.sep).join('/').replace(/\.mdx?$/, ''));
-  const landingIds = ['organization', 'operations', 'compliance', 'financials'];
-  for (const id of landingIds) assert.ok(!all.includes(id), id);
-  assert.deepEqual([...all, ...landingIds].sort(), expected.sort());
+  const standaloneIds = ['organization', 'operations', 'compliance', 'financials', 'ledger'];
+  for (const id of standaloneIds) assert.ok(!all.includes(id), id);
+  assert.deepEqual([...all, ...standaloneIds].sort(), expected.sort());
+  const bylaws = fs.readFileSync(path.join(dir, 'bylaws.md'), 'utf8');
+  assert.match(bylaws, /\]\(\.\/ledger\.md\)/);
 });
 
 test('navbar dropdown targets belong to their corresponding section sidebar', () => {
