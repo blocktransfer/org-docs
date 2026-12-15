@@ -4,9 +4,11 @@ const {spawnSync} = require('node:child_process');
 const path = require('node:path');
 const {syncVersionedDocs} = require('./sync-versioned-docs.cjs');
 const {cleanVersionedDocs} = require('./clean-versioned-docs.cjs');
+const {cleanDocusaurusCache} = require('./clean-docusaurus-cache.cjs');
 
 const siteDir = path.resolve(__dirname, '..');
 try {
+  cleanDocusaurusCache(siteDir);
   syncVersionedDocs(siteDir);
   const result = spawnSync(
     process.platform === 'win32' ? 'npx.cmd' : 'npx',

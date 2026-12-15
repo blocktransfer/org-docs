@@ -8,6 +8,7 @@ const path = require('node:path');
 const {archivedVersions, generateManifest} = require('./archive-versions.cjs');
 const {syncVersionedDocs} = require('./sync-versioned-docs.cjs');
 const {cleanVersionedDocs} = require('./clean-versioned-docs.cjs');
+const {cleanDocusaurusCache} = require('./clean-docusaurus-cache.cjs');
 
 function fixture(run) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'org-docs-versions-'));
@@ -60,4 +61,18 @@ test('handles repository with no archived versions', () => fixture(siteDir => {
   assert.deepEqual(syncVersionedDocs(siteDir), []);
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(siteDir, 'versions.json'))), []);
   cleanVersionedDocs(siteDir);
+}));
+
+test('production cache cleanup removes generated MDX and Webpack caches, not dependencies or source', () => fixture(siteDir => {
+  const stale = ['.docusaurus/stale.js', 'node_modules/.cache/webpack/stale.pack'];
+  const retained = ['node_modules/docusaurus/package.json', 'docs/bylaws.md', 'versions/archive-0.3.0/bylaws.md'];
+  for (const file of [...stale, ...retained]) {
+    const filename = path.join(siteDir, file);
+    fs.mkdirSync(path.dirname(filename), {recursive: true});
+    fs.writeFileSync(filename, file);
+  }
+  cleanDocusaurusCache(siteDir);
+  cleanDocusaurusCache(siteDir);
+  for (const file of stale) assert.equal(fs.existsSync(path.join(siteDir, file)), false);
+  for (const file of retained) assert.equal(fs.readFileSync(path.join(siteDir, file), 'utf8'), file);
 }));
