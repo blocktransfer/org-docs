@@ -8,7 +8,7 @@ It is recognized that BlockTrans Syndicate (“Corporation”) is a duly organiz
 
 The Corporation is organized under the relevant laws of Delaware (“Statutes”), and except as otherwise provided herein, the Statutes shall apply to the governance of the Corporation.
 
-The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [Certificate of Incorporation](https://blocktransfer.org/ref/articles/incorporation-v1.pdf). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the Certificate of Incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
+The Corporation shall pursue the flat organizational structure and decentralized governance procedures described in these Bylaws to the extent permitted by the Statutes and its [Articles of Incorporation](https://blocktransfer.org/ref/articles/incorporation-v1.pdf). Nothing herein shall displace any mandatory statutory power, duty, approval, or procedure. To the extent that an alternative governance arrangement requires an amendment to the Articles of Incorporation, such arrangement shall take effect only upon the effectiveness of that amendment. The use of the title Steward shall not alter the legal capacity or duties of any person serving in a capacity required by the Statutes.
 
 ## III. Purpose
 
@@ -16,23 +16,33 @@ The purpose of the Corporation is to engage in any lawful activity for which cor
 
 ## IV. Annual Meeting
 
-Annual meetings of Shareholders shall be held by remote communication in accordance with the Corporation's operating policies and the Statutes. The date and time shall be determined in accordance with those policies. Any elections, governance proposals, or other business required by the Statutes shall be conducted in the manner prescribed by applicable law.
+**a.) Annual Meeting.** Shareholders shall meet annually to elect Stewards to serve in the directorships then subject to election and to consider any other proper business. The meeting shall be held online in accordance with Section VI, on a date and at a time determined in accordance with the Corporation's operating policies.
 
-The Corporation shall comply with the annual meeting and election requirements of 8 Del. C. § 211.
+**b.) Election Standard.** Subject to the Articles of Incorporation and the Statutes, each Steward shall be elected to such a directorship by a plurality of the votes cast by Shareholders entitled to vote in the election, including those voting by proxy.
+
+**c.) Ballots.** Elections shall be conducted by written ballot unless the Articles of Incorporation provides otherwise. Stewards serving as directors may authorize electronic ballots accompanied by information sufficient to verify the authority of the Shareholder or proxyholder casting the ballot.
+
+**d.) Election by Consent.** Shareholders may instead elect Stewards to serve as directors by written or electronic consent in accordance with Section X. Unless all Shareholders entitled to vote consent, an election by consent shall replace the annual meeting only if every directorship then subject to election is vacant and filled by that consent.
+
+**e.) Rescheduling.** If the election has not taken place by consent and the annual meeting is not held on its designated date, the Stewards serving as directors shall convene it as soon as practicable.
 
 ## V. Special Meetings
 
-Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the Certificate of Incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
+Special meetings of Shareholders shall be convened online by Stewards in accordance with the Corporation's operating policies, subject to applicable law and the Articles of Incorporation. Stewards shall determine the time and means of online participation within fourteen (14) days after a special meeting has been called.
 
 ## VI. Means of Meetings
 
-Annual and special meetings shall be conducted exclusively online by Stewards in accordance with the Corporation's operating policies, subject to any authorization required by the Statutes. Shareholders of all classes and series may attend any meeting of the Corporation.
+**a.) Remote Meetings.** Annual and special meetings shall be conducted exclusively online by Stewards in accordance with the Corporation's operating policies and with the authorization of the Stewards serving as directors, subject to the Statutes. Shareholders of all classes and series may attend any meeting of the Corporation.
 
-Stewards shall provide reasonable means of verifying eligible participants, enabling online participation and voting on matters submitted to the meeting, and maintaining an electronic record of such votes and actions, in accordance with the Statutes.
+**b.) Verification.** Stewards shall provide reasonable means of verifying the identity and authority of Shareholders and proxyholders participating and voting remotely.
+
+**c.) Participation.** Eligible participants shall have a reasonable opportunity to participate, vote, and follow the proceedings as they occur. Shareholders and proxyholders participating by these means shall be deemed present in person.
+
+**d.) Records.** The Corporation shall retain an electronic record of their votes and other actions.
 
 ## VII. Dissolution
 
-The Corporation may be dissolved upon approval by Shareholders holding at least 90% of the voting power entitled to vote on the matter, subject to all other requirements of the Statutes and the Certificate of Incorporation.
+The Corporation may be dissolved upon approval by Shareholders holding at least 90% of the voting power entitled to vote on the matter, subject to all other requirements of the Statutes and the Articles of Incorporation.
 
 ## VIII. Notice of Meetings
 
@@ -42,13 +52,19 @@ Notice may be delivered by electronic mail or other electronic transmission in a
 
 ## IX. Quorum
 
-Quorum requirements for decentralized governance proposals shall be governed by the Corporation's operating policies, subject to applicable law. For meetings of Shareholders, a quorum shall consist of Shareholders representing at least one-third of the shares entitled to vote, or such greater proportion as may be required by the Statutes or the Certificate of Incorporation.
+**a.) Governance Proposals.** Quorum requirements for decentralized governance proposals shall be governed by the Corporation's operating policies, subject to applicable law.
+
+**b.) Shareholder Meetings.** For meetings of Shareholders, a quorum shall consist of Shareholders present in person or represented by proxy holding at least one-third of the shares entitled to vote, or such greater proportion as may be required by the Statutes or the Articles of Incorporation.
+
+**c.) Class or Series Votes.** Where a separate class or series vote is required, the same quorum rule shall apply separately to the shares entitled to that vote.
+
+**d.) Court-Ordered Meetings.** Any different quorum required by the Statutes for a court-ordered meeting shall govern.
 
 ## X. Actions of the Corporation
 
 Matters requiring a governance decision shall be published electronically and submitted for online voting in accordance with Section XVI and the Corporation's operating policies.
 
-To the extent permitted by the Statutes and the Certificate of Incorporation, action requiring Shareholder approval may be taken without a meeting by written or electronic consent of the holders of outstanding shares having not less than the minimum voting power required to approve such action at a meeting at which all Shareholders entitled to vote were present and voted. The Corporation shall maintain a record of such consents and provide any notices required by law. An online governance vote shall not substitute for any separate statutory consent, approval, or meeting requirement.
+To the extent permitted by the Statutes and the Articles of Incorporation, action requiring Shareholder approval may be taken without a meeting by written or electronic consent of the holders of outstanding shares having not less than the minimum voting power required to approve such action at a meeting at which all Shareholders entitled to vote were present and voted. The Corporation shall maintain a record of such consents and provide any notices required by law. An online governance vote shall not substitute for any separate statutory consent, approval, or meeting requirement.
 
 ## XI. Corporate Seal
 
@@ -66,7 +82,7 @@ Subject to applicable law, Stewards shall be indemnified and held harmless by th
 
 ## XIV. Amendments
 
-These Bylaws may be amended upon approval by Shareholders holding at least 75% of the voting power entitled to vote on the matter, subject to the Statutes and the Certificate of Incorporation. Proposed amendments shall be published electronically and submitted for online voting in accordance with the Corporation's decentralized governance procedures, without dispensing with any approvals required by law.
+These Bylaws may be amended upon approval by Shareholders holding at least 75% of the voting power entitled to vote on the matter, subject to the Statutes and the Articles of Incorporation. Proposed amendments shall be published electronically and submitted for online voting in accordance with the Corporation's decentralized governance procedures, without dispensing with any approvals required by law.
 
 ## XV. Stock Certificates
 
@@ -74,9 +90,9 @@ The Corporation shall issue shares without certificates to the extent permitted 
 
 ## XVI. Stewards and Decentralized Governance
 
-The Corporation shall operate through a flat organizational structure of working Stewards, without a separate operational management hierarchy or standing committees. Its decentralized governance and operating procedures shall be maintained in its online organizational repository, subject to the Statutes and the Certificate of Incorporation as provided in Section II.
+The Corporation shall operate through a flat organizational structure of working Stewards, without a separate operational management hierarchy or standing committees. Its decentralized governance and operating procedures shall be maintained in its online organizational repository, subject to the Statutes and the Articles of Incorporation as provided in Section II.
 
-**a.) Engagement.** The engagement of Stewards and assignment of their responsibilities shall be governed by the Corporation's operating policies. Any election or appointment required by the Statutes shall be conducted in accordance with applicable law.
+**a.) Engagement.** The engagement of Stewards and assignment of their responsibilities shall be governed by the Corporation's operating policies.
 
 **b.) Quorum.** Quorum requirements for decentralized governance decisions shall be established in the Corporation's operating policies, subject to applicable law.
 
@@ -99,6 +115,10 @@ The Corporation shall operate through a flat organizational structure of working
 **k.) Electronic Records.** Governance proposals, votes, consents, and resulting decisions shall be recorded electronically and retained in accordance with the Corporation's operating policies and applicable law.
 
 **l.) Compensation.** The compensation and reimbursement of expenses of Stewards shall be governed by the Corporation's operating policies, as maintained in its online organizational repository, subject to applicable law.
+
+**m.) Election and Appointment.** Shareholders shall elect Stewards to serve as directors in accordance with Section IV. Appointments to other statutory capacities shall be made through the Corporation's decentralized governance procedures by the persons authorized to make such appointments. Engagement as a Steward alone shall not constitute election or appointment to a statutory office.
+
+**n.) Tenure and Removal.** A Steward serving as a director shall remain in that capacity until a successor is elected and qualified or until the Steward resigns or is removed from that capacity. A Steward may resign from a directorship by delivering written or electronic notice to the Corporation. A governance decision concerning a Steward's engagement shall not itself remove that Steward from a directorship or other statutory office without the action required to effect such removal.
 
 ## XVII. Conflict of Interest
 
