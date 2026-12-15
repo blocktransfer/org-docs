@@ -20,8 +20,7 @@ const sidebars: SidebarsConfig = {
           type: 'link',
           href: '/docs/bylaws-proposed',
           label: 'Proposed amendments (current)'
-        },
-        'ledger'
+        }
       ]
     },
     'team',
