@@ -23,8 +23,8 @@ Reporting period: January 1–December 31, 2025.
 
 Downloads:
 
-- Balance sheet: [Published PDF](https://issuers.info/1846058/bal/2025-12-31_annual.pdf) · [Source workbook](/ref/financials/2025/Balance%20Sheet.xlsx)
-- Income statement (profit and loss): [Published PDF](https://issuers.info/1846058/pnl/2025-12-31_annual.pdf) · [Source workbook](/ref/financials/2025/Income%20Statement.xlsx)
+- Balance sheet: [Published PDF](https://issuers.info/1846058/bal/2025-12-31_annual.pdf) · [Source workbook](/ref/financials/2025/balance-sheet.xlsx)
+- Income statement (profit and loss): [Published PDF](https://issuers.info/1846058/pnl/2025-12-31_annual.pdf) · [Source workbook](/ref/financials/2025/income-statement.xlsx)
 - [XLM deposit detail](/ref/financials/2025/xlm-deposits.csv)
 
 ## 2024
@@ -42,8 +42,8 @@ Reporting period: January 1–December 31, 2024.
 
 Downloads:
 
-- Balance sheet: [Published PDF](https://issuers.info/1846058/bal/2024-12-31_annual.pdf) · [Source workbook](/ref/financials/2024/Balance%20Sheet.xlsx)
-- Income statement (profit and loss): [Published PDF](https://issuers.info/1846058/pnl/2024-12-31_annual.pdf) · [Source workbook](/ref/financials/2024/Income%20Statement.xlsx)
+- Balance sheet: [Published PDF](https://issuers.info/1846058/bal/2024-12-31_annual.pdf) · [Source workbook](/ref/financials/2024/balance-sheet.xlsx)
+- Income statement (profit and loss): [Published PDF](https://issuers.info/1846058/pnl/2024-12-31_annual.pdf) · [Source workbook](/ref/financials/2024/income-statement.xlsx)
 
 ## Related records
 
