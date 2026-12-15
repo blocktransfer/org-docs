@@ -32,4 +32,4 @@ For explanations and summarized figures, see [Taxes & Financials](./finance/READ
 
 ## Onboarding
 
-- [Private client application](/ref/onboarding/Private%20Client%20Application.pdf)
+- [Private client application](/ref/onboarding/private-client-application.pdf)
